@@ -58,8 +58,17 @@
       if (await loadScript(BRIDGE_URLS[i], 6000)) bridge = window.vkBridge || window.vkConnect || null;
     }
     info('bridge:', !!bridge);
+    if (bridge) {
+      /* В рамке VK Play VK Bridge НЕ отвечает (там свой mailru.core.js). Если пинг
+         не прошёл — реклама VK недоступна: не гоняем пустые запросы по 90-120 с. */
+      var ping = await send('VKWebAppInit', {}, 4000);
+      bridgeDead = !ping.ok;
+      info(bridgeDead ? 'VK Bridge в рамке не отвечает - реклама VK отключена'
+                      : 'VK Bridge жив, реклама VK доступна');
+    }
     return !!bridge;
   }
+  var bridgeDead = false;
   function send(m, p, ms) {
     if (!bridge) return Promise.resolve({ ok: false, why: 'nobridge' });
     try {
@@ -106,7 +115,7 @@
   /* ---------- реклама: единая точка ---------- */
   var lastAdAt = 0;
   async function showInterstitial() {
-    if (!bridge) return false;
+    if (!bridge || bridgeDead) return false;
     if (!(await supports('VKWebAppShowNativeAds'))) return false;
     var t = Date.now();
     if (t - lastAdAt < 60000) return false;   // не чаще раза в минуту
@@ -117,7 +126,7 @@
   }
   async function showRewarded(cb) {
     var done = function (v) { try { if (typeof cb === 'function') cb(v); } catch (e) {} return v; };
-    if (!bridge) return done(false);
+    if (!bridge || bridgeDead) return done(false);
     if (await supports('VKWebAppShowNativeAds')) {
       var r = await send('VKWebAppShowNativeAds', { ad_format: 'reward' }, 120000);
       var got = !!(r.ok && r.data && (r.data.action === 'goalAchieved' || r.data.is_reward || r.data.result === true));
@@ -131,7 +140,7 @@
     return done(false);
   }
   function showBanner(show) {
-    if (!bridge) return;
+    if (!bridge || bridgeDead) return;
     if (show) {
       send('VKWebAppShowBannerShow', { banner_style: 'promobanner', location: 'bottom' }, 6000)
         .then(function (r) { if (!r.ok) send('VKWebAppShowBannerAd', { banner_location: 'bottom', banner_align: 'center', height_type: 'compact', can_close: false }, 6000); });
@@ -349,7 +358,8 @@
   /* ---------- точка входа ---------- */
   window.VK_PLAY = {
     active: true, appId: APP,
-    ads: { interstitial: showInterstitial, rewarded: showRewarded, banner: showBanner },
+    ads: { interstitial: showInterstitial, rewarded: showRewarded, banner: showBanner,
+           get available() { return !!bridge && !bridgeDead; } },
     pay: { buy: buy, catalog: CATALOG },
     ready: Promise.all([loadBridge(), initIframeApi()]).then(function () {
       if (!window.YaGames) { window.YaGames = { init: sdkOnce }; }
