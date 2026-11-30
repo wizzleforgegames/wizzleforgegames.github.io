@@ -59,14 +59,34 @@
     for (var i = 0; i < BRIDGE_URLS.length; i++) {
       if (await loadOne(BRIDGE_URLS[i])) {
         bridge = window.vkBridge || window.vkConnect || null;
-        if (bridge) { console.log('[VK ADS] bridge loaded'); return true; }
+        if (bridge) {
+          console.log('[VK ADS] bridge loaded');
+          /* В рамке VK Play VK Bridge молчит (там свой mailru.core.js): пингуем и,
+             если ответа нет, больше не дёргаем мост — иначе showInterstitial висит
+             90-120 с и игра стоит. */
+          return pingBridge().then(function (alive) {
+            bridgeDead = !alive;
+            console.log('[VK ADS] bridge alive=' + alive);
+            return alive;
+          });
+        }
       }
     }
     console.log('[VK ADS] bridge not loaded');
     return false;
   }
+  var bridgeDead = false;
+  function pingBridge() {
+    if (!bridge) return Promise.resolve(false);
+    try {
+      return Promise.race([
+        bridge.send('VKWebAppInit', {}).then(function () { return true; }, function () { return false; }),
+        new Promise(function (r) { setTimeout(function () { r(false); }, 4000); })
+      ]);
+    } catch (e) { return Promise.resolve(false); }
+  }
   function sendM(m, p, ms) {
-    if (!bridge || !inVK) return Promise.resolve({ ok: false, why: 'off' });
+    if (!bridge || !inVK || bridgeDead) return Promise.resolve({ ok: false, why: 'off' });
     try {
       var pr = bridge.send(m, p || {}).then(
         function (d) { return { ok: true, data: d }; },
@@ -86,7 +106,7 @@
     sup[m] = true; return true;
   }
   async function check(format) {
-    if (!inVK || !bridge) return false;
+    if (!inVK || !bridge || bridgeDead) return false;
     var r = await sendM('VKWebAppCheckNativeAds', { ad_format: format }, 6000);
     return !!(r.ok && r.data && (r.data.result === true || r.data.is_ready === true || r.data.has_ad));
   }
@@ -120,7 +140,7 @@
     },
     prepareInterstitial: function () { check('interstitial').then(function (v) { hasInter = v; }); },
     showInterstitial: function () {
-      if (!inVK || !bridge) return Promise.resolve(false);
+      if (!inVK || !bridge || bridgeDead) return Promise.resolve(false);
       return supportsM('VKWebAppShowNativeAds').then(function (ok) {
         if (!ok) return false;
         return sendM('VKWebAppShowNativeAds', { ad_format: 'interstitial' }, 90000).then(function (r) {
@@ -131,8 +151,8 @@
     },
     prepareRewarded: function () { check('reward').then(function (v) { hasReward = v; }); },
     showRewarded: function (onReward) {
-      if (!inVK || !bridge) {
-        // вне VK (GitHub Pages / локальный тест) — выдаём награду без рекламы
+      if (!inVK || !bridge || bridgeDead) {
+        // вне VK (Pages/локально) ИЛИ мост VK в рамке VK Play молчит — награда без рекламы
         console.log('[VK ADS] standalone — reward given without ad');
         if (onReward) onReward(true);
         return Promise.resolve(true);
