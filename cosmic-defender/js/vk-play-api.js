@@ -48,7 +48,10 @@
     paymentReceivedCallback: function (data) {
       console.log('[VK Play] paymentReceived:', data);
     },
-    registerUserCallback: function (r) { console.log('[VK Play] registerUser:', r); },
+    registerUserCallback: function (r) {
+      console.log('[VK Play] registerUser:', r);
+      if (r && r.uid) window.vkPlayUser = { uid: String(r.uid), hash: r.hash || '' };
+    },
     errorCallback: function (err) {
       console.warn('[VK Play] error:', err);
     }

@@ -225,13 +225,18 @@
 
       try {
         window.vkPlayApi.paymentFrame({
-          merchant_param: {
-            uid: (window.vkPlayUser && window.vkPlayUser.uid) || 'guest',
-            amount: product.amount.toFixed(2),
-            currency: 'RUB',
-            description: product.name,
-            item_id: product.id
-          },
+          merchant_param: (function () {
+            var u = window.vkPlayUser || {};
+            var mp = {
+              uid: u.uid || 'guest',
+              amount: product.amount.toFixed(2),
+              currency: 'RUB',
+              description: product.name,
+              item_id: product.id
+            };
+            if (u.hash) mp.hash = u.hash;
+            return mp;
+          })(),
           callback: function (result) {
             console.log('[VK IAP] payment result:', result);
             if (result && (result.success || result.status === 'success')) {

@@ -113,7 +113,10 @@
               }
             } catch (e) {}
           },
-          registerUserCallback: function (r) { info('registerUser ответ', r); },
+          registerUserCallback: function (r) {
+            info('registerUser ответ', r);
+            if (r && r.uid) window.VK_PLAY_USER = { uid: String(r.uid), hash: r.hash || '' };
+          },
           paymentReceivedCallback: function (d) { info('paymentReceived', d); },
           errorCallback: function (e) { info('iframeApi error', e); }
         });
@@ -172,10 +175,14 @@
       var uid = (window.VK_PLAY_USER && window.VK_PLAY_USER.uid) || 'guest';
       try {
         a.paymentFrame({
-          merchant_param: {
-            uid: String(uid), amount: Number(item.amount || 0).toFixed(2), currency: 'RUB',
-            description: item.title || item.name || String(item.id), item_id: String(item.id)
-          },
+          merchant_param: (function () {
+            var mp = {
+              uid: String(uid), amount: Number(item.amount || 0).toFixed(2), currency: 'RUB',
+              description: item.title || item.name || String(item.id), item_id: String(item.id)
+            };
+            if (window.VK_PLAY_USER && window.VK_PLAY_USER.hash) mp.hash = window.VK_PLAY_USER.hash;
+            return mp;
+          })(),
           callback: function (r) {
             var ok = !!(r && (r.success || r.status === 'success'));
             info('payment result', r, ok);
