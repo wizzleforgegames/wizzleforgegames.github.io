@@ -37,6 +37,7 @@
     appid: GMRID,
     getLoginStatusCallback: function (status) {
       console.log('[VK Play] login status:', status);
+      window.vkPlayStatus = status;
       if (status && (status.loggedIn || status.auth)) {
         window.vkPlayUser = status.user || { uid: status.uid || 'vk_user' };
         console.log('[VK Play] user:', window.vkPlayUser);
@@ -47,6 +48,7 @@
     paymentReceivedCallback: function (data) {
       console.log('[VK Play] paymentReceived:', data);
     },
+    registerUserCallback: function (r) { console.log('[VK Play] registerUser:', r); },
     errorCallback: function (err) {
       console.warn('[VK Play] error:', err);
     }
@@ -57,6 +59,14 @@
       window.vkPlayApi = api;
       window.vkPlayReady = true;
       console.log('[VK Play] API ready');
+      // статус игрока + регистрация записи: без registerUser платформа отвечает
+      // "User not found" на /billing/frame и /billing/item/list
+      try {
+        if (typeof api.getLoginStatus === 'function') api.getLoginStatus();
+        if (typeof api.registerUser === 'function' && (!window.vkPlayStatus || window.vkPlayStatus.loginStatus !== 2)) {
+          setTimeout(function () { try { api.registerUser(); } catch (e) {} }, 1500);
+        }
+      } catch (e) {}
       // ВАЖНО: authUser() при старте НЕ зовём — VK Play из-за этого уходил
       // в цикл «запрос входа → callback игнорируется → снова вход».
       // Вход запрашиваем только явно (магазин/сохранение) и не чаще раза в минуту.
