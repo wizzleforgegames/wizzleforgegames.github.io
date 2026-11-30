@@ -5,10 +5,28 @@
 <description>Статьи о жанрах браузерных и мобильных игр от студии Wizzle Forge Games</description>
 <language>ru</language>
   <item>
+    <title>Логические игры на телефон: какие бывают и с чего начать</title>
+    <link>https://wizzleforgegames.github.io/blog/logicheskie-igry-na-telefon.html</link>
+    <description>Жанры логических игр на телефон: мерж, блок-пазлы, матчи-3, поиск пар, судоку-подобные и idle. Чем они различаются, что подходит для 5 минут и как тренироваться регулярно.</description>
+    <guid>https://wizzleforgegames.github.io/blog/logicheskie-igry-na-telefon.html</guid>
+  </item>
+  <item>
+    <title>Аркады на телефон: один тап, короткие заходы и рекорды</title>
+    <link>https://wizzleforgegames.github.io/blog/arkady-na-telefon.html</link>
+    <description>Что делает аркаду на телефоне удобной: управление в одну кнопку, вертикальный экран, мгновенный рестарт и честный рекорд. Как устроены «Флаппи Космос» и Cosmic Defender.</description>
+    <guid>https://wizzleforgegames.github.io/blog/arkady-na-telefon.html</guid>
+  </item>
+  <item>
     <title>Игры в дорогу: что взять с собой в поездку без интернета</title>
     <link>https://wizzleforgegames.github.io/blog/igry-v-dorogu.html</link>
     <description>Игры, которые работают офлайн в поезде, самолёте и машине: короткие сессии, сохранение прогресса на устройстве, управление в одну руку. Без скачивания и регистрации.</description>
     <guid>https://wizzleforgegames.github.io/blog/igry-v-dorogu.html</guid>
+  </item>
+  <item>
+    <title>Игры без рекламы на телефон: как играть и не отвлекаться</title>
+    <link>https://wizzleforgegames.github.io/blog/igry-bez-reklamy-na-telefon.html</link>
+    <description>Откуда берётся реклама в бесплатных играх, какая она бывает, как отключить межстраничную рекламу законно и какие семь игр студии играют без роликов между ходами.</description>
+    <guid>https://wizzleforgegames.github.io/blog/igry-bez-reklamy-na-telefon.html</guid>
   </item>
   <item>
     <title>Игры для слабых телефонов: что запускается на старом Android</title>
