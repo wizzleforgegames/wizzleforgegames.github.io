@@ -66,7 +66,7 @@
       // "User not found" на /billing/frame и /billing/item/list
       try {
         if (typeof api.getLoginStatus === 'function') api.getLoginStatus();
-        if (typeof api.registerUser === 'function' && (!window.vkPlayStatus || window.vkPlayStatus.loginStatus !== 2)) {
+        if (typeof api.registerUser === 'function') {
           setTimeout(function () { try { api.registerUser(); } catch (e) {} }, 1500);
         }
       } catch (e) {}

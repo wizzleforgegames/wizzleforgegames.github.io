@@ -107,9 +107,12 @@
             if (uid) window.VK_PLAY_USER = { uid: uid };
             /* платформа заводит запись игрока только после registerUser: без неё
                /billing/item/list и /billing/frame отвечают "User not found" */
+            /* registerUser идемпотентен и для уже вошедших: он возвращает uid+hash,
+               которые нужны в merchant_param. Зовём всегда (один раз). */
             try {
-              if (api && typeof api.registerUser === 'function' && s && s.loginStatus !== 2) {
-                api.registerUser(); info('registerUser вызван');
+              if (api && typeof api.registerUser === 'function' && !window.VK_PLAY_REG_SENT) {
+                window.VK_PLAY_REG_SENT = 1;
+                setTimeout(function () { try { api.registerUser(); info('registerUser вызван'); } catch (e) {} }, 700);
               }
             } catch (e) {}
           },
