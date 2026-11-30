@@ -827,7 +827,7 @@
     }
   }
   function tick() {
-    if (State.finished) return;
+    if (State.finished || State.paused) return;
     State.seconds++;
     if (State.mode === 'blitz') {
       State.deadline--;
@@ -857,7 +857,7 @@
     const scr = $('#screen-game'); if (scr) scr.classList.remove('paused');
     const ov = $('#pause-ov'); if (ov) ov.classList.remove('show');
   }
-  function startTimer() { stopTimer(); State.timer = setInterval(tick, 1000); }
+  function startTimer() { stopTimer(); if (State.paused) return; State.timer = setInterval(tick, 1000); }
   function stopTimer() { if (State.timer) { clearInterval(State.timer); State.timer = null; } }
   function addTime(seconds) {
     if (State.mode !== 'blitz' || State.finished) return false;
