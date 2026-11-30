@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Games for Weak Phones: What Does Not Lag</title>
+<meta name="description" content="Why browser games lag on old phones and what we change to keep them smooth: cached sprites, fewer redraws, small files.">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wizzle Forge Games">
+<meta property="og:title" content="Games for Weak Phones: What Does Not Lag">
+<meta property="og:description" content="Why browser games lag on old phones and what we change to keep them smooth: cached sprites, fewer redraws, small files.">
+<meta property="og:image" content="https://wizzleforgegames.github.io/og/hub.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wizzleforgegames.github.io/en/blog/igry-na-slabyy-telefon.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wizzleforgegames.github.io/og/hub.png">
+<link rel="canonical" href="https://wizzleforgegames.github.io/en/blog/igry-na-slabyy-telefon.html">
+<link rel="alternate" hreflang="ru" href="https://wizzleforgegames.github.io/blog/igry-na-slabyy-telefon.html">
+<link rel="alternate" hreflang="en" href="https://wizzleforgegames.github.io/en/blog/igry-na-slabyy-telefon.html">
+<link rel="alternate" hreflang="x-default" href="https://wizzleforgegames.github.io/blog/igry-na-slabyy-telefon.html">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
+<link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="application/rss+xml" title="Блог Wizzle Forge Games" href="/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Games for Weak Phones: What Does Not Lag", "description": "Why browser games lag on old phones and what we change to keep them smooth: cached sprites, fewer redraws, small files.", "image": "https://wizzleforgegames.github.io/og/hub.png", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "Wizzle Forge Games"}, "publisher": {"@type": "Organization", "name": "Wizzle Forge Games", "logo": {"@type": "ImageObject", "url": "https://wizzleforgegames.github.io/logo.png"}}, "mainEntityOfPage": "https://wizzleforgegames.github.io/en/blog/igry-na-slabyy-telefon.html", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Studio", "item": "https://wizzleforgegames.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://wizzleforgegames.github.io/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Games for Weak Phones: What Does Not Lag", "item": "https://wizzleforgegames.github.io/en/blog/igry-na-slabyy-telefon.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Watermelon 2048: Merge Fruits", "url": "https://wizzleforgegames.github.io/en/watermelon-merge.html"}, {"@type": "ListItem", "position": 2, "name": "Block Blitz — 8x8 block puzzle", "url": "https://wizzleforgegames.github.io/en/blockblastik.html"}, {"@type": "ListItem", "position": 3, "name": "Flappy Cosmos — one tap space arcade", "url": "https://wizzleforgegames.github.io/en/flappy-space.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which of your games are lightest?", "acceptedAnswer": {"@type": "Answer", "text": "The merge puzzle and the block puzzle are the smallest and simplest; the space shooter is also under a megabyte."}}, {"@type": "Question", "name": "Do browser games drain the battery?", "acceptedAnswer": {"@type": "Answer", "text": "An efficiently built canvas game uses less than a 3D game; if your phone heats up in a simple 2D game, the game is redrawing too much."}}, {"@type": "Question", "name": "Is it better to install the APK?", "acceptedAnswer": {"@type": "Answer", "text": "For a weak phone, yes: the installed version starts faster and works offline, with the same save on that device."}}]}</script>
+<meta name="yandex-verification" content="7e10c3d8b7dd8776" />
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114655120', 'ym');
+ym(114655120, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114655120" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body><header class="header" id="top">
+  <div class="container header__inner">
+    <a class="logo" href="../..//"><img src="/logo.png" alt="Wizzle Forge Games"><span>Wizzle&nbsp;Forge&nbsp;Games</span></a>
+    <nav class="nav"><a href="../../#games">Games</a><a href="../../#platforms">Platforms</a><a href="../../#about">Studio</a><a href="../../#blog">Blog</a></nav>
+    <div class="header__actions">
+      <a class="lang-btn" href="/"><i class="fa-solid fa-language"></i><span class="t">RU</span></a>
+      <button class="burger" type="button" aria-label="menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+<section class="ghead">
+  <div class="hero__glow hero__glow--1"></div><div class="hero__glow hero__glow--2"></div>
+  <div class="container hero__inner">
+    <div class="crumbs reveal"><a href="../../">Studio</a> / <a href="../">Blog</a> / <span>Games for Weak Phones: What Does Not Lag</span></div>
+    <span class="tag reveal">Article · 5 min read</span>
+    <h1 class="reveal d1">Games for Weak Phones: What Does Not Lag</h1>
+    <p class="lead reveal d2">A phone stutters in a game usually not because the phone is old, but because the game wastes work every frame. Here is what actually causes lag and how our games are built to stay smooth on a five-year-old device.</p>
+    <div class="hero__cta reveal d3"><a class="btn btn--ghost" href="/blog/igry-na-slabyy-telefon.html"><i class="fa-solid fa-language"></i> Читать по-русски</a></div>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container prose reveal"><h2>Where the lag really comes from</h2><p>The most common cause is redrawing the whole scene every frame, including parts that did not change. The second is creating new graphics objects on the fly — for example, re-rendering a gradient tile thousands of times instead of drawing it once and reusing it.</p><p>Both are invisible to the player but expensive for the processor, and both show up first on older phones: the game heats up, the battery drains, and inputs feel delayed.</p><h2>What we do about it</h2><p>Graphics are pre-rendered once at a base size and then scaled, so a tile with a number on it costs one draw call instead of a dozen. The canvas is resized through a resize observer instead of being rebuilt on every orientation change.</p><p>Files stay small: the whole game is a few megabytes, so it opens quickly on a mobile connection and does not fill the storage of a cheap phone.</p><h2>How to check your own device</h2><p>Open a game with a busy screen and watch two things: whether the animation stays even when dozens of objects move, and whether the phone gets warm within a minute. If both are fine, the game is built efficiently.</p><p>If a game lags everywhere, it is usually the game, not your phone. Try the browser version first — it is free and opens from a link.</p></div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title reveal">Games mentioned here</h2>
+    <div class="other"><a class="reveal d1" href="/en/watermelon-merge.html"><img src="/screenshots/watermelon-merge-s1.webp" alt=""><span><b>Watermelon 2048: Merge Fruits</b><span>Пазл</span></span></a><a class="reveal d2" href="/en/blockblastik.html"><img src="/screenshots/blockblastik-s1.webp" alt=""><span><b>Block Blitz — 8x8 block puzzle</b><span>Блок-пазл</span></span></a><a class="reveal d3" href="/en/flappy-space.html"><img src="/screenshots/flappy-space-s1.webp" alt=""><span><b>Flappy Cosmos — one tap space arcade</b><span>Аркада</span></span></a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section__title reveal">Frequently asked questions</h2>
+    <div class="faq"><div class="faq__item open"><button class="faq__q" type="button">Which of your games are lightest?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>The merge puzzle and the block puzzle are the smallest and simplest; the space shooter is also under a megabyte.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">Do browser games drain the battery?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>An efficiently built canvas game uses less than a 3D game; if your phone heats up in a simple 2D game, the game is redrawing too much.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">Is it better to install the APK?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>For a weak phone, yes: the installed version starts faster and works offline, with the same save on that device.</div></div></div></div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title reveal">Read also</h2>
+    <div class="arts"><a class="art reveal" href="/en/blog/igry-tri-v-ryad.html"><b>Match 3 Games: How the Genre Works</b><span>Match 3 explained: cascades, boosters, level goals and why swapping candies is still fun a</span></a><a class="art reveal" href="/en/blog/igry-2048.html"><b>2048 and Merge Puzzles: How Combining Works</b><span>How 2048 works, why merge games are so addictive and what the fruit version (watermelon 20</span></a><a class="art reveal" href="/en/blog/logicheskie-igry-dlya-detey.html"><b>Logic Games for Children: What a Game Should Teach</b><span>Which browser puzzle games help a child plan, remember and count — and how to keep screen </span></a></div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container footer__inner">
+    <div><span class="footer__tag">Wizzle Forge Games</span> · Making games since 2026 · © <span id="year">2026</span></div>
+    <div class="footer__links">
+      <a href="../../blog/"><i class="fa-regular fa-newspaper"></i> Blog</a>
+      <a href="../../press/">ⓘ Press kit</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="../../pay/test.html">Payments</a>
+      <a href="mailto:wizzleforgegames@gmail.com"><i class="fa-regular fa-envelope"></i> wizzleforgegames@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<div class="lb"><button class="lb__close" type="button"><i class="fa-solid fa-xmark"></i></button><button class="lb__nav prev" type="button"><i class="fa-solid fa-chevron-left"></i></button><img src="" alt=""><button class="lb__nav next" type="button"><i class="fa-solid fa-chevron-right"></i></button></div>
+<script src="/site.js"></script>
+</body></html>
