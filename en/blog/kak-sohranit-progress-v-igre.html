@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Keep Game Progress and Never Lose Your High Scores</title>
+<meta name="description" content="Where browser and Android games store saves, why progress disappears after clearing cache, and how to move a game to a new phone without an account.">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wizzle Forge Games">
+<meta property="og:title" content="How to Keep Game Progress and Never Lose Your High Scores">
+<meta property="og:description" content="Where browser and Android games store saves, why progress disappears after clearing cache, and how to move a game to a new phone without an account.">
+<meta property="og:image" content="https://wizzleforgegames.github.io/og/cosmic-station.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wizzleforgegames.github.io/en/blog/kak-sohranit-progress-v-igre.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wizzleforgegames.github.io/og/cosmic-station.png">
+<link rel="canonical" href="https://wizzleforgegames.github.io/en/blog/kak-sohranit-progress-v-igre.html">
+<link rel="alternate" hreflang="ru" href="https://wizzleforgegames.github.io/blog/kak-sohranit-progress-v-igre.html">
+<link rel="alternate" hreflang="en" href="https://wizzleforgegames.github.io/en/blog/kak-sohranit-progress-v-igre.html">
+<link rel="alternate" hreflang="x-default" href="https://wizzleforgegames.github.io/blog/kak-sohranit-progress-v-igre.html">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
+<link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="application/rss+xml" title="Блог Wizzle Forge Games" href="/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Keep Game Progress and Never Lose Your High Scores", "description": "Where browser and Android games store saves, why progress disappears after clearing cache, and how to move a game to a new phone without an account.", "image": "https://wizzleforgegames.github.io/og/cosmic-station.png", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "Wizzle Forge Games"}, "publisher": {"@type": "Organization", "name": "Wizzle Forge Games", "logo": {"@type": "ImageObject", "url": "https://wizzleforgegames.github.io/logo.png"}}, "mainEntityOfPage": "https://wizzleforgegames.github.io/en/blog/kak-sohranit-progress-v-igre.html", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Studio", "item": "https://wizzleforgegames.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://wizzleforgegames.github.io/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to Keep Game Progress and Never Lose Your High Scores", "item": "https://wizzleforgegames.github.io/en/blog/kak-sohranit-progress-v-igre.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cosmic Station — space idle game", "url": "https://wizzleforgegames.github.io/en/cosmic-station.html"}, {"@type": "ListItem", "position": 2, "name": "Photo Pairs — memory match game", "url": "https://wizzleforgegames.github.io/en/memory-match.html"}, {"@type": "ListItem", "position": 3, "name": "Watermelon 2048: Merge Fruits", "url": "https://wizzleforgegames.github.io/en/watermelon-merge.html"}, {"@type": "ListItem", "position": 4, "name": "Cosmic Defender — Space Shooter Arcade", "url": "https://wizzleforgegames.github.io/en/cosmic-defender.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I move progress from phone to PC?", "acceptedAnswer": {"@type": "Answer", "text": "Not in browser builds: the save is tied to the device and browser. On platforms (Yandex Games, VK Play) progress follows the platform account."}}, {"@type": "Question", "name": "I cleared browser history and the game restarted. Is that normal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: site data was removed with the history. Use the Android version, or exclude the site from cleanup."}}, {"@type": "Question", "name": "How do I keep purchases after reinstalling the app?", "acceptedAnswer": {"@type": "Answer", "text": "The game requests the purchase list from the payment system at startup and returns what you bought — as long as the purchase was made under the same account."}}, {"@type": "Question", "name": "Does private mode keep progress?", "acceptedAnswer": {"@type": "Answer", "text": "No: private-window data is deleted when the window closes. Regular mode or the app is needed for regular play."}}]}</script>
+<meta name="yandex-verification" content="7e10c3d8b7dd8776" />
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114655120', 'ym');
+ym(114655120, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114655120" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body><header class="header" id="top">
+  <div class="container header__inner">
+    <a class="logo" href="../..//"><img src="/logo.png" alt="Wizzle Forge Games"><span>Wizzle&nbsp;Forge&nbsp;Games</span></a>
+    <nav class="nav"><a href="../../#games">Games</a><a href="../../#platforms">Platforms</a><a href="../../#about">Studio</a><a href="../../#blog">Blog</a></nav>
+    <div class="header__actions">
+      <a class="lang-btn" href="/"><i class="fa-solid fa-language"></i><span class="t">RU</span></a>
+      <button class="burger" type="button" aria-label="menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+<section class="ghead">
+  <div class="hero__glow hero__glow--1"></div><div class="hero__glow hero__glow--2"></div>
+  <div class="container hero__inner">
+    <div class="crumbs reveal"><a href="../../">Studio</a> / <a href="../">Blog</a> / <span>How to Keep Game Progress and Never Lose Your High Scores</span></div>
+    <span class="tag reveal">Article · 6 min read</span>
+    <h1 class="reveal d1">How to Keep Game Progress and Never Lose Your High Scores</h1>
+    <p class="lead reveal d2">Progress is lost less often to bugs than to three everyday things: clearing site data, moving to a new phone, uninstalling the app. Here is where saves actually live in browser and Android games, and what to do in advance so your records survive.</p>
+    <div class="hero__cta reveal d3"><a class="btn btn--ghost" href="/blog/kak-sohranit-progress-v-igre.html"><i class="fa-solid fa-language"></i> Читать по-русски</a></div>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container prose reveal"><h2>Where a browser game keeps its save</h2><p>A browser stores the save in localStorage — a small storage box tied to the site address. For wizzleforgegames.github.io it holds completed levels, high scores, purchased items, sound and language settings.</p><p>The important property: the box belongs to one browser on one device. Open the same game in another browser on the same phone and it starts from zero, because that is a different box.</p><p>Another property: private mode lives until the window closes. Play in a private window and the save disappears afterwards — the most common cause of &quot;the game forgot my level&quot;.</p><h2>Three situations that wipe progress</h2><p>Clearing browsing history and site data: localStorage goes with the cache. The Android build helps, because its data is removed only when the app is uninstalled.</p><p>Moving to a new phone: the save does not travel by itself — browser games have no account, so there is no sync. The practical route is to keep playing in one app and move the app with the phone migration.</p><p>Uninstalling the app: on Android, scores live in app data and are deleted with it unless the system offered a cloud backup.</p><h2>How to make sure the records stay</h2><p>First: pick one way to play — browser or app — and do not mix them. Progress in the two is not merged.</p><p>Second: if you play in a browser, add the site to the home screen and exclude our address when clearing site data selectively.</p><p>Third: in Android builds turn on app-data backup in phone settings, so saves migrate to a new phone with the rest of the data.</p><p>Fourth: buy items inside the game rather than &quot;in the hope&quot;: a purchased ad-free pack belongs to the save and is restored with it.</p><h2>What happens to purchases and achievements</h2><p>In browser builds (Yandex Games, VK Play) purchases belong to the platform account: on another device under the same account they are restored automatically.</p><p>In the Android build payment goes through a payment system while the fact of purchase is written into the save: after reinstall the game asks the platform for the purchase list and returns the items.</p><p>Achievements and high scores are part of the save: they do not depend on purchases and are lost only together with localStorage or app data.</p><p>In the idle game Cosmic Station there is extra protection: offline income is computed from device time, so closing the game does not eat your earnings — they return on the next launch.</p></div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title reveal">Games mentioned here</h2>
+    <div class="other"><a class="reveal d1" href="/en/cosmic-station.html"><img src="/screenshots/cosmic-station-s1.webp" alt=""><span><b>Cosmic Station — space idle game</b><span>Idle</span></span></a><a class="reveal d2" href="/en/memory-match.html"><img src="/screenshots/memory-match-s1.webp" alt=""><span><b>Photo Pairs — memory match game</b><span>На память</span></span></a><a class="reveal d3" href="/en/watermelon-merge.html"><img src="/screenshots/watermelon-merge-s1.webp" alt=""><span><b>Watermelon 2048: Merge Fruits</b><span>Пазл</span></span></a><a class="reveal d4" href="/en/cosmic-defender.html"><img src="/screenshots/cosmic-defender-s1.webp" alt=""><span><b>Cosmic Defender — Space Shooter Arcade</b><span>Шутер</span></span></a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section__title reveal">Frequently asked questions</h2>
+    <div class="faq"><div class="faq__item open"><button class="faq__q" type="button">Can I move progress from phone to PC?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Not in browser builds: the save is tied to the device and browser. On platforms (Yandex Games, VK Play) progress follows the platform account.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">I cleared browser history and the game restarted. Is that normal?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Yes: site data was removed with the history. Use the Android version, or exclude the site from cleanup.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">How do I keep purchases after reinstalling the app?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>The game requests the purchase list from the payment system at startup and returns what you bought — as long as the purchase was made under the same account.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">Does private mode keep progress?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>No: private-window data is deleted when the window closes. Regular mode or the app is needed for regular play.</div></div></div></div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title reveal">Read also</h2>
+    <div class="arts"><a class="art reveal" href="/en/blog/besplatnye-igry-bez-registracii.html"><b>Free Browser Games with No Sign-Up: Playable in One Minute</b><span>What &quot;no sign-up&quot; really means: where progress is stored, why the game never asks for a ph</span></a><a class="art reveal" href="/en/blog/korotkie-igry-na-5-minut.html"><b>Five-Minute Games: What to Play in a Queue or on the Bus</b><span>Games with three to five minute rounds: one hand, portrait screen, save at any moment, and</span></a></div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container footer__inner">
+    <div><span class="footer__tag">Wizzle Forge Games</span> · Making games since 2026 · © <span id="year">2026</span></div>
+    <div class="footer__links">
+      <a href="../../blog/"><i class="fa-regular fa-newspaper"></i> Blog</a>
+      <a href="../../press/">ⓘ Press kit</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="../../pay/test.html">Payments</a>
+      <a href="/sitemap.xml"><i class="fa-solid fa-sitemap"></i> Sitemap</a>
+      <a href="/rss.xml"><i class="fa-solid fa-rss"></i> RSS</a>
+      <a href="mailto:wizzleforgegames@gmail.com"><i class="fa-regular fa-envelope"></i> wizzleforgegames@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<div class="lb"><button class="lb__close" type="button"><i class="fa-solid fa-xmark"></i></button><button class="lb__nav prev" type="button"><i class="fa-solid fa-chevron-left"></i></button><img src="" alt=""><button class="lb__nav next" type="button"><i class="fa-solid fa-chevron-right"></i></button></div>
+<script src="/site.js"></script>
+</body></html>
