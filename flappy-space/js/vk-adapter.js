@@ -138,6 +138,20 @@
     return apiReady;
   }
 
+  /* Платформа сама дописывает в URL рамки uid и sign (проверено 30.11 в живой рамке
+     vkplay.ru/app/51962: ...&appid=51962&uid=312506996&sign=<hex>). Читаем их сразу —
+     так merchant_param получает настоящие uid/hash даже если userInfo/registerUser
+     не успели или не отвечают. */
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      var u = q.get('uid') || q.get('user_id');
+      if (u && !window.VK_PLAY_USER) window.VK_PLAY_USER = { uid: String(u), hash: q.get('sign') || q.get('hash') || '' };
+      else if (window.VK_PLAY_USER && !window.VK_PLAY_USER.hash) window.VK_PLAY_USER.hash = q.get('sign') || q.get('hash') || '';
+      if (q.get('appid') && !window.VK_PLAY_APP_ID) window.VK_PLAY_APP_ID = q.get('appid');
+    } catch (e) {}
+  })();
+
   /* ---------- реклама: единая точка ---------- */
   var lastAdAt = 0;
   async function showInterstitial() {
