@@ -5,6 +5,18 @@
 <description>Статьи о жанрах браузерных и мобильных игр от студии Wizzle Forge Games</description>
 <language>ru</language>
   <item>
+    <title>Шутеры на телефон: вертикальные, офлайн и без джойстика</title>
+    <link>https://wizzleforgegames.github.io/blog/shutery-na-telefon.html</link>
+    <description>Виды шутеров на телефон: вертикальный, top-down, тир и twin-stick. Почему экранный джойстик портит игру, как управлять пальцем и какие шутеры студии работают без интернета.</description>
+    <guid>https://wizzleforgegames.github.io/blog/shutery-na-telefon.html</guid>
+  </item>
+  <item>
+    <title>Игры на компьютер бесплатно без скачивания: что идёт в браузере</title>
+    <link>https://wizzleforgegames.github.io/blog/igry-na-kompyuter-bez-skachivaniya.html</link>
+    <description>Браузерные игры на ПК без установки: какие жанры удобны с клавиатуры и мыши, как не потерять прогресс, что делать при тормозах и какие семь игр студии работают в браузере.</description>
+    <guid>https://wizzleforgegames.github.io/blog/igry-na-kompyuter-bez-skachivaniya.html</guid>
+  </item>
+  <item>
     <title>Логические игры на телефон: какие бывают и с чего начать</title>
     <link>https://wizzleforgegames.github.io/blog/logicheskie-igry-na-telefon.html</link>
     <description>Жанры логических игр на телефон: мерж, блок-пазлы, матчи-3, поиск пар, судоку-подобные и idle. Чем они различаются, что подходит для 5 минут и как тренироваться регулярно.</description>
@@ -39,6 +51,12 @@
     <link>https://wizzleforgegames.github.io/blog/kak-sobrat-arbuz-v-2048.html</link>
     <description>Разбор мерж-аркады 2048: цепочка фруктов, игра от угла, что делать при переполненном поле и какие решения приводят к проигрышу. Плюс правила нашей «Арбуз 2048».</description>
     <guid>https://wizzleforgegames.github.io/blog/kak-sobrat-arbuz-v-2048.html</guid>
+  </item>
+  <item>
+    <title>Игры для девочек на телефон: спокойные жанры без спешки</title>
+    <link>https://wizzleforgegames.github.io/blog/igry-dlya-devochek-na-telefon.html</link>
+    <description>Какие игры на телефон подходят девочкам 6-12 лет: матчи-3, поиск пар, мерж и idle без драки и таймеров. Лимит времени, реклама и игры вдвоём с родителями.</description>
+    <guid>https://wizzleforgegames.github.io/blog/igry-dlya-devochek-na-telefon.html</guid>
   </item>
   <item>
     <title>Бесплатные браузерные игры без регистрации: во что играть за минуту</title>
