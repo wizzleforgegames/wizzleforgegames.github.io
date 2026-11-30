@@ -240,6 +240,56 @@
       },
       flushAchievements: function () { return Promise.resolve({ total: Object.keys(achLoad()).length }); }
     };
+    /* Yandex-style achievements API on top of the same local store.
+       The game declares its ids via window.VK_PLAY_ACHIEVEMENTS (array of
+       strings or {id,title}); without that list VK Play has no dashboard to
+       read them from, so getList() stays empty and games skip the bridge. */
+    var ACH_IDS = [];
+    try {
+      var raw = window.VK_PLAY_ACHIEVEMENTS || [];
+      if (typeof raw === 'string') raw = JSON.parse(raw);
+      (raw || []).forEach(function (x) {
+        var id = (x && (x.id || x.uniqueId)) || (typeof x === 'string' ? x : '');
+        if (id) ACH_IDS.push({ id: String(id), title: (x && x.title) || String(id),
+                               goal: (x && (x.goal || x.steps)) || 1 });
+      });
+    } catch (e) {}
+    function achProg() { try { return JSON.parse(localStorage.getItem(ACH_KEY + '_p') || '{}'); } catch (e) { return {}; } }
+    function achProgSave(o) { try { localStorage.setItem(ACH_KEY + '_p', JSON.stringify(o)); } catch (e) {} }
+    var achievements = {
+      isAvailable: function () { return true; },
+      getList: function () {
+        return Promise.resolve({ achievements: ACH_IDS.map(function (a) {
+          return { uniqueId: a.id, parentId: null, title: a.title, description: a.title,
+                   text: a.title, image: null, percentCompleted: achLoad()[a.id] ? 100 : 0,
+                   displaySchema: 'DEFAULT' };
+        }) });
+      },
+      getProgress: function () {
+        var have = achLoad(), pr = achProg();
+        var items = ACH_IDS.map(function (a) {
+          var done = !!have[a.id], cur = Math.min(a.goal, Number(pr[a.id] || 0) || (done ? a.goal : 0));
+          return { uniqueId: a.id, completed: done, currentSteps: cur, steps: a.goal,
+                   percentCompleted: a.goal ? Math.round(cur / a.goal * 100) : (done ? 100 : 0) };
+        });
+        return Promise.resolve({ achievements: items, items: items, progress: items });
+      },
+      setProgress: function (o) {
+        var id = o && (o.uniqueId || o.id); if (!id) return Promise.resolve({ changed: false, completed: false });
+        var goal = 1; ACH_IDS.forEach(function (a) { if (a.id === id) goal = a.goal || 1; });
+        var val = Number(o.value); if (!isFinite(val)) val = 0;
+        if (o.completed === true || val >= goal) val = goal;
+        var pr = achProg(), old = Number(pr[id] || 0);
+        var have = achLoad(), was = !!have[id];
+        if (val > old) { pr[id] = val; achProgSave(pr); }
+        if (val >= goal && !was) { have[id] = Date.now(); achSave(have); }
+        var done = !!have[id];
+        return Promise.resolve({ changed: (val > old) || (done !== was), completed: done,
+                                 currentSteps: Math.min(goal, val), steps: goal });
+      },
+      showNotifications: function () { return Promise.resolve(null); },
+      getAvailableForPlayer: function () { return Promise.resolve({ available: true }); }
+    };
     var ysdk = {
       app: { id: String(APP) },
       adv: adv, payments: payments, player: player,
@@ -262,6 +312,7 @@
                       setScore: function () { return Promise.resolve(); },
                       getEntries: function () { return Promise.resolve({ userScore: null, entries: [] }); },
                       getDescription: function () { return Promise.resolve(null); } },
+      achievements: achievements,
       stats: { event: function () {} },
       actions: { ABTest: { getConfig: function () { return Promise.resolve({ variants: [] }); },
                            isControlExperiment: function () { return true; } } },
