@@ -101,12 +101,26 @@
       try {
         var p = window.iframeApi({
           appid: String(APP),
-          getLoginStatusCallback: function (s) { window.VK_PLAY_USER = (s && (s.loggedIn || s.auth)) ? (s.user || { uid: s.uid }) : null; },
+          getLoginStatusCallback: function (s) {
+            window.VK_PLAY_STATUS = s;
+            var uid = s && (s.uid || (s.user && (s.user.uid || s.user.id)) || s.user_id || s.userId);
+            if (uid) window.VK_PLAY_USER = { uid: uid };
+            /* платформа заводит запись игрока только после registerUser: без неё
+               /billing/item/list и /billing/frame отвечают "User not found" */
+            try {
+              if (api && typeof api.registerUser === 'function' && s && s.loginStatus !== 2) {
+                api.registerUser(); info('registerUser вызван');
+              }
+            } catch (e) {}
+          },
+          registerUserCallback: function (r) { info('registerUser ответ', r); },
           paymentReceivedCallback: function (d) { info('paymentReceived', d); },
           errorCallback: function (e) { info('iframeApi error', e); }
         });
         var a = await Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, 9000); })]);
-        api = a; info('iframeApi готов:', !!a); res(a);
+        api = a; info('iframeApi готов:', !!a);
+        try { if (a && typeof a.getLoginStatus === 'function') a.getLoginStatus(); } catch (e) {}
+        res(a);
       } catch (e) { info('iframeApi init fail', e); res(null); }
     });
     return apiReady;
