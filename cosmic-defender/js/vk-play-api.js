@@ -48,6 +48,11 @@
     paymentReceivedCallback: function (data) {
       console.log('[VK Play] paymentReceived:', data);
     },
+    userInfoCallback: function (u) {
+      console.log('[VK Play] userInfo:', u);
+      var id = u && (u.uid || u.user_id || u.userId || (u.user && (u.user.uid || u.user.id)));
+      if (id) window.vkPlayUser = { uid: String(id), hash: (u && u.hash) || '' };
+    },
     registerUserCallback: function (r) {
       console.log('[VK Play] registerUser:', r);
       if (r && r.uid) window.vkPlayUser = { uid: String(r.uid), hash: r.hash || '' };
@@ -66,6 +71,7 @@
       // "User not found" на /billing/frame и /billing/item/list
       try {
         if (typeof api.getLoginStatus === 'function') api.getLoginStatus();
+        if (typeof api.userInfo === 'function') setTimeout(function () { try { api.userInfo(); } catch (e) {} }, 900);
         if (typeof api.registerUser === 'function') {
           setTimeout(function () { try { api.registerUser(); } catch (e) {} }, 1500);
         }
