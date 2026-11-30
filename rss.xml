@@ -5,6 +5,18 @@
 <description>Статьи о жанрах браузерных и мобильных игр от студии Wizzle Forge Games</description>
 <language>ru</language>
   <item>
+    <title>Игры, которые не сажают батарею: что реально разряжает телефон</title>
+    <link>https://wizzleforgegames.github.io/blog/igry-kotorye-ne-sazhayut-batareyu.html</link>
+    <description>Почему игры греют телефон и сажают заряд: 3D, сеть, яркость, вибрация. Какие жанры расходуют батарею меньше всего, как настроить игру и телефон и сколько играет лёгкая браузерная игра.</description>
+    <guid>https://wizzleforgegames.github.io/blog/igry-kotorye-ne-sazhayut-batareyu.html</guid>
+  </item>
+  <item>
+    <title>Лёгкие игры на телефон, которые не занимают память</title>
+    <link>https://wizzleforgegames.github.io/blog/legkie-igry-na-telefon.html</link>
+    <description>Сколько весят игры на самом деле: 2-22 МБ против гигабайтов. Почему браузерные сборки не занимают память телефона, какие жанры самые лёгкие и как освободить место, не удаляя игру.</description>
+    <guid>https://wizzleforgegames.github.io/blog/legkie-igry-na-telefon.html</guid>
+  </item>
+  <item>
     <title>Шутеры на телефон: вертикальные, офлайн и без джойстика</title>
     <link>https://wizzleforgegames.github.io/blog/shutery-na-telefon.html</link>
     <description>Виды шутеров на телефон: вертикальный, top-down, тир и twin-stick. Почему экранный джойстик портит игру, как управлять пальцем и какие шутеры студии работают без интернета.</description>
@@ -27,6 +39,12 @@
     <link>https://wizzleforgegames.github.io/blog/arkady-na-telefon.html</link>
     <description>Что делает аркаду на телефоне удобной: управление в одну кнопку, вертикальный экран, мгновенный рестарт и честный рекорд. Как устроены «Флаппи Космос» и Cosmic Defender.</description>
     <guid>https://wizzleforgegames.github.io/blog/arkady-na-telefon.html</guid>
+  </item>
+  <item>
+    <title>Игры без скачивания на телефон: что запускается прямо в браузере</title>
+    <link>https://wizzleforgegames.github.io/blog/igry-bez-skachivaniya-na-telefon.html</link>
+    <description>Браузерные игры на телефон без установки: какие жанры работают с тач-экрана, сколько весит страница, как не потерять прогресс и что делать, если интернет ловит плохо.</description>
+    <guid>https://wizzleforgegames.github.io/blog/igry-bez-skachivaniya-na-telefon.html</guid>
   </item>
   <item>
     <title>Игры в дорогу: что взять с собой в поездку без интернета</title>
