@@ -311,5 +311,32 @@
     platformAchievements: function () { return Promise.resolve([]); }
   };
 
+
+  /* =====================================================
+     SHARE — VK Play: VKWebAppShare. main.js зовёт window.ysdk.share(...),
+     поэтому в VK-окружении подставляем свой фасад с share.
+     ===================================================== */
+  function vkShare(payload) {
+    var link = (payload && (payload.link || payload.url || payload.href)) || location.href;
+    var text = (payload && (payload.text || payload.title)) || '';
+    try { detectVK(); } catch (e) {}
+    return Promise.resolve(loadBridge()).then(function () {
+      return sendM('VKWebAppShare', { link: link }, 15000);
+    }).then(function (r) {
+      if (r.ok) return { result: 'OK' };
+      try { if (text && navigator.clipboard) navigator.clipboard.writeText(text + ' ' + link); } catch (e) {}
+      return { result: 'FAILED' };
+    });
+  }
+  try {
+    if (!window.ysdk || typeof window.ysdk.share !== 'function') {
+      window.ysdk = Object.assign({}, window.ysdk || {}, {
+        share: vkShare,
+        shareUrl: function (u) { return vkShare({ link: u }); }
+      });
+    }
+  } catch (e) {}
+  window.VK_SHARE = vkShare;
+
   console.log('[VK] hooks installed (NativeBilling + NativeAds + NativeBoard)');
 })();
