@@ -5,16 +5,34 @@
 <description>Статьи о жанрах браузерных и мобильных игр от студии Wizzle Forge Games</description>
 <language>ru</language>
   <item>
+    <title>Игры в дорогу: что взять с собой в поездку без интернета</title>
+    <link>https://wizzleforgegames.github.io/blog/igry-v-dorogu.html</link>
+    <description>Игры, которые работают офлайн в поезде, самолёте и машине: короткие сессии, сохранение прогресса на устройстве, управление в одну руку. Без скачивания и регистрации.</description>
+    <guid>https://wizzleforgegames.github.io/blog/igry-v-dorogu.html</guid>
+  </item>
+  <item>
     <title>Игры на двоих на одном телефоне: как играть вместе без интернета</title>
     <link>https://wizzleforgegames.github.io/blog/igry-na-dvoih-na-odnom-telefone.html</link>
     <description>Подборка игр, в которые можно играть вдвоём на одном устройстве — по очереди и наперегонки: «Блок Блиц», «Арбуз 2048», «Три в ряд» и «Найди Пары».</description>
     <guid>https://wizzleforgegames.github.io/blog/igry-na-dvoih-na-odnom-telefone.html</guid>
   </item>
   <item>
+    <title>Игры на Новый год: во что играть зимой всей семьёй</title>
+    <link>https://wizzleforgegames.github.io/blog/igry-na-novyy-god.html</link>
+    <description>Подборка зимних игр для праздничного стола и каникул: на двоих на одном телефоне, на память, блок-пазлы и арбуз 2048. Без установки и регистрации.</description>
+    <guid>https://wizzleforgegames.github.io/blog/igry-na-novyy-god.html</guid>
+  </item>
+  <item>
     <title>Игры про космос на телефон: шутер, аркада и idle-станция</title>
     <link>https://wizzleforgegames.github.io/blog/igry-pro-kosmos-na-telefon.html</link>
     <description>Три космические игры студии: «Космический шутер: Cosmic Defender», «Флаппи Космос» и «Звёздная станция» — жанры, управление и чем они отличаются.</description>
     <guid>https://wizzleforgegames.github.io/blog/igry-pro-kosmos-na-telefon.html</guid>
+  </item>
+  <item>
+    <title>Игры для тренировки внимания и концентрации</title>
+    <link>https://wizzleforgegames.github.io/blog/igry-dlya-trenirovki-vnimaniya.html</link>
+    <description>Какие механики действительно тренируют внимание: поиск пар, удержание схемы, переключение между задачами. Простые браузерные игры без установки.</description>
+    <guid>https://wizzleforgegames.github.io/blog/igry-dlya-trenirovki-vnimaniya.html</guid>
   </item>
   <item>
     <title>Браузерные игры без скачивания и регистрации: во что играть прямо сейчас</title>
