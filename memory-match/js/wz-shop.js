@@ -140,13 +140,12 @@
 
   /* ---------- покупки ---------- */
   function rbk(p) {
-    var login = C.rbkLogin || 'wizzleforgegames', pass1 = C.rbkPass1 || 'TK2WLN14OM4P12MR';
+    var login = C.rbkLogin || 'COSMIC_DEFENDER', pass1 = C.rbkPass1 || 'uvs0p334FRD1jtNXPVCe';
     var inv = Date.now() % 1000000000, sum = String(p.price);
-    var rec = '{"items":[{"name":"' + String(p.title).replace(/[^\p{L}\p{N}._-]/gu, '-') + '","price":' + p.price +
-              ',"quantity":1,"tax":0,"payment_method":1,"measure":10}]}';
-    var sig = md5(login + ':' + sum + ':' + inv + ':' + encodeURIComponent(rec) + ':' + pass1 + ':Shp_prod=' + p.id);
+    /* подпись магазина COSMIC_DEFENDER: MD5(login:sum:inv:pass1:Shp_prod=id); Receipt в подписи НЕ участвует */
+    var sig = md5(login + ':' + sum + ':' + inv + ':' + pass1 + ':Shp_prod=' + p.id);
     var u = 'https://auth.robokassa.ru/Merchant/Index.aspx?MerchantLogin=' + login + '&OutSum=' + sum + '&InvId=' + inv +
-      '&Description=' + encodeURIComponent(p.title) + '&Receipt=' + encodeURIComponent(rec) + '&Shp_prod=' + p.id +
+      '&Description=' + encodeURIComponent(p.title) + '&Shp_prod=' + p.id +
       '&SignatureValue=' + sig + '&Encoding=UTF-8';
     try { localStorage.setItem('wz_back', JSON.stringify({url: location.href, t: Date.now()})); } catch (e) {}
     var w = null; try { w = window.open(u, '_blank'); } catch (e) {}

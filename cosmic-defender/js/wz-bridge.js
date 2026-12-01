@@ -16,7 +16,7 @@
   } catch (e) {}
   if (inVK) { window.WZ_PLATFORM = 'vkplay'; return; }
 
-  var LOGIN = 'wizzleforgegames', PASS1 = 'TK2WLN14OM4P12MR';
+  var LOGIN = 'COSMIC_DEFENDER', PASS1 = 'uvs0p334FRD1jtNXPVCe';
   var PRODUCTS = {
     novaPrime:   { sum: 199, title: 'Cosmic Defender: корабль NOVA PRIME' },
     noads:       { sum: 149, title: 'Cosmic Defender: без рекламы' },
@@ -49,11 +49,10 @@
     var clean = function (s) { return String(s).replace(/[^\p{L}\p{N}._-]/gu, '-').replace(/-+/g, '-').slice(0, 100); };
     var receipt = '{"items":[{"name":"' + clean(P.title) + '","quantity":1,"sum":' + P.sum +
                   ',"payment_method":"full_payment","payment_object":"commodity","tax":"none"}]}';
-    var parts = [LOGIN, String(P.sum), inv, encodeURIComponent(receipt), PASS1, 'Shp_prod=' + productId];
+    var parts = [LOGIN, String(P.sum), inv, PASS1, 'Shp_prod=' + productId];
     var sig = MD5(parts.join(':'));
     var url = 'https://auth.robokassa.ru/Merchant/Index.aspx?MerchantLogin=' + encodeURIComponent(LOGIN) +
               '&OutSum=' + encodeURIComponent(P.sum) + '&InvId=' + encodeURIComponent(inv) +
-              '&Description=' + encodeURIComponent(P.title) + '&Receipt=' + encodeURIComponent(receipt) +
               '&Shp_prod=' + encodeURIComponent(productId) + '&SuccessURL=' +
               encodeURIComponent('https://wizzleforgegames.github.io/pay/success.html?prod=' + productId) +
               '&FailURL=' + encodeURIComponent('https://wizzleforgegames.github.io/pay/fail.html') +
