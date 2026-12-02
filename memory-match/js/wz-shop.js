@@ -142,10 +142,12 @@
   function rbk(p) {
     var login = C.rbkLogin || 'COSMIC_DEFENDER', pass1 = C.rbkPass1 || 'uvs0p334FRD1jtNXPVCe';
     var inv = Date.now() % 1000000000, sum = String(p.price);
-    /* подпись магазина COSMIC_DEFENDER: MD5(login:sum:inv:pass1:Shp_prod=id); Receipt в подписи НЕ участвует */
-    var sig = md5(login + ':' + sum + ':' + inv + ':' + pass1 + ':Shp_prod=' + p.id);
+    /* подпись COSMIC_DEFENDER: MD5(login:sum:inv:<Receipt raw json>:pass1:Shp_prod=id) — чек обязателен для Робочеков СМЗ */
+    var nm = String(p.title).replace(/[^\p{L}\p{N}._ -]/gu, '-').replace(/-+/g, '-').slice(0, 100);
+    var rcpt = '{"items":[{"name":"' + nm + '","quantity":1,"sum":' + sum + ',"payment_method":"full_payment","payment_object":"commodity","tax":"none"}]}';
+    var sig = md5(login + ':' + sum + ':' + inv + ':' + rcpt + ':' + pass1 + ':Shp_prod=' + p.id);
     var u = 'https://auth.robokassa.ru/Merchant/Index.aspx?MerchantLogin=' + login + '&OutSum=' + sum + '&InvId=' + inv +
-      '&Description=' + encodeURIComponent(p.title) + '&Shp_prod=' + p.id +
+      '&Description=' + encodeURIComponent(p.title) + '&Receipt=' + encodeURIComponent(rcpt) + '&Shp_prod=' + p.id +
       '&SignatureValue=' + sig + '&Encoding=UTF-8';
     try { localStorage.setItem('wz_back', JSON.stringify({url: location.href, t: Date.now()})); } catch (e) {}
     var w = null; try { w = window.open(u, '_blank'); } catch (e) {}

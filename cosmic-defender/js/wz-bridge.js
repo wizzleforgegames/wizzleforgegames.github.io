@@ -49,11 +49,11 @@
     var clean = function (s) { return String(s).replace(/[^\p{L}\p{N}._-]/gu, '-').replace(/-+/g, '-').slice(0, 100); };
     var receipt = '{"items":[{"name":"' + clean(P.title) + '","quantity":1,"sum":' + P.sum +
                   ',"payment_method":"full_payment","payment_object":"commodity","tax":"none"}]}';
-    var parts = [LOGIN, String(P.sum), inv, PASS1, 'Shp_prod=' + productId];
+    var parts = [LOGIN, String(P.sum), inv, receipt, PASS1, 'Shp_prod=' + productId];
     var sig = MD5(parts.join(':'));
     var url = 'https://auth.robokassa.ru/Merchant/Index.aspx?MerchantLogin=' + encodeURIComponent(LOGIN) +
               '&OutSum=' + encodeURIComponent(P.sum) + '&InvId=' + encodeURIComponent(inv) +
-              '&Shp_prod=' + encodeURIComponent(productId) + '&SuccessURL=' +
+              '&Receipt=' + encodeURIComponent(receipt) + '&Shp_prod=' + encodeURIComponent(productId) + '&SuccessURL=' +
               encodeURIComponent('https://wizzleforgegames.github.io/pay/success.html?prod=' + productId) +
               '&FailURL=' + encodeURIComponent('https://wizzleforgegames.github.io/pay/fail.html') +
               '&SignatureValue=' + sig + '&Encoding=UTF-8';
