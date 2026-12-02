@@ -35,7 +35,7 @@ code{display:block;text-align:left;background:#10132a;border:1px solid #2a2f55;b
 </div>
 <label>Название товара (для чека)</label><input id="desc" value="Тест оплаты Wizzle Forge">
 <label>Shp_prod (идентификатор товара)</label><input id="prod" value="test">
-<div class="chk"><input type="checkbox" id="rcpt" checked><span>передать чек Receipt (нужен для самозанятого и части способов оплаты)</span></div>
+<div class="chk"><input type="checkbox" id="rcpt"><span>передать чек Receipt (НЕ включать: у магазина не подключена фискализация — с Receipt Robokassa даёт ошибку 29)</span></div>
 <div class="chk"><input type="checkbox" id="istest"><span>тестовый режим IsTest=1 (подпись по Паролю №2)</span></div>
 <a class="btn" id="go" href="#">Открыть форму оплаты</a>
 <a class="btn alt" id="copy" href="#">Скопировать ссылку</a>
@@ -60,12 +60,6 @@ function build() {
   var parts = [LOGIN, sum, inv];
   var q = 'MerchantLogin=' + encodeURIComponent(LOGIN) + '&OutSum=' + encodeURIComponent(sum) +
           '&InvId=' + encodeURIComponent(inv) + '&Description=' + encodeURIComponent(desc);
-  if ($('rcpt').checked) {
-    var r = '{"items":[{"name":"' + clean(desc) + '","quantity":1,"sum":' + sum +
-            ',"payment_method":"full_payment","payment_object":"commodity","tax":"none"}]}';
-    parts.push(encodeURIComponent(r));
-    q += '&Receipt=' + encodeURIComponent(r);
-  }
   parts.push(pass);
   if (prod) { parts.push('Shp_prod=' + prod); q += '&Shp_prod=' + encodeURIComponent(prod); }
   if ($('istest').checked) q += '&IsTest=1';
