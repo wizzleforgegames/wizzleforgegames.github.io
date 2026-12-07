@@ -47,6 +47,17 @@
     },
     paymentReceivedCallback: function (data) {
       console.log('[VK Play] paymentReceived:', data);
+      /* платформа сообщает об оплате ТОЛЬКО колбэками инициализации —
+         через них и закрываем ожидание покупки в vk-hook.js */
+      try { if (typeof window.__vkPayCb === 'function') window.__vkPayCb('ok', data); } catch (e) {}
+    },
+    paymentWindowClosedCallback: function () {
+      console.log('[VK Play] paymentWindowClosed');
+      try { if (typeof window.__vkPayCb === 'function') window.__vkPayCb('closed'); } catch (e) {}
+    },
+    paymentCanceledCallback: function (d) {
+      console.log('[VK Play] paymentCanceled:', d);
+      try { if (typeof window.__vkPayCb === 'function') window.__vkPayCb('cancel', d); } catch (e) {}
     },
     userInfoCallback: function (u) {
       console.log('[VK Play] userInfo:', u);

@@ -92,6 +92,16 @@
 
   /* ---------- VK Play iframeApi: платежи ---------- */
   var api = null, apiReady = null;
+  /* Платформа сообщает об исходе платежа только колбэками инициализации,
+     поэтому держим «ожидающую» покупку здесь и резолвим её из колбэка. */
+  var payWait = null;
+  function firePay(kind, data) {
+    var w = payWait; if (!w) return; payWait = null;
+    try { if (kind === 'ok') w.res({ success: true, id: w.id, purchaseToken: 'vk-' + Date.now(), data: data });
+      else w.res({ success: false, canceled: true, id: w.id, reason: kind }); }
+    catch (e) {}
+  }
+
   function initIframeApi() {
     if (apiReady) return apiReady;
     apiReady = new Promise(async function (res) {
@@ -126,7 +136,9 @@
             info('registerUser ответ', r);
             if (r && r.uid) window.VK_PLAY_USER = { uid: String(r.uid), hash: r.hash || '' };
           },
-          paymentReceivedCallback: function (d) { info('paymentReceived', d); },
+          paymentReceivedCallback: function (d) { info('paymentReceived', d); firePay('ok', d); },
+          paymentWindowClosedCallback: function () { info('paymentWindowClosed'); firePay('closed'); },
+          paymentCanceledCallback: function (d) { info('paymentCanceled', d); firePay('cancel', d); },
           errorCallback: function (e) { info('iframeApi error', e); }
         });
         var a = await Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, 9000); })]);
@@ -190,29 +202,38 @@
   }
 
   /* ---------- платежи VK Play ---------- */
-  var CATALOG = window.VK_PLAY_PRODUCTS || {};
+  /* Каталог читаем ЛЕНИВО: игра объявляет window.VK_PLAY_PRODUCTS после адаптера
+     (cosmic-defender), иначе onSnapshot остаётся пустым и покупка не находится. */
+  function CATALOG() { return window.VK_PLAY_PRODUCTS || {}; }
   function buy(item) {
     return new Promise(async function (res) {
       var a = await initIframeApi();
-      if (!a || typeof a.paymentFrame !== 'function') { info('paymentFrame недоступен'); return res({ success: false, canceled: true }); }
+      if (!a) { info('iframeApi не готов — платёж не открыт'); return res({ success: false, canceled: true, reason: 'no_api' }); }
       var uid = (window.VK_PLAY_USER && window.VK_PLAY_USER.uid) || 'guest';
+      var mp = {
+        uid: String(uid), amount: Number(item.amount || 0).toFixed(2), currency: 'RUB',
+        description: String(item.title || item.name || item.id || 'purchase').slice(0, 50),
+        item_id: String(item.id)
+      };
+      if (window.VK_PLAY_USER && window.VK_PLAY_USER.hash) mp.hash = window.VK_PLAY_USER.hash;
+      var done = false, w = null;
+      var finish = function (v) { if (done) return; done = true; if (w) clearTimeout(w.tm); if (payWait === w) payWait = null; res(v); };
+      w = { res: finish, id: item.id, tm: setTimeout(function () {
+        finish({ success: false, canceled: true, id: item.id, reason: 'timeout' });
+      }, 300000) };
+      payWait = w;
       try {
-        a.paymentFrame({
-          merchant_param: (function () {
-            var mp = {
-              uid: String(uid), amount: Number(item.amount || 0).toFixed(2), currency: 'RUB',
-              description: item.title || item.name || String(item.id), item_id: String(item.id)
-            };
-            if (window.VK_PLAY_USER && window.VK_PLAY_USER.hash) mp.hash = window.VK_PLAY_USER.hash;
-            return mp;
-          })(),
-          callback: function (r) {
-            var ok = !!(r && (r.success || r.status === 'success'));
-            info('payment result', r, ok);
-            res({ success: ok, canceled: !ok, id: item.id, purchaseToken: ok ? ('vk-' + Date.now()) : undefined });
-          }
-        });
-      } catch (e) { info('paymentFrame error', e); res({ success: false, canceled: true }); }
+        /* товары, заведённые в кабинете (ItemDef), продаём через paymentFrameItem —
+           цену выставляет сама платформа */
+        var vkid = item.vkid || (window.VK_PLAY_ITEM_IDS || {})[String(item.id)];
+        if (vkid && typeof a.paymentFrameItem === 'function') {
+          a.paymentFrameItem({ ids: String(vkid), merchant_param: mp });
+          info('paymentFrameItem', vkid, mp);
+        } else {
+          a.paymentFrame({ merchant_param: mp });
+          info('paymentFrame', mp);
+        }
+      } catch (e) { info('paymentFrame error', e); payWait = null; res({ success: false, canceled: true, id: item.id, reason: 'throw' }); }
     });
   }
 
@@ -248,12 +269,12 @@
     var payments = {
       init: function () { return Promise.resolve(); },
       initCatalog: function () { return Promise.resolve(); },
-      getPrices: function () { return Promise.resolve(Object.keys(CATALOG).map(function (k) { return { id: k, price: String(CATALOG[k].amount), productId: k }; })); },
+      getPrices: function () { return Promise.resolve(Object.keys(CATALOG()).map(function (k) { return { id: k, price: String(CATALOG()[k].amount), productId: k }; })); },
       getCatalogItems: function () { return payments.getPrices(); },
-      getItemById: function (id) { return Promise.resolve(CATALOG[id] ? Object.assign({ id: id }, CATALOG[id]) : null); },
+      getItemById: function (id) { var c = CATALOG(); return Promise.resolve(c[id] ? Object.assign({ id: id }, c[id]) : null); },
       getPurchases: function () { try { return Promise.resolve(JSON.parse(localStorage.getItem('vkplay_purchases') || '[]')); } catch (e) { return Promise.resolve([]); } },
       purchase: function (id) {
-        var it = CATALOG[id]; if (!it) return Promise.resolve({ success: false, canceled: true });
+        var it = CATALOG()[id]; if (!it) return Promise.resolve({ success: false, canceled: true });
         return buy(Object.assign({ id: id }, it)).then(function (r) {
           if (r.success) {
             var ps; try { ps = JSON.parse(localStorage.getItem('vkplay_purchases') || '[]'); } catch (e) { ps = []; }
@@ -404,7 +425,7 @@
     active: true, appId: APP,
     ads: { interstitial: showInterstitial, rewarded: showRewarded, banner: showBanner,
            get available() { return !!bridge && !bridgeDead; } },
-    pay: { buy: buy, catalog: CATALOG },
+    pay: { buy: buy, get catalog() { return CATALOG(); }, itemIds: function () { return window.VK_PLAY_ITEM_IDS || {}; } },
     ready: Promise.all([loadBridge(), initIframeApi()]).then(function () {
       if (!window.YaGames) { window.YaGames = { init: sdkOnce }; }
       return sdkOnce();

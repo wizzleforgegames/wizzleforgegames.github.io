@@ -192,6 +192,7 @@
     if (!pendingPurchase) return;
     var p = pendingPurchase;
     pendingPurchase = null;
+    try { window.__vkPayCb = null; } catch (e) {}
     try {
       p.resolve({
         success: !!success,
@@ -223,6 +224,14 @@
 
       pendingPurchase = { productId: productId, resolve: resolve };
 
+      /* колбэки iframeApi (paymentReceived/paymentWindowClosed) приходят сюда */
+      window.__vkPayCb = function (kind, data) {
+        console.log('[VK IAP] pay callback:', kind, data);
+        if (kind === 'ok') { rememberPurch(productId); clearPending(true); }
+        else if (kind === 'closed' && pendingPurchase && pendingPurchase.paid) { clearPending(true); }
+        else { clearPending(false); }
+      };
+
       try {
         window.vkPlayApi.paymentFrame({
           merchant_param: (function () {
@@ -240,6 +249,7 @@
           callback: function (result) {
             console.log('[VK IAP] payment result:', result);
             if (result && (result.success || result.status === 'success')) {
+              if (pendingPurchase) pendingPurchase.paid = true;
               rememberPurch(productId);   // чтобы «NOVA PRIME» не терялся после перезагрузки
               clearPending(true);
             } else {
