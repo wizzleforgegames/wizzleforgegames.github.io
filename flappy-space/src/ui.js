@@ -835,9 +835,8 @@ function renderStore(){
     // п.13: автоматика открывается только после Фабрикатора — сначала весь цикл проходит руками
     const gated = AUTO_KIND.indexOf(it.kind) >= 0 && !autoReady();
     const c = document.createElement("button");
-    c.type = "button"; c.className = "iap-card" + (owned ? " done" : "") + (gated ? " gate" : "");
-    const side = owned ? '<span class="lvl max">\u2713 ' + esc(tr("iap_have")) + "</span>"
-      : gated ? '<span class="gate-lbl">' + esc(tr("auto_gate")) + "</span>"
+    c.type = "button"; c.className = "iap-card" + (owned ? " done" : "");
+    const side = owned ? '<span class="lvl max">✓ ' + esc(tr("iap_have")) + "</span>"
       : priceSide(it);
     c.innerHTML = '<img class="tech-ico" src="assets/img/icons/' + (IAP_ICON[it.kind] || "ic_core") + '.png" alt="">' +
       '<span class="exp-body"><span class="exp-name">' + esc(lang==="ru"?it.ru:it.en) + "</span>" +
@@ -846,12 +845,11 @@ function renderStore(){
     c.onclick = async ()=>{
       AU.play("click", .5);
       if (owned) return;
-      if (gated){ toast(tr("auto_gate")); AU.play("back",.5); return; }
       if (!hasPayments()){ toast(tr("pay_off")); AU.play("back",.5); return; }
       const r = await buyProduct(it.id);
       if (r && r.err){ toast(tr("buy_fail")); AU.play("back",.5); return; }
       // п.1.13.1: сначала начислили и сохранили, потом консумируем расходуемый товар
-      await grantAndConsume(it.id, r && r.token); AU.play("levelup",.8); toast(tr("bought"));
+      await grantAndConsume(it.id, r && r.token); AU.play("levelup",.8); toast(gated ? tr("auto_gate") : tr("bought"));
       renderStore(); renderStation(); renderExpeditions(); refreshMenu();
     };
     list.appendChild(c);
