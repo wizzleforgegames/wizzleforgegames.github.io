@@ -2,6 +2,14 @@
    Art: Kenney (CC0) space kits · Sound: Kenney + "ObservingTheStar" (CC0)
    Порядок подключения: i18n → sdk → save → audio → assets → meta → game → ui */
 
+/* VK Play: рекламные интеграции запрещены модерацией платформы */
+const VKPLAY = (function(){
+  try{ if(/[?&](vk|vkplay)=1/.test(location.search)) return true; }catch(e){}
+  try{ if(/(^|\.)(vkplay\.ru|games\.vk\.com)$/.test(location.hostname)) return true; }catch(e){}
+  return !!(window.VK_PLAY_USER||window.VK_PLAY_PRODUCTS);
+})();
+
+
 /* ---------------- DOM / UI ---------------- */
 function el(id){ return document.getElementById(id); }
 const screens = ["menu","station","expedition","store","howto","shop","missions","daily","leaderboard","settings","pause","gameover"];
@@ -115,9 +123,9 @@ function showGameOver(isRec){
   el("goBest").textContent = save.best;
   el("goRecord").classList.toggle("hidden", !isRec);
   const rb = el("reviveBtn");
-  rb.style.display = reviveUsed ? "none" : "flex";
+  rb.style.display = (reviveUsed||VKPLAY) ? "none" : "flex";
   const db = el("doubleBtn");
-  db.style.display = runCoins > 0 && !doubledThisRun ? "flex" : "none";
+  db.style.display = (runCoins > 0 && !doubledThisRun && !VKPLAY) ? "flex" : "none";
   const done = missionsJustDone();
   const cc = crewReady() ? crewNextClaim() : -1;
   el("goMission").textContent = (done ? tr("missionDone") + " · " + tr("claimAll") : "") +
@@ -397,7 +405,7 @@ function renderStation(){
     const t = techById(save.building.id);
     bb.classList.remove("hidden");
     bb.innerHTML = '<span>' + esc(tName(t)) + '</span><b>' + fmtLeft(researchLeft()) + '</b>';
-    if (adLeft("speed") > 0) bb.appendChild(miniBtn("btn-ghost", "ic_tech", tr("ad_speed") + " · " + adLeft("speed"), onAdSpeedBuild));
+    if (!VKPLAY && adLeft("speed") > 0) bb.appendChild(miniBtn("btn-ghost", "ic_tech", tr("ad_speed") + " · " + adLeft("speed"), onAdSpeedBuild));
     if (iapTokens("skips") > 0) bb.appendChild(miniBtn("btn-daily", "ic_core", tr("skip_build") + " · " + iapTokens("skips"), onSkipBuild));
   } else bb.classList.add("hidden");
   renderBotLine();
@@ -586,7 +594,7 @@ function renderExpeditions(){
       (cur/total*100).toFixed(0) + '%"></i></span><b>' + cur + "/" + total + "</b>";
   } else if (ph.phase === "wait"){
     st.innerHTML = '<span>' + esc(tr("exp_wait")) + '</span><b>' + fmtLeft((save.exped.until - Date.now())/1000) + "</b>";
-    if (adLeft("dock") > 0) st.appendChild(miniBtn("btn-ghost", "ic_expedition", tr("ad_dock") + " · " + adLeft("dock"), onAdSpeedDock));
+    if (!VKPLAY && adLeft("dock") > 0) st.appendChild(miniBtn("btn-ghost", "ic_expedition", tr("ad_dock") + " · " + adLeft("dock"), onAdSpeedDock));
     if (iapTokens("cds") > 0) st.appendChild(miniBtn("btn-daily", "ic_core", tr("skip_dock") + " · " + iapTokens("cds"), onSkipDock));
   } else {
     st.innerHTML = '<span>' + esc(tr("exp_ready")) + "</span>";
@@ -745,6 +753,7 @@ function miniBtn(cls, icon, label, fn){
   b.onclick = fn; return b;
 }
 async function adGate(kind){
+  if (VKPLAY){ toast(lang==="ru"?"Здесь нет рекламы":"No ads here",.5); return false; }
   if (adLeft(kind) <= 0){ toast(tr("ad_limit")); AU.play("back",.5); return false; }
   const ok = await rewarded();
   if (!ok){ toast(tr("ad_fail")); AU.play("back",.5); return false; }
@@ -798,6 +807,7 @@ function priceSide(it){
 }
 function renderStore(){
   const ad = el("adList"); ad.innerHTML = "";
+  if (VKPLAY){ const sec=ad.closest('section')||ad.parentElement; if(sec) sec.style.display='none'; return; }
   const rows = [
     ["speed", "ic_tech",       "ad_speed", "ad_speedD", onAdSpeedBuild, !save.building],
     ["dock",  "ic_expedition", "ad_dock",  "ad_dockD",  onAdSpeedDock,  expPhase().phase !== "wait"],
