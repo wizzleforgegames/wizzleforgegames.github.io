@@ -82,6 +82,18 @@
     } catch (e) { fin(); }
   };
 
+  /* VK Play: рекламные интеграции запрещены правилами платформы — в VK-сборке
+     все «за рекламу» кнопки и функции убираются, а не просто не работают. */
+  YSDK.adsOk = function () {
+    try {
+      if (/[?&](vk|vkplay)=1/.test(location.search)) return false;
+      if (/(^|\.)(vkplay\.ru|games\.vk\.com)$/.test(location.hostname)) return false;
+      if (window.VK_PLAY && window.VK_PLAY.active) return false;
+      if (window.VK_PLAY_PRODUCTS || window.VK_PLAY_USER) return false;
+    } catch (e) {}
+    return true;
+  };
+
   /* межстраничная реклама (не чаще раза в 3 минуты — требование разумной частоты) */
   var _lastInter = 0;
   YSDK.interstitial = function (cb) {

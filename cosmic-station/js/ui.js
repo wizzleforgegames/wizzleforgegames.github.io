@@ -272,7 +272,11 @@ var modal,mIcon,mTitle,mBody,mActions;
 function openModal(icon,title,body,actions,onClose){
   mIcon.src=IC(icon); mTitle.textContent=title; mBody.innerHTML=body;
   mActions.innerHTML='';
-  (actions||[{l:'Понятно',k:'p'}]).forEach(function(a){
+  (actions||[{l:'Понятно',k:'p'}]).filter(function(a){
+    /* VK Play: кнопки «× N за рекламу» не показываем вовсе */
+    try { if (!YSDK.adsOk() && /ЗА РЕКЛАМУ/i.test(a.l||'')) return false; } catch (e) {}
+    return true;
+  }).forEach(function(a){
     var b=el('button','btn '+(a.k||''),(a.ic?'<img src="'+IC(a.ic)+'" alt="">':'')+a.l);
     b.onclick=function(){ var keep=a.fn&&a.fn()===false; if(!keep)closeModal(); };
     mActions.appendChild(b);
@@ -1574,9 +1578,10 @@ function renderMore(){
       '<div class="card"><div class="crow"><div class="cicon"><img src="'+IC('1f4f3')+'" alt=""></div>'+
    '<div class="cmain"><div class="ctitle">Вибрация</div><div class="csub">Отклик телефона на серии кликов, варп и находки</div></div>'+
    '<button class="btn" id="btn-vib">'+(settings.vib?'ВКЛ':'ВЫКЛ')+'</button></div></div>'+
+   +(YSDK.adsOk()?(
    '<div class="card"><div class="crow"><div class="cicon"><img src="'+IC('1f320')+'" alt=""></div>'+
    '<div class="cmain"><div class="ctitle">Бонус за рекламу</div><div class="csub">Мгновенный заряд энергии и буст ×7 на 30 секунд</div></div>'+
-   '<button class="btn y" id="btn-ad">СМОТРЕТЬ</button></div></div>'+
+   '<button class="btn y" id="btn-ad">СМОТРЕТЬ</button></div></div>'):'')+
    '<div class="card"><div class="crow"><div class="cicon"><img src="'+IC('1f9c5')+'" alt=""></div>'+
    '<div class="cmain"><div class="ctitle">Таблица рекордов</div><div class="csub">Отправить накопленную энергию в общий зачёт</div></div>'+
    '<button class="btn" id="btn-lb">РЕКОРДЫ</button></div></div>'+
@@ -1762,7 +1767,7 @@ function wheelCardHtml(){
         '<div class="csub">Бесплатный спин раз в 3 часа. Призы: энергия, руда, кредиты, буст ×7, сундук находок и редкая антиматерия.</div></div></div>'+
     '<div class="cmeta">'+(w.ready?'<button class="btn y" id="btn-wheel">КРУТИТЬ</button>'
             :'<span class="tag y" data-cd="'+((state.wheel.last||0)+G.WHEEL_CD)+'">⟳ перезарядка '+fmtTime(w.left/1000)+'</span>'+
-       '<button class="btn p" id="btn-wheel-ad">СПИН ЗА РЕКЛАМУ</button>')+'</div></div>';
+       (YSDK.adsOk()?'<button class="btn p" id="btn-wheel-ad">СПИН ЗА РЕКЛАМУ</button>':''))+'</div></div>';
 }
 var wheelBusy=false;
 function openWheel(byAd){
@@ -3102,10 +3107,13 @@ function updateStage(){
       bt.textContent='БУСТ ×7 · '+Math.ceil((boostUntil-Date.now())/1000)+'с';
     } else {
       if(state.boostUntil)state.boostUntil=0;
+      if(!YSDK.adsOk()){ bb.classList.add('hidden'); bb.classList.remove('ad'); bb.onclick=null; }
+      else {
       bb.classList.remove('hidden'); bb.classList.add('ad'); bb.style.cursor='pointer';
       if(bi)bi.src='assets/img/bonus_boost.png';
       bt.textContent='БУСТ ×7 ЗА РЕКЛАМУ';
       bb.onclick=function(e){ e.stopPropagation(); watchAd(); };
+      }
     }
   }
 }
