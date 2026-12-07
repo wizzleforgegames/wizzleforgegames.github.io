@@ -1788,6 +1788,7 @@ function syncMenu(){
     mbn.classList.toggle('off',false);}
   try{WEEK.menu()}catch(e){}
   const mb=$('#menuBoost');
+  if(mb&&!P.adsOk)mb.remove();
   if(mb){const bs=boostState(),on=bs.n<BOOST_MAX;
     mb.classList.toggle('off',!on);mb.classList.toggle('armed',!!bs.arm);
     const l=mb.querySelector('.mbn'); if(l)l.textContent=bs.arm?'':'×'+(BOOST_MAX-bs.n);
