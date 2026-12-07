@@ -11,6 +11,11 @@ const CONSUMABLE=['coins_small','coins_medium','coins_large','coins_xl','hot_dea
 const now=()=>Date.now();
 
 /* ---------- detection ---------- */
+function looksVk(){
+  try{ if(/[?&](vk|vkplay)=1/.test(location.search)) return true; }catch(e){}
+  try{ if(/(^|\.)(vkplay\.ru|games\.vk\.com)$/.test(location.hostname)) return true; }catch(e){}
+  return !!(window.VK_PLAY_USER||window.VK_PLAY_PRODUCTS);
+}
 function looksYandex(){
   try{ if(YA_HOST.test(location.hostname)) return true; }catch(e){}
   try{ if(/[?&](yandex|ysdk)=1/.test(location.search)) return true; }catch(e){}
@@ -322,7 +327,7 @@ const P={
   get user(){return A.user()}, get products(){return yproducts},
   get noAds(){return noAds}, setNoAds(v){noAds=!!v},
   /* VK Play: рекламные интеграции запрещены модерацией — в VK-сборке рекламных функций нет */
-  get adsOk(){ return kind!=='vk' }, get lastRewardAt(){return lastRewardAt},
+  get adsOk(){ return !(kind==='vk'||looksVk()) }, get lastRewardAt(){return lastRewardAt},
   onAdShow(cb){ if(typeof cb==='function')adHooks.push(cb) },
   _snapshot(){ try{ return (window.BB&&BB.S)||{} }catch(e){ return {} } },
   async init(){
