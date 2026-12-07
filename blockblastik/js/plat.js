@@ -320,7 +320,9 @@ const P={
   get kind(){return kind}, get inPlatform(){return kind!=='dev'}, get ya(){return kind==='ya'},
   get appId(){return A.appId()}, get lang(){return A.lang()},
   get user(){return A.user()}, get products(){return yproducts},
-  get noAds(){return noAds}, setNoAds(v){noAds=!!v}, get lastRewardAt(){return lastRewardAt},
+  get noAds(){return noAds}, setNoAds(v){noAds=!!v},
+  /* VK Play: рекламные интеграции запрещены модерацией — в VK-сборке рекламных функций нет */
+  get adsOk(){ return kind!=='vk' }, get lastRewardAt(){return lastRewardAt},
   onAdShow(cb){ if(typeof cb==='function')adHooks.push(cb) },
   _snapshot(){ try{ return (window.BB&&BB.S)||{} }catch(e){ return {} } },
   async init(){

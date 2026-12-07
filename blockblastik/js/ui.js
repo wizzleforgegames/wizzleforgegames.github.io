@@ -231,7 +231,7 @@ function openSkins(from){
     else if(st==='buy')act='<button class="btn g sm" data-skb="'+sk.id+'">'+sk.price+' {bolt}</button>';
     else if(st==='lvl')act='<div class="pill">{lock} '+I18N.t('skin.lvl',{n:sk.lvl})+'</div>';
     else if(st==='pass')act='<div class="pill am">{crown} '+I18N.t('skin.pass')+'</div>';
-    const tr2=(st==='lvl'||st==='pass'||st==='buy'||st==='free')
+    const tr2=P.adsOk&&(st==='lvl'||st==='pass'||st==='buy'||st==='free')
       ?'<button class="btn o sm" data-skt="'+sk.id+'">{player-play} '+I18N.t('skin.try')+'</button>':'';
     h+='<div class="skc'+(st==='on'?' on':'')+'"><canvas class="skpv" data-skp="'+sk.id+'"></canvas>'+
       '<b>'+I18N.t('skin.n.'+sk.id)+'</b><div class="skrow">'+act+tr2+'</div></div>';
@@ -370,7 +370,7 @@ function claimStreak(){
   return true;
 }
 function rescueStrip(){
-  if(!rescueReady())return '';
+  if(!rescueReady()||!P.adsOk)return '';
   return '<div class="card rp" style="margin-top:10px"><div class="kv"><span class="k">{flame} '+I18N.t('streak.rescue')+'</span>'+
    '<span class="v" style="color:var(--mg)">'+S.rescue.n+'</span></div>'+
    '<div class="sub" style="margin-top:6px;margin-bottom:0">'+I18N.t('streak.rescueSub',{n:S.rescue.n})+'</div>'+
@@ -411,6 +411,7 @@ function openChest(){
     '<div class="row" style="margin-top:14px"><button class="btn g" id="cGet">'+I18N.t('btn.claim')+'</button>'+
     '<button class="btn m" id="cAd">'+I18N.t('btn.watch')+' ×2</button></div>');
   AUDIO.reward();
+  if(!P.adsOk){const ec=sh.querySelector('#cAd'); if(ec)ec.remove();}
   sh.querySelector('#cGet').onclick=()=>{S.coins+=base;S.chest.next=Date.now()+3*3600e3;BB.save();close();syncHud();toast('{bolt}','+'+base,I18N.t('chest.again'))};
   sh.querySelector('#cAd').onclick=async()=>{
     const r=await P.rewarded('chest_x2');
@@ -795,6 +796,7 @@ function openWelcome(){
     P.track('welcome_back',{hrs:Math.round(b.hrs),m:m});
   };
   sh.querySelector('#wb1').onclick=()=>give(1);
+  if(!P.adsOk){const e2=sh.querySelector('#wb2'); if(e2)e2.remove();}
   sh.querySelector('#wb2').onclick=async()=>{
     const r=await P.rewarded('welcome_x2');
     if(r.ok){give(2)} else if(!r.skipped)toast('{alert-triangle}',I18N.t('toast.watchad'));
@@ -878,7 +880,7 @@ function nxChips(r,cr,chest,qc,qd,qlen){
   const list=[];
   if(streakPending())list.push('<button class="nxchip hot act" data-chainov="1">{gift} '+I18N.t('chain.ready')+' <b>+'+streakPending().amt+'</b></button>');
   if(BB.bonusReady()&&!(r&&r.isBonus))list.push('<button class="nxchip hot act" data-bonusov="1">{rocket} '+I18N.t('bonus.title')+' <b>\u00d73</b></button>');
-  if(boostState().n<BOOST_MAX)list.push('<button class="nxchip hot act" data-boostov="1">{sparkles} '+I18N.t('boost.title')+' <b>\u00d7'+boostLeft()+'</b></button>');
+  if(boostState().n<BOOST_MAX&&P.adsOk)list.push('<button class="nxchip hot act" data-boostov="1">{sparkles} '+I18N.t('boost.title')+' <b>\u00d7'+boostLeft()+'</b></button>');
   if(!S.firstBuy)list.push('<button class="nxchip act" data-shopov="1">{wallet} '+I18N.t('over.next.shop')+' <b>\u00d72</b></button>');
   list.push('<span class="nxchip'+(cr?' hot':'')+'">{gift} '+I18N.t('over.next.chest')+' <b>'+chest+'</b></span>');
   list.push('<span class="nxchip'+(qc?' hot':'')+'">{list} '+I18N.t('over.next.quests')+' <b>'+qd+'/'+qlen+'</b></span>');
@@ -949,6 +951,7 @@ function onGameOver(r){roundsSeen++;try{yaAchPush()}catch(e){}P.gameplay(false);
     dealStrip());
   let doubled=false;
   const ov2=sh.querySelector('#ov2');
+  if(ov2&&!P.adsOk)ov2.remove();
   if(ov2)ov2.onclick=async e=>{
     if(doubled)return;
     const r2=await P.rewarded('double');
@@ -1143,7 +1146,7 @@ function htmlRewards(){
   h+='<div class="card hrow duelcard"><div class="bic duelbic"><svg class="ic"><use href="#i-sword"/></svg></div>'+
     '<div class="htx"><b>'+I18N.t('duel.hub')+'</b><span id="hDuelSub">'+I18N.t('duel.hubsub')+'</span></div>'+
     '<button class="btn m sm" id="hDuelGo">{sword} '+I18N.t('duel.btn').replace('{n}',dcost)+'</button></div>';
-  h+='<div class="card boost hrow"><div class="bic"><svg class="ic"><use href="#i-sparkles"/></svg></div>'+
+  if(P.adsOk)h+='<div class="card boost hrow"><div class="bic"><svg class="ic"><use href="#i-sparkles"/></svg></div>'+
     '<div class="htx"><b>'+I18N.t('boost.title')+(b.n<BOOST_MAX?' · '+I18N.t('boost.left').replace('{n}',boostLeft()):'')+'</b><span>'+
     (b.arm?I18N.t('boost.on'):(b.n>=BOOST_MAX?I18N.t('boost.used'):I18N.t('boost.sub')))+'</span></div>'+
     (b.arm?'<div class="pill am">{check} '+I18N.t('boost.on')+'</div>'
@@ -1152,20 +1155,20 @@ function htmlRewards(){
     '<div class="htx"><b>'+I18N.t('wheel.title')+'</b><span>'+
     (wheelReady()?I18N.t('wheel.badge'):I18N.t('wheel.noSpins'))+'</span></div>'+
     '<button class="btn '+(wheelReady()?'g':'o')+' sm" id="hWheel">{refresh} '+I18N.t('wheel.spin')+'</button></div>';
-  h+='<div class="card"><div class="kv"><span class="k">{gift} '+I18N.t('free.title')+'</span>'+
+  if(P.adsOk)h+='<div class="card"><div class="kv"><span class="k">{gift} '+I18N.t('free.title')+'</span>'+
     '<span class="v" style="font-size:11.5px;color:var(--ink3)">'+I18N.t('free.sub')+'</span></div>'+
     '<div class="row freeRow" style="margin-top:10px">'+['hammer','swap','bomb'].map(k=>{
       const got=(S.free&&S.free[today()]&&S.free[today()][k]);
       return '<button class="btn '+(got?'o':'m')+'" style="height:40px" '+(got?'disabled':'')+' data-free="'+k+'">'+
         (k==='hammer'?'{hammer}':k==='swap'?'{refresh}':'{bomb}')+' '+(got?'{check}':'+1')+'</button>';}).join('')+'</div></div>';
-  if(rescueReady())h+='<div class="card rp"><div class="kv"><span class="k">{flame} '+I18N.t('streak.rescue')+'</span>'+
+  if(rescueReady()&&P.adsOk)h+='<div class="card rp"><div class="kv"><span class="k">{flame} '+I18N.t('streak.rescue')+'</span>'+
     '<span class="v" style="color:var(--mg)">'+(S.rescue.n)+'</span></div>'+
     '<div class="sub" style="margin-top:6px;margin-bottom:0">'+I18N.t('streak.rescueSub',{n:S.rescue.n})+'</div>'+
     '<button class="btn m" style="margin-top:10px;width:100%" data-resc="1">{gift} '+I18N.t('streak.rescueBtn')+'</button></div>';
   h+='<div class="card"><div class="kv"><span class="k">{shield} '+I18N.t('streak.freeze')+'</span>'+
     '<span class="v" style="color:'+((S.freeze||0)>0?'var(--cy)':'var(--ink3)')+'">'+(S.freeze||0)+'/5</span></div>'+
     '<div class="sub" style="margin-top:6px;margin-bottom:0">'+I18N.t('streak.freezeSub')+'</div>'+
-    '<div class="row" style="margin-top:10px"><button class="btn m" data-frz="ad">{gift} '+I18N.t('streak.ad')+'</button>'+
+    '<div class="row" style="margin-top:10px">'+(P.adsOk?'<button class="btn m" data-frz="ad">{gift} '+I18N.t('streak.ad')+'</button>':'')+
     '<button class="btn g" data-frz="buy">{bolt} '+PRICES.freeze+' \u20bd</button></div></div>';
   h+='<div class="row" style="margin-top:12px"><button class="btn p" id="hPlay">{player-play} '+I18N.t('hub.play')+'</button>'+
     '<button class="btn o" id="hInvite">{users} '+I18N.t('invite.btn')+'</button></div>';
@@ -1210,7 +1213,7 @@ function htmlShop(){
   let g='';
   if(dealActive())g+='<div class="dealinh">'+dealStrip()+'</div>';
   /* free blasts for an ad */
-  g+='<div class="card freead"><div class="fic">{coins}</div><div class="ftx"><b>'+I18N.t('shop.free')+'</b>'+
+  if(P.adsOk)g+='<div class="card freead"><div class="fic">{coins}</div><div class="ftx"><b>'+I18N.t('shop.free')+'</b>'+
     '<i>'+I18N.t('shop.freeSub',{n:fa.amt})+'</i>'+
     '<div class="dots">'+[0,1,2].map(i=>'<i class="'+(i<fa.n?'on':'')+'"></i>').join('')+'</div></div>'+
     (fa.left>0?'<button class="btn c sm" data-freead>{bolt} +'+fa.amt+'</button>'
@@ -1237,7 +1240,7 @@ function htmlShop(){
       '<div class="spb">'+(hasSku('starter')&&P.ya?'':'<s>99 ₽</s>')+'<button class="btn p sm" data-buy="starter">'+ptxt('starter')+'</button></div></div></div>';
   }
   /* remove ads */
-  g+='<div class="card feat"><div class="kv"><div><b class="ttl">{ban} '+I18N.t('shop.noads')+'</b>'+
+  if(P.adsOk)g+='<div class="card feat"><div class="kv"><div><b class="ttl">{ban} '+I18N.t('shop.noads')+'</b>'+
     (S.noAds?'<div class="pill cy" style="margin-top:8px">{check} '+I18N.t('shop.noadsOn')+'</div>'
             :'<ul class="fchk"><li>{check} '+I18N.t('shop.noads.f1')+'</li><li>{check} '+I18N.t('shop.noads.f2')+'</li><li>{check} '+I18N.t('shop.noads.f3')+'</li></ul>')+
     '</div>'+(S.noAds?'':'<button class="btn m sm" data-buy="noads">'+ptxt('noads')+'</button>')+'</div></div>';
@@ -1555,6 +1558,7 @@ function hintAdLeft(){return HINTAD_MAX-hintAdState().n}
 function puAdState(){const d=today();if(!S.puAd||S.puAd.date!==d)S.puAd={date:d,n:0};return S.puAd}
 function puAdLeft(){return PUAD_MAX-puAdState().n}
 async function offerPuAd(k){
+  if(!P.adsOk)return false;
   const left=puAdLeft();
   if(left<=0){toast('{bolt}',I18N.t('pu.adOut'));return false}
   const nm=I18N.t('pu.'+k);
@@ -1684,6 +1688,7 @@ function wire(){
   $('#puHint').onclick=async()=>{
     AUDIO.click();
     if(S.coins>=HINT_COST){S.coins-=HINT_COST;BB.hint();AUDIO.power();BB.save();syncHud();return}
+    if(!P.adsOk){toast('{bolt}',I18N.t('toast.nocoin'));return}
     if(hintAdLeft()<=0){toast('{bolt}',I18N.t('hint.adOut'));return}
     const r=await P.rewarded('hint');
     if(r.ok){hintAdState().n++;BB.save();BB.hint();AUDIO.power();
@@ -2103,7 +2108,7 @@ function wheelLoop(){ if(!document.getElementById('wheelCv')){wLoopOn=false;retu
 function wheelMeta(){
   const w=wheelState(),cost=wheelCoinCost();
   return '<div class="wmeta"><span>'+I18N.t('wheel.free')+': <b>'+w.free+'</b></span>'+
-    '<span>'+I18N.t('wheel.adSpin')+': <b>'+(3-w.ads)+'/3</b></span>'+
+    (P.adsOk?'<span>'+I18N.t('wheel.adSpin')+': <b>'+(3-w.ads)+'/3</b></span>':'')+
     '<span>'+I18N.t('wheel.coinSpin')+': <b>'+cost+' {bolt}</b></span></div>';
 }
 function wheelButtons(sh){
@@ -2112,13 +2117,14 @@ function wheelButtons(sh){
   const hub=sh.querySelector('#wHub');
   if(hub){
     hub.disabled=WST.spinning;
-    hub.innerHTML=ix('<b>'+I18N.t('wheel.spin')+'</b><em>'+(w.free>0?I18N.t('wheel.free')+' '+w.free:I18N.t('wheel.adSpin'))+'</em>');
+    hub.innerHTML=ix('<b>'+I18N.t('wheel.spin')+'</b><em>'+(w.free>0?I18N.t('wheel.free')+' '+w.free:(P.adsOk?I18N.t('wheel.adSpin'):I18N.t('wheel.coinSpin')+' '+cost))+'</em>');
     hub.onclick=()=>{ if(WST.spinning)return;
       if(wheelState().free>0)spinWheel('free');
-      else if(w.ads<3)spinWheel('ad');
+      else if(P.adsOk&&w.ads<3)spinWheel('ad');
       else spinWheel('coin'); };
   }
   const ad=sh.querySelector('#wAd');
+  if(ad&&!P.adsOk)ad.remove();
   if(ad){ad.innerHTML=ix('{player-play} '+I18N.t('wheel.adSpin')+' ('+(3-w.ads)+'/3)');
     ad.disabled=WST.spinning||w.ads>=3; ad.onclick=()=>spinWheel('ad');}
   const cn=sh.querySelector('#wCoin');
