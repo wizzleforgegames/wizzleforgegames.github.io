@@ -159,7 +159,7 @@ function syncHud(){
   ['hammer','swap','bomb'].forEach(k=>{
     const b=$('#pu'+k.charAt(0).toUpperCase()+k.slice(1));
     const ce=$('#c'+k.charAt(0).toUpperCase()+k.slice(1));
-    const ad=S.coins<PU_COST[k]&&puAdLeft()>0&&G.running&&!G.over;
+    const ad=P.adsOk&&S.coins<PU_COST[k]&&puAdLeft()>0&&G.running&&!G.over;
     if(ce)ce.innerHTML=ad?('<s>'+PU_COST[k]+'</s>AD'):(''+PU_COST[k]);
     b.classList.toggle('poor',S.coins<PU_COST[k]);
     b.classList.toggle('armed',BB.armed===k);
@@ -170,7 +170,7 @@ function syncHud(){
     if(b)b.title=I18N.t('pu.'+k)+' · '+(k==='hint'?HINT_COST:PU_COST[k])+' {bolt}'.replace('{bolt}','');
   });
   const hb=$('#puHint');
-  const had=S.coins<HINT_COST&&hintAdLeft()>0&&G.running&&!G.over;
+  const had=P.adsOk&&S.coins<HINT_COST&&hintAdLeft()>0&&G.running&&!G.over;
   if(hb){hb.classList.toggle('poor',S.coins<HINT_COST);hb.classList.toggle('adfree',had);}
   const hce=$('#cHint'); if(hce)hce.innerHTML=had?('<s>'+HINT_COST+'</s>AD'):(''+HINT_COST);
   const chb=$('#btnChest'); if(chb)chb.classList.toggle('ready',chestReady());
