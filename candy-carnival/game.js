@@ -2971,7 +2971,7 @@ function showOverlay(kind, o) {
   b1.textContent = o.main.label; b1.onclick = o.main.cb;
   b2.textContent = o.alt ? o.alt.label : ''; b2.onclick = o.alt ? o.alt.cb : null;
   b2.classList.toggle('hidden', !o.alt);
-  if (o.ad && !VKPLAY) { b3.textContent = o.ad.label; b3.onclick = () => o.ad.cb(b3); b3.classList.remove('hidden'); b3.disabled = false; }
+  if (o.ad && ADS_OK) { b3.textContent = o.ad.label; b3.onclick = () => o.ad.cb(b3); b3.classList.remove('hidden'); b3.disabled = false; }
   else { b3.classList.add('hidden'); }
   ov.classList.remove('hidden');
 }
@@ -3577,6 +3577,13 @@ const VKPLAY = (function(){
   try{ if(/(^|\.)(vkplay\.ru|games\.vk\.com)$/.test(location.hostname)) return true; }catch(e){}
   return !!(window.VK_PLAY_USER||window.VK_PLAY_PRODUCTS);
 })();
+/* APK: рекламных юнитов у этой игры нет (wz-config.js: WZ_ADS=false) —
+   рекламных кнопок тоже нет, иначе кнопка мёртвая. */
+const ADS_OK = (function(){
+  if (VKPLAY) return false;
+  try { if (window.WZ_ADS === false || window.WZ_ADS_ON === false) return false; } catch(e){}
+  return true;
+})();
 
 function rewarded(btn, cb) {
   if (!ysdk || !ysdk.adv || !ysdk.adv.showRewardedVideo) { cb(); if (btn) btn.classList.add('hidden'); return; }
@@ -3982,7 +3989,7 @@ function bindUI() {
   el('lvlbtn').addEventListener('click', () => { play('click', .6); showLevelSelect(); });
   el('shopbtn').addEventListener('click', () => { play('click', .6); showShop(); });
   el('shopclose').addEventListener('click', () => { play('click', .5); hideModal('shop'); });
-  if (VKPLAY) { const sa=el('shopad'); if(sa) sa.classList.add('hidden'); } else
+  if (!ADS_OK) { const sa=el('shopad'); if(sa) sa.classList.add('hidden'); } else
   el('shopad').addEventListener('click', () => {
     rewarded(el('shopad'), () => {
       const pool = ['shuffle', 'hammer', 'rainbow'];
