@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как работают покупки в браузерных играх без стора</title>
+<meta name="description" content="Почему в браузерной игре нельзя купить предмет через Google Play и как тогда устроены IAP: платёжная ссылка, платёжный шлюз, чек и возврат.">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wizzle Forge Games">
+<meta property="og:title" content="Как работают покупки в браузерных играх без стора">
+<meta property="og:description" content="Почему в браузерной игре нельзя купить предмет через Google Play и как тогда устроены IAP: платёжная ссылка, платёжный шлюз, чек и возврат.">
+<meta property="og:image" content="https://wizzleforgegames.github.io/og/cosmic-defender.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wizzleforgegames.github.io/blog/kak-rabotayut-pokupki-v-browsernyh-igrah.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wizzleforgegames.github.io/og/cosmic-defender.png">
+<link rel="canonical" href="https://wizzleforgegames.github.io/blog/kak-rabotayut-pokupki-v-browsernyh-igrah.html">
+<link rel="alternate" hreflang="ru" href="https://wizzleforgegames.github.io/blog/kak-rabotayut-pokupki-v-browsernyh-igrah.html">
+<link rel="alternate" hreflang="en" href="https://wizzleforgegames.github.io/en/blog/kak-rabotayut-pokupki-v-browsernyh-igrah.html">
+<link rel="alternate" hreflang="x-default" href="https://wizzleforgegames.github.io/blog/kak-rabotayut-pokupki-v-browsernyh-igrah.html">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
+<link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="application/rss+xml" title="Блог Wizzle Forge Games" href="/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Как работают покупки в браузерных играх без стора", "description": "Почему в браузерной игре нельзя купить предмет через Google Play и как тогда устроены IAP: платёжная ссылка, платёжный шлюз, чек и возврат.", "image": "https://wizzleforgegames.github.io/og/cosmic-defender.png", "author": {"@type": "Organization", "name": "Wizzle Forge Games"}, "publisher": {"@type": "Organization", "name": "Wizzle Forge Games", "logo": {"@type": "ImageObject", "url": "https://wizzleforgegames.github.io/logo.png"}}, "mainEntityOfPage": "https://wizzleforgegames.github.io/blog/kak-rabotayut-pokupki-v-browsernyh-igrah.html", "inLanguage": "ru"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://wizzleforgegames.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://wizzleforgegames.github.io/blog/"}, {"@type": "ListItem", "position": 3, "name": "Как работают покупки в браузерных играх без стора", "item": "https://wizzleforgegames.github.io/blog/kak-rabotayut-pokupki-v-browsernyh-igrah.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Космический шутер: Cosmic Defender", "url": "https://wizzleforgegames.github.io/cosmic-defender.html"}, {"@type": "ListItem", "position": 2, "name": "Арбуз 2048: Соедини Фрукты", "url": "https://wizzleforgegames.github.io/watermelon-merge.html"}, {"@type": "ListItem", "position": 3, "name": "Звёздная станция: Космический Idle", "url": "https://wizzleforgegames.github.io/cosmic-station.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Безопасно ли платить в браузерной игре?", "acceptedAnswer": {"@type": "Answer", "text": "Оплата идёт на странице платёжного шлюза, карта не попадает в игру: игра видит только факт платежа."}}, {"@type": "Question", "name": "Почему в игре нет покупок через Google Play?", "acceptedAnswer": {"@type": "Answer", "text": "Игра распространяется мимо стора: в APK и веб-версии используется прямой платёжный шлюз."}}, {"@type": "Question", "name": "Я заплатил, но товар не появился. Что делать?", "acceptedAnswer": {"@type": "Answer", "text": "Дождитесь возврата в игру и перезапустите её. Если товара нет, напишите в поддержку с номером заказа — покупку вернут."}}, {"@type": "Question", "name": "Нужен ли интернет для покупки?", "acceptedAnswer": {"@type": "Answer", "text": "Да: сама игра работает офлайн, но оплата требует сети."}}]}</script>
+<meta name="yandex-verification" content="7e10c3d8b7dd8776" />
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114655120', 'ym');
+ym(114655120, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114655120" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body><header class="header" id="top">
+  <div class="container header__inner">
+    <a class="logo" href="..//"><img src="/logo.png" alt="Wizzle Forge Games"><span>Wizzle&nbsp;Forge&nbsp;Games</span></a>
+    <nav class="nav"><a href="../#games">Игры</a><a href="../#platforms">Где играть</a><a href="../#about">Студия</a><a href="../#blog">Блог</a></nav>
+    <div class="header__actions">
+      <a class="lang-btn" href="/en/"><i class="fa-solid fa-language"></i><span class="t">EN</span></a>
+      <button class="burger" type="button" aria-label="menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+<section class="ghead">
+  <div class="hero__glow hero__glow--1"></div><div class="hero__glow hero__glow--2"></div>
+  <div class="container hero__inner">
+    <div class="crumbs reveal"><a href="../">Студия</a> / <a href="../blog/">Блог</a> / <span>Как работают покупки в браузерных играх без стора</span></div>
+    <span class="tag reveal">Статья</span>
+    <h1 class="reveal d1">Как работают покупки в браузерных играх без стора</h1>
+    <p class="lead reveal d2">В сторовом приложении покупка проходит через кошелёк Google или Apple и берёт себе 15-30 процентов. В браузерной игре стора нет — и разработчик строит платёжный путь сам. Рассказываем, как это устроено и почему это выгодно игроку.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container prose reveal"><h2>Почему стор берёт комиссию</h2><p>Стор отвечает за витрину, платежи, возвраты и поддержку карты: за это он удерживает долю с каждой покупки.</p><p>Комиссия влияет на цену: одинаковая игра в сторе и на сайте стоит по-разному.</p><p>В браузере витрины нет, значит и посредник не нужен — платёж идёт напрямую через платёжный шлюз.</p><p>Платёжный шлюз — это сервис, который принимает карты, СБП и кошельки и выдаёт чек. Он берёт заметно меньше стора.</p><h2>Как выглядит покупка шаг за шагом</h2><p>Игра формирует заказ: товар, сумма и номер заказа, подписывает его ключом магазина.</p><p>Игрок переходит на защищённую страницу оплаты: там выбор способа — карта, СБП, кошелёк.</p><p>Платёж проходит, шлюз возвращает игрока обратно в игру на страницу успеха.</p><p>Игра проверяет возврат и выдаёт товар: снимает рекламу, начисляет валюту или открывает набор.</p><p>Параллельно шлюз отправляет данные в налоговую: для самозанятого чеки формируются автоматически.</p><h2>Как игра понимает, что вы заплатили</h2><p>Возврат на страницу успеха: самый простой способ, работает даже без аккаунта.</p><p>Серверное уведомление: шлюз сам сообщает игре о платеже, так надёжнее.</p><p>Проверка по номеру заказа: игра может переспросить статус, если страница успеха не открылась.</p><p>Если оплата прошла, а товар не выдался: сохраните номер заказа — по нему покупку восстанавливают за минуту.</p><h2>Что это даёт игроку</h2><p>Цена ниже: в браузерных и APK-версиях те же наборы стоят дешевле сторовых.</p><p>Способов оплаты больше: местные карты, СБП и кошельки, которых может не быть в сторе.</p><p>Покупка не привязана к одному магазину: играйте в веб-версии и на телефоне.</p><p>Возврат оформляется через поддержку игры, а не через чат стора.</p></div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title reveal">Игры из подборки</h2>
+    <div class="other"><a class="reveal d1" href="/cosmic-defender.html"><img src="/screenshots/cosmic-defender-s1.webp" alt=""><span><b>Космический шутер: Cosmic Defender</b><span>Шутер</span></span></a><a class="reveal d2" href="/watermelon-merge.html"><img src="/screenshots/watermelon-merge-s1.webp" alt=""><span><b>Арбуз 2048: Соедини Фрукты</b><span>Пазл</span></span></a><a class="reveal d3" href="/cosmic-station.html"><img src="/screenshots/cosmic-station-s1.webp" alt=""><span><b>Звёздная станция: Космический Idle</b><span>Idle</span></span></a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section__title reveal">Частые вопросы</h2>
+    <div class="faq"><div class="faq__item open"><button class="faq__q" type="button">Безопасно ли платить в браузерной игре?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Оплата идёт на странице платёжного шлюза, карта не попадает в игру: игра видит только факт платежа.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">Почему в игре нет покупок через Google Play?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Игра распространяется мимо стора: в APK и веб-версии используется прямой платёжный шлюз.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">Я заплатил, но товар не появился. Что делать?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Дождитесь возврата в игру и перезапустите её. Если товара нет, напишите в поддержку с номером заказа — покупку вернут.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">Нужен ли интернет для покупки?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Да: сама игра работает офлайн, но оплата требует сети.</div></div></div></div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title reveal">Читайте также</h2>
+    <div class="blog"><a class="bcard reveal d1" href="/blog/idle-igry-kak-ustroen-oflayn-dohod.html"><h3>Idle-игры: офлайн-доход, престиж и множители</h3><p>Механика idle-игр: доход в секунду, начисление за отсутствие и когда делать престиж.</p><span>Читать <i class="fa-solid fa-arrow-right"></i></span></a><a class="bcard reveal d2" href="/blog/igry-dlya-doshkolnikov.html"><h3>Игры для дошкольников: что подходит в 4-6 лет</h3><p>Крупные элементы, без таймеров и текста: как выбрать игру малышу.</p><span>Читать <i class="fa-solid fa-arrow-right"></i></span></a><a class="bcard reveal d3" href="/blog/kak-uskorit-igru-v-brauzere.html"><h3>Игра тормозит в браузере: как ускорить</h3><p>Приёмы, которые реально поднимают FPS на слабом телефоне и ПК.</p><span>Читать <i class="fa-solid fa-arrow-right"></i></span></a></div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container footer__inner">
+    <div><span class="footer__tag">Wizzle Forge Games</span> · Делаем игры с 2026 года · © <span id="year">2026</span></div>
+    <div class="footer__links">
+      <a href="../blog/"><i class="fa-regular fa-newspaper"></i> Блог</a>
+      <a href="../press/">ⓘ Пресс-кит</a>
+      <a href="../privacy.html">Конфиденциальность</a>
+      <a href="../pay/test.html">Оплата</a>
+      <a href="/sitemap.xml"><i class="fa-solid fa-sitemap"></i> Карта сайта</a>
+      <a href="/rss.xml"><i class="fa-solid fa-rss"></i> RSS</a>
+      <a href="mailto:wizzleforgegames@gmail.com"><i class="fa-regular fa-envelope"></i> wizzleforgegames@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<div class="lb"><button class="lb__close" type="button"><i class="fa-solid fa-xmark"></i></button><button class="lb__nav prev" type="button"><i class="fa-solid fa-chevron-left"></i></button><img src="" alt=""><button class="lb__nav next" type="button"><i class="fa-solid fa-chevron-right"></i></button></div>
+<script src="/site.js"></script>
+</body></html>

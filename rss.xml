@@ -107,6 +107,12 @@
     <guid>https://wizzleforgegames.github.io/blog/kak-sobrat-arbuz-v-2048.html</guid>
   </item>
   <item>
+    <title>Игры без интернета на телефон: что реально работает офлайн</title>
+    <link>https://wizzleforgegames.github.io/blog/igry-bez-interneta-na-telefon.html</link>
+    <description>Какие игры запускаются без сети: браузерные игры, сохранённые как приложение, APK без рекламы. Почему онлайн-шутеры и игры с событиями офлайн не работают.</description>
+    <guid>https://wizzleforgegames.github.io/blog/igry-bez-interneta-na-telefon.html</guid>
+  </item>
+  <item>
     <title>Игры для девочек на телефон: спокойные жанры без спешки</title>
     <link>https://wizzleforgegames.github.io/blog/igry-dlya-devochek-na-telefon.html</link>
     <description>Какие игры на телефон подходят девочкам 6-12 лет: матчи-3, поиск пар, мерж и idle без драки и таймеров. Лимит времени, реклама и игры вдвоём с родителями.</description>
@@ -185,16 +191,22 @@
     <guid>https://wizzleforgegames.github.io/blog/idle-igry.html</guid>
   </item>
   <item>
-    <title>Игры без интернета на телефон: семь игр, которые работают офлайн</title>
-    <link>https://wizzleforgegames.github.io/blog/igry-bez-interneta-na-telefon.html</link>
-    <description>Какие игры запускаются на телефоне без сети: как устроен офлайн-режим, что работает без интернета и что появится, когда сеть вернётся.</description>
-    <guid>https://wizzleforgegames.github.io/blog/igry-bez-interneta-na-telefon.html</guid>
+    <title>Как работают покупки в браузерных играх без стора</title>
+    <link>https://wizzleforgegames.github.io/blog/kak-rabotayut-pokupki-v-browsernyh-igrah.html</link>
+    <description>Почему в браузерной игре нельзя купить предмет через Google Play и как тогда устроены IAP: платёжная ссылка, платёжный шлюз, чек и возврат.</description>
+    <guid>https://wizzleforgegames.github.io/blog/kak-rabotayut-pokupki-v-browsernyh-igrah.html</guid>
   </item>
   <item>
     <title>Головоломки для взрослых: логика, наблюдательность, память</title>
     <link>https://wizzleforgegames.github.io/blog/golovolomki-dlya-vzroslyh.html</link>
     <description>Подборка жанров головоломок для взрослых: числа и слияния, блок-пазлы, игры на память и idle-расчёты — что тренирует и во что играть.</description>
     <guid>https://wizzleforgegames.github.io/blog/golovolomki-dlya-vzroslyh.html</guid>
+  </item>
+  <item>
+    <title>Idle-игры: как устроен офлайн-доход, престиж и почему в них играют фоном</title>
+    <link>https://wizzleforgegames.github.io/blog/idle-igry-kak-ustroen-oflayn-dohod.html</link>
+    <description>Механика idle-игр: доход в секунду, офлайн-начисление, престиж и множители. Как не сливать ресурс и когда игра действительно растёт.</description>
+    <guid>https://wizzleforgegames.github.io/blog/idle-igry-kak-ustroen-oflayn-dohod.html</guid>
   </item>
   <item>
     <title>Блок-пазлы онлайн: как играть и почему они затягивают</title>
