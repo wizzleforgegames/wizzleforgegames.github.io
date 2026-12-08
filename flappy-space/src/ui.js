@@ -6,6 +6,8 @@
 const VKPLAY = (function(){
   try{ if(/[?&](vk|vkplay)=1/.test(location.search)) return true; }catch(e){}
   try{ if(/(^|\.)(vkplay\.ru|games\.vk\.com)$/.test(location.hostname)) return true; }catch(e){}
+  /* APK без рекламных юнитов (wz-config.js: WZ_ADS=false) — тоже без ad-функций */
+  try{ if(window.WZ_ADS===false||window.WZ_ADS_ON===false) return true; }catch(e){}
   return !!(window.VK_PLAY_USER||window.VK_PLAY_PRODUCTS);
 })();
 

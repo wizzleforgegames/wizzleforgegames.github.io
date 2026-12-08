@@ -10,6 +10,12 @@
      реклама, модалка результата, кнопки и инициализация, туториал,
      подписи, пересчёт сетки (поворот/ресайз), старт игры. */
 (() => {
+/* APK-сборка без рекламных юнитов (wz-config.js: WZ_ADS=false): рекламные
+   кнопки и функции убираются полностью — мёртвых кнопок быть не должно. */
+const ADS_OK = (function(){
+  try { if (window.WZ_ADS === false || window.WZ_ADS_ON === false) return false; } catch(e){}
+  return true;
+})();
   'use strict';
 
   // ---------- Утилиты ----------
@@ -406,11 +412,13 @@
       L('giftClaim') + (giftAvailable() ? '' : ' ✓'));
     gift.addEventListener('click', claimGift);
     row.appendChild(gift);
+    if (ADS_OK) {
     const bonus = el('button', 'btn-bonus' + (bonusAvailable() ? '' : ' wait'));
     const bLeft = Math.max(0, Math.ceil((180000 - (Date.now() - (State.progress.bonusTs || 0))) / 60000));
     bonus.innerHTML = bonusAvailable() ? L('adBonus') : (L('adBonusWait') + ' ' + bLeft + 'м');
     bonus.addEventListener('click', () => menuBonus(bonus));
     row.appendChild(bonus);
+    }
     host.appendChild(row);
 
     if (!State.deckFilter) State.deckFilter = 'all';
@@ -916,12 +924,14 @@
       item.appendChild(use); item.appendChild(buy);
       box.appendChild(item);
     });
+    if (ADS_OK) {
     const ad = el('button', 'pu-ad' + (State.adPuUsed ? ' used' : ''),
       '<span class="pu-ic">📺</span><span class="pu-cnt">+1</span>');
     ad.id = 'pu-ad';
     ad.title = L('adPu');
     ad.setAttribute('aria-label', L('adPu'));
     box.appendChild(ad);
+    }
     bindPu();
   }
   let _puBound = false;
@@ -1253,7 +1263,7 @@
     $('#timeup-title').textContent = L('timeUp');
     $('#timeup-sub').textContent = L('timeUpSub') + ' · ' + State.matchedPairs + '/' + lv.pairs;
     const b = $('#btn-timeup-ad');
-    if (b) { b.textContent = L('timeUpGo'); b.disabled = false; }
+    if (b) { b.style.display = ADS_OK ? '' : 'none'; if (ADS_OK) { b.textContent = L('timeUpGo'); b.disabled = false; } }
     $('#timeup-modal').classList.add('show');
   }
   function hideTimeUp() { $('#timeup-modal').classList.remove('show'); }
@@ -1365,7 +1375,7 @@
     $('#btn-next').style.display = (stars > 0 && hasNext(deck, lv)) ? '' : 'none';
     const x2 = $('#btn-reward-x2');
     if (x2) {
-      const can = stars > 0;
+      const can = stars > 0 && ADS_OK;
       x2.style.display = can ? '' : 'none';
       x2.disabled = !!State.doubled;
       x2.classList.toggle('done', !!State.doubled);

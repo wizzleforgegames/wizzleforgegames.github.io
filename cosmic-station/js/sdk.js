@@ -90,6 +90,8 @@
       if (/(^|\.)(vkplay\.ru|games\.vk\.com)$/.test(location.hostname)) return false;
       if (window.VK_PLAY && window.VK_PLAY.active) return false;
       if (window.VK_PLAY_PRODUCTS || window.VK_PLAY_USER) return false;
+      /* APK без рекламных юнитов (wz-config.js) — ad-кнопок быть не должно */
+      if (window.WZ_ADS === false || window.WZ_ADS_ON === false) return false;
     } catch (e) {}
     return true;
   };

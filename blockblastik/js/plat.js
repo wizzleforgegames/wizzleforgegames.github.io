@@ -327,7 +327,7 @@ const P={
   get user(){return A.user()}, get products(){return yproducts},
   get noAds(){return noAds}, setNoAds(v){noAds=!!v},
   /* VK Play: рекламные интеграции запрещены модерацией — в VK-сборке рекламных функций нет */
-  get adsOk(){ return !(kind==='vk'||looksVk()) }, get lastRewardAt(){return lastRewardAt},
+  get adsOk(){ return !(kind==='vk'||looksVk()||window.WZ_ADS===false||window.WZ_ADS_ON===false) }, get lastRewardAt(){return lastRewardAt},
   onAdShow(cb){ if(typeof cb==='function')adHooks.push(cb) },
   _snapshot(){ try{ return (window.BB&&BB.S)||{} }catch(e){ return {} } },
   async init(){
