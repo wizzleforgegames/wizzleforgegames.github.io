@@ -1751,6 +1751,8 @@ function prevStop(){ if(!PREV.t)return; clearInterval(PREV.t); PREV.t=0 }
 /* ---------- главное меню ---------- */
 let menuMode='classic';
 function syncMenu(){
+  const mb0=$('#menuBoost');
+  if(mb0&&!P.adsOk){mb0.style.display='none';mb0.remove();}
   $('#menuBest').textContent=nf(S.best[menuMode]||0);
   $('#menuStreak').textContent=(S.streak&&S.streak.n)||0;
   $('#menuCoins').textContent=nf(S.coins);
@@ -1788,7 +1790,6 @@ function syncMenu(){
     mbn.classList.toggle('off',false);}
   try{WEEK.menu()}catch(e){}
   const mb=$('#menuBoost');
-  if(mb&&!P.adsOk)mb.remove();
   if(mb){const bs=boostState(),on=bs.n<BOOST_MAX;
     mb.classList.toggle('off',!on);mb.classList.toggle('armed',!!bs.arm);
     const l=mb.querySelector('.mbn'); if(l)l.textContent=bs.arm?'':'×'+(BOOST_MAX-bs.n);
@@ -1816,7 +1817,8 @@ function wireMenu(){
   $('#menuSkins').onclick=()=>{AUDIO.click();showMenu(false);openSkins('menu')};
   $('#menuSet').onclick=()=>{AUDIO.click();openHub('set')};
   $('#menuWheel').onclick=()=>{AUDIO.click();showMenu(false);openWheel('menu')};
-  $('#menuBoost').onclick=async()=>{AUDIO.click();await doBoost('menu')};
+  const mbw=$('#menuBoost');
+  if(mbw){ if(P.adsOk) mbw.onclick=async()=>{AUDIO.click();await doBoost('menu')}; else {mbw.style.display='none';mbw.remove();} }
   const mbn=$('#menuBonus'); if(mbn)mbn.onclick=()=>{AUDIO.click();
     if(BB.bonusReady()){close();showMenu(false);BB.startGame('sprint',false,{bonus:true})}
     else toast('{clock}',I18N.t('bonus.played'))};
