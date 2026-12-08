@@ -1724,3 +1724,6 @@ body.toast-corner .toast .tx span{max-width:74px;font-size:10.5px}
     transition-duration:.01ms!important;scroll-behavior:auto!important}
   .logo::before{animation:none}
 }
+
+/* APK-сборки без рекламного SDK: статичные ad-элементы скрыты */
+html.wz-noads #menuBoost,html.wz-noads #bonusAd{display:none!important}

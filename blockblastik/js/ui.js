@@ -147,7 +147,7 @@ function syncHud(){
   if(brow){const on=!!(G.bonus&&G.running&&!G.over);brow.hidden=!on;
     if(on){const pt=$('#bonusPill');if(pt)pt.textContent=I18N.t('bonus.hud')+' · '+Math.max(0,G.timeLeft);
       const ad=$('#bonusAd');
-      if(ad){const can=G.bonusAd<1;ad.hidden=!can;
+      if(ad){const can=G.bonusAd<1&&P.adsOk;ad.hidden=!can;
         if(can){const at=$('#bonusAdT');if(at)at.textContent=I18N.t('bonus.ad')}}}}
   const ms=$('#mstat');
   if(G.mode==='sprint'&&G.running)ms.textContent='';
