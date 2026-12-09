@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Звёздный дозор</title>
+<meta name="description" content="Аркада об открытом космосе: сражайтесь с пиратами, добывайте ресурсы, прокачивайте корабль. 50 секторов.">
+<!-- Площадка/браузер: иконка, цвет темы, манифест. Без этого на телефоне
+     игра gets белая полоса статуса и «безымянная» иконка при добавлении на экран. -->
+<meta name="theme-color" content="#070b16">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="assets/app/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/app/icon_192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+<noscript><div class="noscript">
+  <b>Звёздный дозор</b><br>
+  Для игры нужен включённый JavaScript.<br>
+  <span>JavaScript must be enabled to play.</span>
+</div></noscript>
+  <div id="overlay"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="touchui">
+    <button id="btn-pause" class="tbtn tpause" type="button" aria-label="Pause">&#10074;&#10074;</button>
+    <button id="btn-wpn" class="tbtn twpn" type="button" aria-label="Weapon">WPN</button>
+    <button id="btn-dash" class="tbtn tdash" type="button" aria-label="Dash">DASH</button>
+  </div>
+</div>
+<!-- Wizzle Forge: мосты площадок (APK / VK Play / облачное сохранение) и магазин ₽.
+     wz-iap задаёт конфиг ДО wz-shop; wz-cloud делает блокирующий GET, поэтому стоит
+     раньше игровых скриптов. -->
+<script src="js/wz-adapter.js"></script>
+<script src="js/vk-adapter.js"></script>
+<script src="js/wz-cloud.js"></script>
+<script src="js/wz-iap.js"></script>
+<script src="js/wz-shop.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script>/* на своём домене (GitHub Pages) SDK Яндекса не нужен: реклама там не настроена,
+     а покупки идут через Robokassa — не грузим чужой скрипт и не мусорим в консоли */
+try{ if(/(^|\.)github\.io$/.test(location.hostname) && !/[?&](vk|vkplay)=1/.test(location.search)) window.WZ_NO_YSDK=true; }catch(e){}</script>
+<script src="js/ysdk.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/save.js"></script>
+<script src="js/input.js"></script>
+<script src="js/world.js"></script>
+<script src="js/game.js"></script>
+<script src="js/play.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/render.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

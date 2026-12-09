@@ -1,0 +1,382 @@
+:root{
+  --bg:#070b16; --panel:rgba(12,20,38,0.86); --panel2:rgba(18,28,52,0.92);
+  --accent:#4fd1ff; --accent2:#ffb347; --good:#57e08c; --bad:#ff5c72; --text:#dfe8ff; --muted:#8fa3c9;
+  --gold:#ffd166; --rare:#b388ff;
+}
+*{box-sizing:border-box;-webkit-tap-colors:transparent;}
+html,body{margin:0;padding:0;height:100%;background:#000;color:var(--text);
+  font-family:'Segoe UI',Roboto,Arial,sans-serif;overflow:hidden;user-select:none;
+  -webkit-user-select:none;touch-action:none;overscroll-behavior:none;
+  /* на Android долгое нажатие открывает контекстное меню и подсвечивает кнопки */
+  -webkit-touch-callout:none;}
+#app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);}
+/* канвас занимает всё окно: никаких чёрных полос и полей (требование «на весь экран») */
+#game{position:absolute;inset:0;display:block;background:#070b16;
+  image-rendering:auto;width:100%;height:100%;}
+#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+#overlay .screen{pointer-events:auto;width:min(94vw,560px);max-height:92vh;overflow:auto;
+  background:var(--panel);border:1px solid rgba(79,209,255,0.28);border-radius:16px;
+  padding:22px;box-shadow:0 10px 40px rgba(0,0,0,0.6),0 0 0 1px rgba(79,209,255,0.08) inset;}
+.screen h1{font-size:28px;margin:0 0 6px;letter-spacing:1px;}
+.screen h2{font-size:20px;margin:12px 0 8px;}
+.screen p{margin:8px 0;color:var(--muted);line-height:1.5;font-size:14px;}
+.btn{display:block;width:100%;padding:13px 16px;margin:8px 0;border-radius:12px;border:1px solid rgba(79,209,255,0.35);
+  background:linear-gradient(180deg,rgba(31,54,96,0.9),rgba(20,30,60,0.9));color:var(--text);
+  font-size:16px;cursor:pointer;border-radius:12px;transition:transform .08s,background .2s,box-shadow .2s;}
+.btn:hover{background:linear-gradient(180deg,rgba(45,78,138,0.95),rgba(26,42,82,0.95));transform:translateY(-1px);}
+.btn:active{transform:translateY(1px);}
+.btn.primary{background:linear-gradient(180deg,#2f8ff5,#1b5fd4);border-color:#3aa0ff;box-shadow:0 0 18px rgba(58,160,255,0.35);}
+.btn.gold{background:linear-gradient(180deg,#e0a83a,#b9781f);border-color:#ffd166;color:#1a1200;font-weight:700;}
+.btn:disabled{opacity:0.4;cursor:not-allowed;}
+.row{display:flex;gap:10px;}
+.row .btn{flex:1;}
+.muted{color:var(--muted);font-size:13px;}
+.stat{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:15px;}
+.stat b{color:var(--accent);}
+.upg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:10px;
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);margin:6px 0;}
+.upg .info{flex:1;}
+.upg .name{font-weight:600;font-size:15px;}
+.upg .desc{color:var(--muted);font-size:12px;margin-top:2px;}
+.upg .lvl{color:var(--accent2);font-size:12px;margin-top:3px;}
+/* «до/после» в магазине: выбор апгрейда должен быть осмысленным */
+.upg .delta{color:var(--muted);font-size:12px;margin-top:3px;}
+.upg .delta b{color:var(--good);}
+.upg .delta .arr{color:var(--accent);padding:0 2px;}
+.upg button{width:auto;padding:8px 14px;white-space:nowrap;}
+.modlist{display:flex;flex-direction:column;gap:9px;margin:12px 0 4px;}
+.upg.mod{background:rgba(79,209,255,0.05);}
+.upg.mod .info{text-align:left;}
+@media (max-height:470px){.modlist{gap:6px;margin:8px 0 2px;}.upg.mod{padding:7px;}.upg.mod .desc{font-size:11px;}}
+.tabs{display:flex;gap:8px;margin:10px 0;}
+.tabs button{flex:1;padding:9px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:var(--muted);cursor:pointer;}
+.tabs button.active{color:var(--accent);border-color:var(--accent);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;}
+.card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px;text-align:center;font-size:13px;}
+.bar{height:9px;border-radius:6px;background:rgba(255,255,255,0.1);overflow:hidden;margin-top:5px;}
+.bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f8ff5,#4fd1ff);}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;background:rgba(79,209,255,0.15);color:var(--accent);border:1px solid rgba(79,209,255,0.3);}
+.tier-common{color:#cdd8ee}.tier-rare{color:var(--rare)}.tier-epic{color:#ff9ff0}.tier-legend{color:var(--gold)}
+.sep{height:1px;background:rgba(255,255,255,0.08);margin:14px 0;}
+input[type=range]{width:100%;accent-color:var(--accent);}
+.lang-toggle{display:flex;gap:6px;margin-bottom:12px;}
+.lang-toggle button{flex:1;padding:8px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:var(--muted);cursor:pointer;}
+.lang-toggle button.active{color:var(--accent);border-color:var(--accent);}
+.list{max-height:min(64vh,560px);overflow:auto;padding-right:6px;}
+.list.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:6px;}
+.list.grid .card{padding:6px 4px;font-size:11px;line-height:1.35;}
+/* выбор сектора: карточка с планетой зоны — секторы различаются уже в меню */
+#overlay .screen.wide{width:min(94vw,860px)}
+.list.grid.sectors{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
+.list.grid.sectors .card{padding:12px 8px;font-size:13px;line-height:1.4;border-radius:12px;
+  background:linear-gradient(180deg,rgba(28,44,80,0.55),rgba(12,20,38,0.55));}
+.list.grid.sectors .card.cur{border-color:var(--accent);box-shadow:0 0 16px rgba(79,209,255,0.25);}
+.list.grid.sectors .card b{display:block;margin-top:6px;font-size:14px}
+.pthumb{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 2px;
+  box-shadow:0 0 14px rgba(79,209,255,0.25);background:#0a0f1c;}
+.chip{font-size:12px;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,0.05);margin:2px;}
+
+.upg .thumb{width:56px;height:44px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(79,209,255,0.35));}
+.upg .cicon{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 0 5px rgba(255,209,102,0.4));}
+
+/* ---- сенсорное управление ---- */
+#touchui{position:absolute;inset:0;pointer-events:none;display:none;}
+/* в бою показываем блок управления всегда: на ПК видна хотя бы кнопка паузы
+   (раньше без тач-устройства паузу можно было нажать только с клавиатуры) */
+body.playing #touchui{display:block;}
+body:not(.has-touch) #btn-wpn,body:not(.has-touch) #btn-dash{display:none;}
+body:not(.has-touch) #btn-pause{width:40px;height:40px;opacity:0.7;}
+.tbtn{position:absolute;pointer-events:auto;border-radius:50%;border:1px solid rgba(79,209,255,0.45);
+  background:radial-gradient(circle at 35% 30%,rgba(48,86,150,0.85),rgba(14,24,46,0.8));
+  color:#dfe8ff;font-weight:700;font-family:inherit;box-shadow:0 4px 16px rgba(0,0,0,0.45);
+  -webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;}
+.tbtn:active{transform:scale(0.94);background:radial-gradient(circle at 35% 30%,rgba(70,120,200,0.9),rgba(20,34,64,0.9));}
+.tbtn.on{border-color:#57e08c;box-shadow:0 0 18px rgba(87,224,140,0.55);}
+.tbtn.cool{opacity:0.45;border-color:rgba(120,140,170,0.4);box-shadow:none;}
+/* DS-075: DASH гаснет, пока рывок на откате или кончилась энергия —
+   на телефоне это единственный способ понять, что тап по стике сейчас не сработает */
+#btn-dash.cool{filter:saturate(0.5);}
+/* привязаны к полю (--cvl/--cvr/--cvt/--cvb ставит Game.resize), а не к краям окна:
+   на 1280x800 поле 960 px из 1280, и без этого кнопки висели на чёрных полосах */
+/* крупные кнопки: большой палец промахивается мимо 66 px; 84/70 — то, что реально
+   попадается пальцем на телефоне, и они не перекрывают трюм-бар */
+/* Кнопки подняты над нижним правым углом: этот угол — естественное место
+   правого большого пальца, и раньше палец, пришедший «поцелить стиком»,
+   попадал в DASH. Угол свободен под стик, кнопки — на 100 px выше. */
+#btn-dash{right:calc(var(--cvr,0px) + 16px + env(safe-area-inset-right));bottom:calc(var(--cvb,0px) + 104px + env(safe-area-inset-bottom));
+  width:74px;height:74px;font-size:14px;border-color:rgba(255,179,71,0.55);}
+#btn-wpn{right:calc(var(--cvr,0px) + 102px + env(safe-area-inset-right));bottom:calc(var(--cvb,0px) + 112px + env(safe-area-inset-bottom));
+  width:58px;height:58px;font-size:11px;line-height:1.05;border-color:rgba(79,209,255,0.5);}
+/* 48 px — минимум по Apple HIG/Material для тач-цели (было 42) */
+#btn-pause{right:calc(var(--cvr,0px) + 12px + env(safe-area-inset-right));top:calc(var(--cvt,0px) + 10px + env(safe-area-inset-top));
+  width:48px;height:48px;font-size:15px;opacity:0.9;}
+/* альбомный телефон: по высоте места мало, но кнопки не должны становиться меньше
+   60 px — иначе в боёвку не попасть пальцем */
+@media (max-height:420px){
+  #btn-dash{width:64px;height:64px;bottom:calc(var(--cvb,0px) + 62px + env(safe-area-inset-bottom));}
+  #btn-wpn{width:52px;height:52px;bottom:calc(var(--cvb,0px) + 70px + env(safe-area-inset-bottom));right:calc(var(--cvr,0px) + 88px + env(safe-area-inset-right));}
+}
+/* touch-action:none на body запрещает пасирование — экраны с прокруткой
+   (.screen/.list) должны явно разрешать вертикальный скролл пальцем */
+#overlay .screen,.list{touch-action:pan-y;}
+/* подсказка «экран прокручивается»: на телефоне скролл не виден, а под
+   сгибом лежат «Корабли», «Настройки» и «Как играть» */
+#overlay .morescroll{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));
+  width:46px;height:30px;border-radius:15px;background:rgba(8,14,26,0.88);
+  border:1px solid rgba(79,209,255,0.4);color:#8fe8ff;font-size:17px;line-height:29px;
+  text-align:center;pointer-events:none;z-index:9;animation:bob 1.5s ease-in-out infinite;}
+#overlay .morescroll.gone{display:none;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.btn{touch-action:manipulation;}
+
+/* узкие экраны: строки апгрейдов/скинов переносятся, кнопки не вылезают за вьюпорт */
+/* узкие экраны: строка апгрейда остаётся однострочной (инфо слева, кнопка справа) —
+   раньше из-за flex-wrap кнопка уезжала под текст и список растягался вдвое */
+@media (max-width:520px){
+  #overlay .screen{padding:16px;width:min(96vw,560px)}
+  .screen h1{font-size:22px}
+  .upg{gap:8px;padding:8px}
+  .upg .info{flex:1 1 auto;min-width:0}
+  .upg .name{font-size:13px}
+  .upg .desc{font-size:11px;margin-top:1px}
+  .upg .lvl{font-size:11px;margin-top:2px}
+  .upg .delta{font-size:11px;margin-top:2px}
+  .upg button{flex:0 0 auto;white-space:nowrap;padding:8px 10px;font-size:12px;min-height:38px;margin:0}
+  .upg .thumb{width:44px;height:34px}
+  .upg .cicon{width:28px;height:28px}
+  .row{flex-wrap:wrap}
+  .card{font-size:12px}
+  /* выбор сектора на телефоне: 2 колонки — видно втрое больше секторов без прокрутки */
+  .list.grid.sectors{grid-template-columns:repeat(2,1fr);gap:8px}
+  .list.grid.sectors .card{padding:9px 5px;font-size:11px}
+  .list.grid.sectors .card b{font-size:12px;margin-top:4px}
+  .pthumb{width:46px;height:46px}
+  .btn{padding:11px 12px;font-size:14px}
+}
+
+/* крупные экраны: панель и шрифты масштабированы, иначе на 1920x1080 UI выглядит визиткой */
+@media (min-width:1400px) and (min-height:860px){
+  #overlay .screen{width:min(92vw,640px);padding:30px;border-radius:20px}
+  #overlay .screen.wide{width:min(92vw,1020px)}
+  .screen h1{font-size:34px}
+  .screen p{font-size:16px}
+  .btn{padding:16px 20px;font-size:18px;margin:11px 0}
+  .stat{font-size:17px}
+  .upg .name{font-size:17px}.upg .desc{font-size:14px}.upg .lvl{font-size:13px}
+  .list.grid.sectors{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  .list.grid.sectors .card{padding:16px 10px;font-size:15px}
+  .list.grid.sectors .card b{font-size:17px}
+  .pthumb{width:88px;height:88px}
+  .list{max-height:min(66vh,640px)}
+}
+
+/* ---- тосты достижений: короткая награда прямо в бою ---- */
+#toasts{position:absolute;left:50%;transform:translateX(-50%);top:104px;z-index:5;
+  display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;}
+.toast{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:12px;
+  background:rgba(12,20,38,0.92);border:1px solid rgba(255,209,102,0.55);
+  box-shadow:0 8px 26px rgba(0,0,0,0.55),0 0 18px rgba(255,209,102,0.18);
+  color:var(--text);font-size:13px;max-width:min(92vw,420px);
+  animation:toastin .28s ease-out, toastout .5s ease-in 3.4s forwards;}
+.toast img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(255,209,102,0.5));}
+.toast b{display:block;font-size:13px;color:var(--gold);}
+.toast span{display:block;color:var(--muted);font-size:11px;}
+/* под открытым меню тосты всегда сверху — иначе они лежат на кнопках.
+   Сам экран сдвигаем вниз на высоту тоста, чтобы «Достижение» не наезжало
+   на заголовок и звёзды результата */
+body.overlay-on #toasts{top:14px;bottom:auto;}
+body.overlay-on #overlay{padding:54px 0 0;}
+#overlay .screen{max-height:86vh;}
+/* когда открыт любой экран, тач-кнопки не нужны: они торчат из-под панели */
+body.overlay-on #touchui{display:none;}
+
+/* на телефоне сверху HUD-панели (полосы + цели), снизу — миникарта и кнопки,
+   поэтому тосты идут в свободную полосу над миникартой: раньше они ложились
+   прямо на панель целей (скрин p_l23_390x844) */
+@media (max-width:640px),(max-height:460px){
+  #toasts{top:auto;bottom:176px;align-items:flex-start;left:8px;transform:none;}
+  .toast{font-size:12px;padding:6px 12px 6px 8px;}
+  .toast img{width:28px;height:28px;}
+}
+@media (max-height:420px){ #toasts{bottom:120px;} }
+
+/* ---- лестница серии входов (7 дней, якорь на 7-м дне) ---- */
+.ladder{margin:10px 0 4px;}
+.ladcap{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--accent2);
+  font-weight:600;margin-bottom:5px;flex-wrap:wrap;}
+.ladcap .muted{color:var(--muted);font-weight:400;}
+.ladrow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.lad{border-radius:8px;padding:5px 2px;text-align:center;font-size:10px;line-height:1.25;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:var(--muted);}
+.lad b{display:block;font-size:10px;color:var(--text);}
+.lad.chest{border-color:rgba(255,209,102,0.45);background:rgba(255,209,102,0.08);}
+.lad.chest b{color:var(--gold);}
+.lad.done{opacity:0.45;}
+.lad.cur{border-color:var(--accent);box-shadow:0 0 12px rgba(79,209,255,0.25);color:var(--text);}
+@media (max-width:520px){ .ladrow{gap:3px} .lad{font-size:9px;padding:4px 1px} .lad b{font-size:9px} }
+@keyframes toastin{from{opacity:0;transform:translateY(-14px) scale(.94);}to{opacity:1;transform:none;}}
+@keyframes toastout{to{opacity:0;transform:translateY(-10px);}}
+/* ---- кодекс и достижения ---- */
+.ach{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);margin:5px 0;}
+.ach.got{border-color:rgba(255,209,102,0.5);background:rgba(255,209,102,0.07);}
+.ach img{width:38px;height:38px;object-fit:contain;flex:0 0 auto;}
+.ach.locked img{filter:grayscale(1) brightness(0.5);}
+.ach .info{flex:1;min-width:0;}
+.ach .name{font-weight:600;font-size:13px;}
+.ach .desc{color:var(--muted);font-size:11px;margin-top:1px;}
+.ach .prg{color:var(--accent2);font-size:11px;margin-top:2px;}
+.ach .rw{color:var(--gold);font-size:11px;white-space:nowrap;}
+.codexgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;}
+.codexgrid .cell{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:8px;
+  padding:6px 2px;text-align:center;font-size:10px;color:var(--muted);}
+.codexgrid .cell.found{border-color:rgba(87,224,140,0.4);color:var(--text);}
+.codexgrid .cell img{width:40px;height:40px;object-fit:contain;display:block;margin:0 auto 2px;}
+.codexgrid .cell.miss img{filter:brightness(0) invert(0.25);}
+.codexgrid .cell .tip{font-size:9px;line-height:1.2;color:var(--muted);margin-top:3px;}
+
+/* карта секторов: 50 плиток компактно */
+.list.grid.sectors{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.list.grid.sectors .card{padding:8px 6px;cursor:pointer}
+.list.grid.sectors .card.locked{cursor:default}
+.list.grid.sectors .pthumb{width:52px;height:52px}
+.list.grid.sectors .card b{font-size:15px;margin-top:4px}
+@media (max-width:520px){ .list.grid.sectors{grid-template-columns:repeat(3,1fr);gap:6px}
+  .list.grid.sectors .pthumb{width:40px;height:40px} .list.grid.sectors .card b{font-size:13px} }
+
+.list.grid.sectors .rghead{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;
+  font-weight:700;font-size:13px;color:#9fc4e8;margin:8px 0 -2px;padding-bottom:4px;
+  border-bottom:1px solid rgba(159,196,232,0.18)}
+.list.grid.sectors .rghead .muted{font-weight:400;font-size:11px}
+
+/* ---- короткие экраны: телефон в ландшафте и мелкие дисплеи ----
+   На 844x390 экран результата не влезал: главная кнопка «следующий сектор»
+   уезжала за сгиб, а это прямая потеря D1 (игрок не может продолжить). */
+/* меню и итоги на телефоне: 13 элементов в окне ~724 px. Уплотняем панель и
+   убираем декоративную строку подсказки лесенки — прокрутка остаётся, но
+   «Бесконечный дозор» и «Настройки» оказываются ближе к первому экрану */
+@media (max-height:900px){
+  #overlay .screen{padding:18px;}
+  .ladder .ladcap .muted{display:none;}
+  .btn{margin:6px 0;}
+}
+
+@media (max-height:640px){
+  .screen h1{font-size:21px;margin:0 0 2px;}
+  .screen h2{font-size:17px;margin:8px 0 4px;}
+  .screen p{margin:4px 0;font-size:13px;line-height:1.35;}
+  .stat{padding:2px 0;font-size:13px;}
+  /* compact, но не меньше 44 px по высоте: на 320x568 и в ландшафте
+     кнопки меню были 31-33 px — это ниже минимума тач-цели (44 pt / 48 dp),
+     и промах по кнопке ощущается как «игра не слушается» (tests/ergo.js) */
+  .btn{padding:9px 12px;margin:4px 0;font-size:14.5px;min-height:44px;
+       display:flex;align-items:center;justify-content:center;}
+  .stars{font-size:22px !important;margin:4px 0 !important;letter-spacing:4px !important;}
+  .credits{margin:6px 0 2px;}
+}
+
+/* совсем низкие экраны (телефон в ландшафте): режем всё, что не нужно для
+   нажатия «следующий сектор» */
+@media (max-height:460px){
+  .res p.muted{display:none;}
+  .res .stat.opt{display:none;}
+  .res .stars{margin:2px 0 !important;}
+}
+
+/* «следующий сектор» прилипает к низу панели, когда список итогов не влезает
+   (844x390, 1024x768): без этого главная кнопка уезжает за сгиб, и игрок
+   стоит перед мёртвым экраном, не понимая, что надо крутить список */
+.res .btn.primary.stick{position:sticky;bottom:0;z-index:5;margin:10px 0 0;
+  box-shadow:0 0 18px rgba(58,160,255,0.35);}
+/* под прилипшей кнопкой — плотная подложка: строки итогов не должны
+   «вылезать» из-под неё, иначе экран выглядит сломанным */
+.res .btn.primary.stick::before{content:'';position:absolute;left:-17px;right:-17px;
+  top:-18px;bottom:-15px;z-index:-1;border-radius:0 0 14px 14px;
+  background:linear-gradient(180deg,rgba(12,20,38,0) 0%,rgba(12,20,38,0.94) 38%,#0c1426 72%);}
+
+/* ================= DS-070: интерфейс без прокрутки на телефоне ================= */
+/* Липкая панель действий экрана результата: решение («следующий сектор»,
+   «×2», «возродить») всегда под большим пальцем, вторичные ходы — ссылки.
+   Без неё на 390x844 главная кнопка уезжала под «Ангар» и «Меню». */
+#overlay .screen .resbar{position:sticky;bottom:0;z-index:6;margin-top:10px;
+  padding:10px 0 calc(2px + env(safe-area-inset-bottom));pointer-events:auto;
+  background:linear-gradient(180deg,rgba(9,13,22,0) 0%,rgba(9,13,22,.86) 26%,rgba(9,13,22,.97) 60%);}
+#overlay .screen .resbar .rbmain{display:flex;gap:8px;align-items:stretch}
+#overlay .screen .resbar .rbmain .btn{margin:0;flex:1 1 0}
+#overlay .screen .resbar .rblinks{display:flex;gap:16px;justify-content:center;margin-top:2px}
+#overlay .screen .resbar .rblinks .btn{margin:0;padding:6px 2px;background:none;border:0;
+  box-shadow:none;color:var(--muted);font-size:12.5px;font-weight:600;text-decoration:underline}
+#overlay .screen .resbar .rblinks .btn:hover{transform:none;background:rgba(255,255,255,.06)}
+/* вторичная навигация меню: сетка вместо семи полноширинных кнопок */
+#overlay .navgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+#overlay .navgrid .btn{margin:0;padding:10px 8px;font-size:13.5px;min-height:44px;
+  display:flex;align-items:center;justify-content:center}
+/* полоса суточных таймеров (конвой / дрон / рейд): одна строка вместо трёх */
+#overlay .strip{display:flex;gap:6px;margin:6px 0}
+#overlay .strip .cell{flex:1;text-align:center;padding:6px 4px;border-radius:10px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(79,209,255,.18)}
+#overlay .strip .cell b{display:block;font-size:13.5px;color:var(--accent)}
+#overlay .strip .cell span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+@media (min-width:700px){
+  #overlay .navgrid{grid-template-columns:repeat(4,1fr)}
+  #overlay .navgrid .btn{padding:13px 12px;font-size:15px}
+}
+
+/* ================= DS-071: меню в две колонки + без прокрутки ================
+   Замер (_qa/menu71.js): 320x568 давал 665 px контента при 486 доступных,
+   844x390 — 541 при 333. Две колонки (ниже) снимают проблему на широких,
+   уплотнение (ниже) — на узких и низких. */
+#overlay .screen.menu{display:grid;grid-template-columns:minmax(0,1fr);gap:0 20px;align-content:start}
+#overlay .screen.menu .mcol{min-width:0}
+#overlay .screen.menu .morescroll{grid-column:1/-1}
+@media (min-width:700px){
+  #overlay .screen.menu{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)}
+}
+/* одна строка вместо двух «пройдено/ранг/звёзды/кредиты/серия» */
+#overlay .screen .minfo{margin-top:10px;font-size:12px;display:flex;justify-content:space-between;
+  gap:6px 12px;flex-wrap:wrap}
+/* низкий экран: телефон в ландшафте и мелкие дисплеи. Режем всё, что не нужно,
+   чтобы нажать «играть» и добраться до ангара без прокрутки. */
+@media (max-height:640px){
+  #overlay .screen{padding:12px 12px;border-radius:14px}
+  #overlay .screen.menu{gap:0 14px}
+  .screen h1{font-size:19px;margin:0 0 2px}
+  #overlay .screen .sub{display:none}
+  .btn{padding:8px 10px;margin:4px 0;font-size:13.5px;border-radius:10px}
+  #overlay .navgrid{gap:5px;margin-top:6px;grid-template-columns:repeat(3,1fr)}
+  #overlay .navgrid .btn{padding:7px 3px;font-size:11.5px}
+  .ladder{margin:6px 0 2px}
+  .ladcap{font-size:10.5px;margin-bottom:3px}
+  .lad{font-size:8.5px;padding:3px 1px;border-radius:6px} .lad b{font-size:8.5px}
+  #overlay .strip{margin:4px 0;gap:4px} #overlay .strip .cell{padding:4px 3px}
+  #overlay .strip .cell b{font-size:12px} #overlay .strip .cell span{font-size:9.5px}
+  #overlay .screen .minfo{margin-top:7px;font-size:11px}
+  body.overlay-on #overlay{padding:34px 0 0}
+  #overlay .screen{max-height:calc(100vh - 40px)}
+}
+@media (max-height:430px){
+  #overlay .navgrid{grid-template-columns:repeat(4,1fr)}
+  #overlay .navgrid .btn{padding:6px 2px;font-size:11px}
+  .btn{padding:7px 9px;margin:3px 0;font-size:13px}
+  .ladcap{font-size:10px}
+}
+/* DS-071: блок «что сделать» на экране поражения — план на следующий заход,
+   а не только отчёт «кто убил». Отделён от статистики, читается одним взглядом. */
+#overlay .screen .adv{margin:10px 0 4px;padding:9px 11px;border-radius:12px;
+  background:rgba(79,209,255,0.07);border:1px solid rgba(79,209,255,0.28)}
+#overlay .screen .adv b{display:block;font-size:12.5px;color:var(--accent);
+  letter-spacing:.4px;text-transform:uppercase;margin-bottom:4px}
+#overlay .screen .adv span{display:block;font-size:13px;color:#cfe0ff;line-height:1.45;margin-top:3px}
+@media (max-height:640px){ #overlay .screen .adv{margin:6px 0 2px;padding:7px 9px}
+  #overlay .screen .adv span{font-size:12px} }
+/* «сброс» подтверждается второй кнопкой той же панели: window.confirm на
+   витрине Яндекс Игр — риск модерации и сломанный вид на телефоне */
+.btn.danger{background:linear-gradient(180deg,#c2455c,#8e2b3f);border-color:#ff8fa3;color:#fff}
+
+/* noscript: если JS выключен (или площадка его блокирует), canvas мёртв —
+   без этой плашки игрок видит просто чёрный экран и уходит */
+.noscript{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:24px;background:#05070d;color:#dfe7f5;
+  font:16px/1.6 system-ui,sans-serif;z-index:99}
+.noscript b{font-size:22px;color:#7fb0ff}
+.noscript span{opacity:.65}
