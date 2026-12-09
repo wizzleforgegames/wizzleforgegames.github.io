@@ -148,7 +148,7 @@
     var sig = md5(login + ':' + sum + ':' + inv + ':' + rcpt + ':' + pass1 + ':Shp_prod=' + p.id);
     var u = 'https://auth.robokassa.ru/Merchant/Index.aspx?MerchantLogin=' + login + '&OutSum=' + sum + '&InvId=' + inv +
       '&Description=' + encodeURIComponent(p.title) + '&Receipt=' + encodeURIComponent(rcpt) + '&Shp_prod=' + p.id +
-      '&SignatureValue=' + sig + '&Encoding=UTF-8';
+      '&SignatureValue=' + sig + '&Encoding=UTF-8&Lang=rus';
     try { localStorage.setItem('wz_back', JSON.stringify({url: location.href, t: Date.now()})); } catch (e) {}
     var w = null; try { w = window.open(u, '_blank'); } catch (e) {}
     return new Promise(function (res) {

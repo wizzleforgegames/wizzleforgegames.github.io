@@ -148,7 +148,7 @@
     var sig = md5(login + ':' + sum + ':' + inv + ':' + rcpt + ':' + pass1 + ':Shp_prod=' + p.id);
     var u = 'https://auth.robokassa.ru/Merchant/Index.aspx?MerchantLogin=' + login + '&OutSum=' + sum + '&InvId=' + inv +
       '&Description=' + encodeURIComponent(p.title) + '&Receipt=' + encodeURIComponent(rcpt) + '&Shp_prod=' + p.id +
-      '&SignatureValue=' + sig + '&Encoding=UTF-8';
+      '&SignatureValue=' + sig + '&Encoding=UTF-8&Lang=rus';
     try { localStorage.setItem('wz_back', JSON.stringify({url: location.href, t: Date.now()})); } catch (e) {}
     var w = null; try { w = window.open(u, '_blank'); } catch (e) {}
     return new Promise(function (res) {
@@ -195,7 +195,7 @@
     });
     return pr.then(function (ok) {
       if (btn) btn.disabled = false;
-      if (ok) { if (owned.indexOf(id) < 0) owned.push(id); put(STORE, owned); toast(T.thanks); overlay('shop'); fire(id); }
+      if (ok) { if (owned.indexOf(id) < 0) owned.push(id); put(STORE, owned); toast(T.thanks); if (C.mount) overlay('shop'); fire(id); }
       else toast(T.fail);
       return !!ok;
     }, function () { if (btn) btn.disabled = false; toast(T.fail); return false; });
