@@ -60,6 +60,10 @@ var Y={
   /* доступна ли реклама СЕЙЧАС: SDK + ad-юниты сборки (APK без SDK -> false) */
   adsOk:function(){
     try{
+      /* VK Play: браузерные игры не должны нести рекламную монетизацию —
+         на площадке у нас только покупки, поэтому реклама там выключена. */
+      if(/[?&](vk|vkplay)=1/.test(location.search)) return false;
+      if(/(^|\.)(vkplay\.ru|games\.vk\.com)$/.test(location.hostname)) return false;
       if(!this.available()||!this.sdk||!this.sdk.adv) return false;
       if(window.WZ_ADS===false||window.WZ_ADS_ON===false) return false;
       if(window.WZ_IAP&&window.WZ_IAP.adsAllowed&&!window.WZ_IAP.adsAllowed()) return false;
