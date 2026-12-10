@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
 Disallow: /pay/
+Disallow: /contacts.html
+Disallow: /en/contacts.html
+Disallow: /offer.html
+Disallow: /en/offer.html
 Sitemap: https://wizzleforgegames.github.io/sitemap.xml
 Sitemap: https://wizzleforgegames.github.io/sitemap-video.xml
 Sitemap: https://wizzleforgegames.github.io/rss.xml
