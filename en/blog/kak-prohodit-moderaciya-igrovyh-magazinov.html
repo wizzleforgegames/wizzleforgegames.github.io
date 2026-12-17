@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How game store moderation works: what they check and why they reject</title>
+<meta name="description" content="Store moderation has three layers: automated scans, human review of the listing and hands-on tests on real devices. Here is what to look for in a rejection and how to fix it.">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wizzle Forge Games">
+<meta property="og:title" content="How game store moderation works: what they check and why they reject">
+<meta property="og:description" content="Store moderation has three layers: automated scans, human review of the listing and hands-on tests on real devices. Here is what to look for in a rejection and how to fix it.">
+<meta property="og:image" content="https://wizzleforgegames.github.io/og/cosmic-defender.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wizzleforgegames.github.io/en/blog/kak-prohodit-moderaciya-igrovyh-magazinov.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wizzleforgegames.github.io/og/cosmic-defender.png">
+<link rel="canonical" href="https://wizzleforgegames.github.io/en/blog/kak-prohodit-moderaciya-igrovyh-magazinov.html">
+<link rel="alternate" hreflang="ru" href="https://wizzleforgegames.github.io/blog/kak-prohodit-moderaciya-igrovyh-magazinov.html">
+<link rel="alternate" hreflang="en" href="https://wizzleforgegames.github.io/en/blog/kak-prohodit-moderaciya-igrovyh-magazinov.html">
+<link rel="alternate" hreflang="x-default" href="https://wizzleforgegames.github.io/blog/kak-prohodit-moderaciya-igrovyh-magazinov.html">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
+<link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="application/rss+xml" title="Блог Wizzle Forge Games" href="/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How game store moderation works: what they check and why they reject", "description": "Store moderation has three layers: automated scans, human review of the listing and hands-on tests on real devices. Here is what to look for in a rejection and how to fix it.", "image": "https://wizzleforgegames.github.io/og/cosmic-defender.png", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "Wizzle Forge Games"}, "publisher": {"@type": "Organization", "name": "Wizzle Forge Games", "logo": {"@type": "ImageObject", "url": "https://wizzleforgegames.github.io/logo.png"}}, "mainEntityOfPage": "https://wizzleforgegames.github.io/en/blog/kak-prohodit-moderaciya-igrovyh-magazinov.html", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Studio", "item": "https://wizzleforgegames.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://wizzleforgegames.github.io/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How game store moderation works: what they check and why they reject", "item": "https://wizzleforgegames.github.io/en/blog/kak-prohodit-moderaciya-igrovyh-magazinov.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cosmic Defender — Space Shooter Arcade", "url": "https://wizzleforgegames.github.io/en/cosmic-defender.html"}, {"@type": "ListItem", "position": 2, "name": "Star Patrol — open space arcade", "url": "https://wizzleforgegames.github.io/en/star-patrol.html"}, {"@type": "ListItem", "position": 3, "name": "Cosmic Station — space idle game", "url": "https://wizzleforgegames.github.io/en/cosmic-station.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does moderation take?", "acceptedAnswer": {"@type": "Answer", "text": "Usually from a few hours to three working days; a resubmission of the same package can be faster."}}, {"@type": "Question", "name": "Does a rejection block my other games?", "acceptedAnswer": {"@type": "Answer", "text": "No, but stores limit how many versions may be in review at the same time, so the next submission has to wait."}}, {"@type": "Question", "name": "Can a rejection be appealed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: store support reviews rejections by rule number and often replies the same day."}}, {"@type": "Question", "name": "Do I have to rename the package because of the suffix rule?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you use the store's own billing. For external payments the suffix is not required — worth confirming with support."}}]}</script>
+<meta name="yandex-verification" content="7e10c3d8b7dd8776" />
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114655120', 'ym');
+ym(114655120, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114655120" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body><header class="header" id="top">
+  <div class="container header__inner">
+    <a class="logo" href="../..//"><img src="/logo.png" alt="Wizzle Forge Games"><span>Wizzle&nbsp;Forge&nbsp;Games</span></a>
+    <nav class="nav"><a href="../../#games">Games</a><a href="../../#platforms">Platforms</a><a href="../../#about">Studio</a><a href="../../#blog">Blog</a></nav>
+    <div class="header__actions">
+      <a class="lang-btn" href="/"><i class="fa-solid fa-language"></i><span class="t">RU</span></a>
+      <button class="burger" type="button" aria-label="menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+<section class="ghead">
+  <div class="hero__glow hero__glow--1"></div><div class="hero__glow hero__glow--2"></div>
+  <div class="container hero__inner">
+    <div class="crumbs reveal"><a href="../../">Studio</a> / <a href="../">Blog</a> / <span>How game store moderation works: what they check and why they reject</span></div>
+    <span class="tag reveal">Article · 6 min read</span>
+    <h1 class="reveal d1">How game store moderation works: what they check and why they reject</h1>
+    <p class="lead reveal d2">A rejection almost never means “your game is bad”. Stores check a short list of concrete things, and once you know them, a build can be fixed in an evening instead of guessing.</p>
+    <div class="hero__cta reveal d3"><a class="btn btn--ghost" href="/blog/kak-prohodit-moderaciya-igrovyh-magazinov.html"><i class="fa-solid fa-language"></i> Читать по-русски</a></div>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container prose reveal"><h2>The three layers of a review</h2><p>Automated scans: package size, permissions, signatures, suspicious links, whether the description matches the content. This part takes minutes.</p><p>Human review of the listing: title, screenshots, description, age rating, links. Reviewers look at what a player sees before installing.</p><p>Device tests: the game is launched on several phones and basic flows are checked — start, menu, shop, purchase, exit. This layer produces the strangest rejection wording.</p><h2>The most common rejection reasons</h2><p>Screenshots do not match the game. Images from another title or from an old version read as misleading the player.</p><p>Buttons and purchases do not work. If the shop tab opens an empty screen, the flow counts as broken, even if you know it is unfinished.</p><p>Unclear seller. A payment page showing another company name, with no note about who sells the items, raises a money question rather than a gameplay one.</p><p>Payment system or package name rules. Some stores expect a special package suffix when their own billing is used and dislike third-party payments with no explanation.</p><p>Too little content. A single screen with no progression can be rejected as too simple for the catalogue.</p><h2>How to pass on the first attempt</h2><p>Use only real screenshots from the current build, in the same orientation as the game.</p><p>Every menu button should lead somewhere. A store does not know that the shop is “coming soon”.</p><p>State in the description who sells in-game items and where prices are listed; a link to a price page removes half the questions.</p><p>If payments are external (card or instant bank transfer instead of store billing), say so in the note attached to the release.</p><p>Test the build on a real phone: invisible overlays and off-screen buttons rarely show up in an emulator.</p><h2>What to do after a rejection</h2><p>Look for the rule number in the letter, not the whole text — every store documents the rule with examples of fixes.</p><p>Do not rewrite everything at once: fix exactly what was reported and add a short note describing the change in this build.</p><p>A rejection does not block the app: you can resubmit any number of times, but each review has to be waited for again.</p><p>If a rule looks contradictory, contact support before resubmitting; an answer often saves a week and several builds.</p><h2>How this looks in our case</h2><p>We publish browser games as apps: inside is the same HTML5 code that runs on our site, so the usual store rules apply.</p><p>After the first rejections we rebuilt the packages so the shop is visible immediately, replaced screenshots and added a price page.</p><p>Every new build is checked against the same script: start, shop, purchase, restart, record saved.</p></div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title reveal">Games mentioned here</h2>
+    <div class="other"><a class="reveal d1" href="/en/cosmic-defender.html"><img src="/screenshots/cosmic-defender-s1.webp" alt=""><span><b>Cosmic Defender — Space Shooter Arcade</b><span>Шутер</span></span></a><a class="reveal d2" href="/en/star-patrol.html"><img src="/screenshots/star-patrol-s1.webp" alt=""><span><b>Star Patrol — open space arcade</b><span>Космос</span></span></a><a class="reveal d3" href="/en/cosmic-station.html"><img src="/screenshots/cosmic-station-s1.webp" alt=""><span><b>Cosmic Station — space idle game</b><span>Idle</span></span></a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section__title reveal">Frequently asked questions</h2>
+    <div class="faq"><div class="faq__item open"><button class="faq__q" type="button">How long does moderation take?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Usually from a few hours to three working days; a resubmission of the same package can be faster.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">Does a rejection block my other games?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>No, but stores limit how many versions may be in review at the same time, so the next submission has to wait.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">Can a rejection be appealed?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Yes: store support reviews rejections by rule number and often replies the same day.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">Do I have to rename the package because of the suffix rule?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Only if you use the store&#x27;s own billing. For external payments the suffix is not required — worth confirming with support.</div></div></div></div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title reveal">Read also</h2>
+    <div class="arts"><a class="art reveal" href="/en/blog/pochemu-igra-tormozit-na-slabom-telefone.html"><b>Why a game lags on a weak phone and what you can do about it</b><span>A browser game that runs smoothly on a flagship can turn into a slideshow on a three-year-</span></a></div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container footer__inner">
+    <div><span class="footer__tag">Wizzle Forge Games</span> · Making games since 2026 · © <span id="year">2026</span></div>
+    <div class="footer__links">
+      <a href="../../blog/"><i class="fa-regular fa-newspaper"></i> Blog</a>
+      <a href="../../press/">ⓘ Press kit</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="../../offer.html">Offer</a>
+      <a href="../../contacts.html">Contacts</a>
+      <a href="/pay/test.html">Payments</a>
+      <a href="../../prices.html">Prices</a>
+      <a href="/sitemap.xml"><i class="fa-solid fa-sitemap"></i> Sitemap</a>
+      <a href="/rss.xml"><i class="fa-solid fa-rss"></i> RSS</a>
+      <a href="mailto:wizzleforgegames@gmail.com"><i class="fa-regular fa-envelope"></i> wizzleforgegames@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<div class="lb"><button class="lb__close" type="button"><i class="fa-solid fa-xmark"></i></button><button class="lb__nav prev" type="button"><i class="fa-solid fa-chevron-left"></i></button><img src="" alt=""><button class="lb__nav next" type="button"><i class="fa-solid fa-chevron-right"></i></button></div>
+<script src="/site.js"></script>
+</body></html>

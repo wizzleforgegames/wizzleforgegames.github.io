@@ -5,6 +5,12 @@
 <description>Статьи о жанрах браузерных и мобильных игр от студии Wizzle Forge Games</description>
 <language>ru</language>
   <item>
+    <title>Как проходит модерация игр в магазинах: что проверяют и за что отклоняют</title>
+    <link>https://wizzleforgegames.github.io/blog/kak-prohodit-moderaciya-igrovyh-magazinov.html</link>
+    <description>Модерация приложений в игровых магазинах состоит из трёх слоёв: автоматическая проверка, ручной просмотр и тесты на реальных устройствах. Рассказываем, что смотреть в отказе и как исправить.</description>
+    <guid>https://wizzleforgegames.github.io/blog/kak-prohodit-moderaciya-igrovyh-magazinov.html</guid>
+  </item>
+  <item>
     <title>Игры, которые не сажают батарею: что реально разряжает телефон</title>
     <link>https://wizzleforgegames.github.io/blog/igry-kotorye-ne-sazhayut-batareyu.html</link>
     <description>Почему игры греют телефон и сажают заряд: 3D, сеть, яркость, вибрация. Какие жанры расходуют батарею меньше всего, как настроить игру и телефон и сколько играет лёгкая браузерная игра.</description>
@@ -81,6 +87,12 @@
     <link>https://wizzleforgegames.github.io/blog/logicheskie-igry-na-telefon.html</link>
     <description>Жанры логических игр на телефон: мерж, блок-пазлы, матчи-3, поиск пар, судоку-подобные и idle. Чем они различаются, что подходит для 5 минут и как тренироваться регулярно.</description>
     <guid>https://wizzleforgegames.github.io/blog/logicheskie-igry-na-telefon.html</guid>
+  </item>
+  <item>
+    <title>Почему игра тормозит на слабом телефоне и что можно сделать</title>
+    <link>https://wizzleforgegames.github.io/blog/pochemu-igra-tormozit-na-slabom-telefone.html</link>
+    <description>браузерная игра на старом телефоне может превратиться в слайд-шоу. Разбираем, что именно тормозит — кадры, отклик или загрузка — и как это починить без нового устройства.</description>
+    <guid>https://wizzleforgegames.github.io/blog/pochemu-igra-tormozit-na-slabom-telefone.html</guid>
   </item>
   <item>
     <title>Аркады на телефон: один тап, короткие заходы и рекорды</title>
