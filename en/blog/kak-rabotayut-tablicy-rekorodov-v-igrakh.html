@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How game leaderboards work and why a score gets rejected</title>
+<meta name="description" content="Where a high score actually lives, when it is uploaded to the server, and what an anti-cheat system rejects: offline runs, guest accounts and impossible session lengths.">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wizzle Forge Games">
+<meta property="og:title" content="How game leaderboards work and why a score gets rejected">
+<meta property="og:description" content="Where a high score actually lives, when it is uploaded to the server, and what an anti-cheat system rejects: offline runs, guest accounts and impossible session lengths.">
+<meta property="og:image" content="https://wizzleforgegames.github.io/og/blockblastik.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wizzleforgegames.github.io/en/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wizzleforgegames.github.io/og/blockblastik.png">
+<link rel="canonical" href="https://wizzleforgegames.github.io/en/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html">
+<link rel="alternate" hreflang="ru" href="https://wizzleforgegames.github.io/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html">
+<link rel="alternate" hreflang="en" href="https://wizzleforgegames.github.io/en/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html">
+<link rel="alternate" hreflang="x-default" href="https://wizzleforgegames.github.io/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
+<link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="application/rss+xml" title="Блог Wizzle Forge Games" href="/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How game leaderboards work and why a score gets rejected", "description": "Where a high score actually lives, when it is uploaded to the server, and what an anti-cheat system rejects: offline runs, guest accounts and impossible session lengths.", "image": "https://wizzleforgegames.github.io/og/blockblastik.png", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "Wizzle Forge Games"}, "publisher": {"@type": "Organization", "name": "Wizzle Forge Games", "logo": {"@type": "ImageObject", "url": "https://wizzleforgegames.github.io/logo.png"}}, "mainEntityOfPage": "https://wizzleforgegames.github.io/en/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Studio", "item": "https://wizzleforgegames.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://wizzleforgegames.github.io/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How game leaderboards work and why a score gets rejected", "item": "https://wizzleforgegames.github.io/en/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Block Blitz — 8x8 block puzzle", "url": "https://wizzleforgegames.github.io/en/blockblastik.html"}, {"@type": "ListItem", "position": 2, "name": "Watermelon 2048: Merge Fruits", "url": "https://wizzleforgegames.github.io/en/watermelon-merge.html"}, {"@type": "ListItem", "position": 3, "name": "Flappy Cosmos — one tap space arcade", "url": "https://wizzleforgegames.github.io/en/flappy-space.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are scores counted if I played offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Runs are queued inside the phone and uploaded as soon as a connection appears."}}, {"@type": "Question", "name": "Can I play under two accounts on one phone?", "acceptedAnswer": {"@type": "Answer", "text": "You can, but those are two different saves and two different ranking entries."}}, {"@type": "Question", "name": "Why does the ranking show fewer points than the game over screen?", "acceptedAnswer": {"@type": "Answer", "text": "That screen shows one run, while the ranking keeps your best accepted result."}}]}</script>
+<meta name="yandex-verification" content="7e10c3d8b7dd8776" />
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114655120', 'ym');
+ym(114655120, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114655120" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body><header class="header" id="top">
+  <div class="container header__inner">
+    <a class="logo" href="../..//"><img src="/logo.png" alt="Wizzle Forge Games"><span>Wizzle&nbsp;Forge&nbsp;Games</span></a>
+    <nav class="nav"><a href="../../#games">Games</a><a href="../../#platforms">Platforms</a><a href="../../#about">Studio</a><a href="../../#blog">Blog</a></nav>
+    <div class="header__actions">
+      <a class="lang-btn" href="/"><i class="fa-solid fa-language"></i><span class="t">RU</span></a>
+      <button class="burger" type="button" aria-label="menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+<section class="ghead">
+  <div class="hero__glow hero__glow--1"></div><div class="hero__glow hero__glow--2"></div>
+  <div class="container hero__inner">
+    <div class="crumbs reveal"><a href="../../">Studio</a> / <a href="../">Blog</a> / <span>How game leaderboards work and why a score gets rejected</span></div>
+    <span class="tag reveal">Article · 6 min read</span>
+    <h1 class="reveal d1">How game leaderboards work and why a score gets rejected</h1>
+    <p class="lead reveal d2">The game over screen shows 12,400 points, but you are not in the global ranking. Here is where a score really lives, when it reaches the server and why some runs are thrown away.</p>
+    <div class="hero__cta reveal d3"><a class="btn btn--ghost" href="/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html"><i class="fa-solid fa-language"></i> Читать по-русски</a></div>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container prose reveal"><h2>Where a high score lives</h2><p>Level one is the phone storage: the game writes your best result there the second the run ends, and that table works without a connection.</p><p>Level two is the server: it receives a signed result with the account, the time of the run and its length. The global ranking is built from those records.</p><p>Between them there is a queue: offline runs wait inside the phone and are sent when a connection appears, so a score can show up in the ranking hours later.</p><h2>Why your result is not in the ranking</h2><p>You played offline. The local score exists, the server record does not: open the game with a connection and it will send everything queued.</p><p>You played without an account or as a guest. There is nobody to attach the result to, so it never enters the global list.</p><p>You cleared the browser data or uninstalled the app before the sync: the local copy was erased and the server copy never left.</p><p>The run was too short. Less time passed between start and finish than a score like that needs, so the server refuses the record.</p><h2>What the anti-cheat rejects</h2><p>Input speed. In one tap games the engine counts taps per second as well as points: fifteen taps per second are impossible on a real phone.</p><p>Session length. The score is compared with the time played: two hours for 300 points and forty seconds for 30,000 look very different.</p><p>Edited data. If a saved score was changed by hand and the checksum does not match, the run is never uploaded.</p><p>Broken clocks. Moving the system time back invalidates the run signature: restore the normal date and play again.</p><h2>Local table and global ranking</h2><p>The local table shows your own results on this device and is never empty.</p><p>The global ranking compares players: it lists accounts rather than devices and is refreshed only from the server.</p><p>If you appear higher or lower there than in the local table, that is not a bug: the local table keeps history, the global one keeps accepted runs.</p><h2>How not to lose a record</h2><p>Play under one account: without it the result stays on the device only.</p><p>Do not clear the browser cache right after a good run: give the game a few seconds to sync.</p><p>Before moving to another phone, open the game online and wait for the ranking to load: that is the proof the record was sent.</p><p>Finish a good run to the end: the game saves at checkpoints, not after every move.</p><h2>If the record disappeared</h2><p>Close the tab and open the game page again with the connection on: the game will flush its queue.</p><p>Check that you are logged into the same account you used before.</p><p>Look at the local table: if your score is there, the data is safe and only the upload failed.</p><p>If there is no run locally or on the server, the game started a new save: restore the cloud save and play again.</p></div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title reveal">Games mentioned here</h2>
+    <div class="other"><a class="reveal d1" href="/en/blockblastik.html"><img src="/screenshots/blockblastik-s1.webp" alt=""><span><b>Block Blitz — 8x8 block puzzle</b><span>Блок-пазл</span></span></a><a class="reveal d2" href="/en/watermelon-merge.html"><img src="/screenshots/watermelon-merge-s1.webp" alt=""><span><b>Watermelon 2048: Merge Fruits</b><span>Пазл</span></span></a><a class="reveal d3" href="/en/flappy-space.html"><img src="/screenshots/flappy-space-s1.webp" alt=""><span><b>Flappy Cosmos — one tap space arcade</b><span>Аркада</span></span></a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section__title reveal">Frequently asked questions</h2>
+    <div class="faq"><div class="faq__item open"><button class="faq__q" type="button">Are scores counted if I played offline?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Yes. Runs are queued inside the phone and uploaded as soon as a connection appears.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">Can I play under two accounts on one phone?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>You can, but those are two different saves and two different ranking entries.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">Why does the ranking show fewer points than the game over screen?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>That screen shows one run, while the ranking keeps your best accepted result.</div></div></div></div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title reveal">Read also</h2>
+    <div class="arts"><a class="art reveal" href="/en/blog/igra-ne-zagruzhaetsya-v-brauzere-chto-delat.html"><b>The game will not load in the browser: a five minute fix</b><span>Blank screen, endless loading or a game that freezes a minute in: causes and the order of </span></a></div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container footer__inner">
+    <div><span class="footer__tag">Wizzle Forge Games</span> · Making games since 2026 · © <span id="year">2026</span></div>
+    <div class="footer__links">
+      <a href="../../blog/"><i class="fa-regular fa-newspaper"></i> Blog</a>
+      <a href="../../press/">ⓘ Press kit</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="../../offer.html">Offer</a>
+      <a href="../../contacts.html">Contacts</a>
+      <a href="/pay/test.html">Payments</a>
+      <a href="../../prices.html">Prices</a>
+      <a href="/sitemap.xml"><i class="fa-solid fa-sitemap"></i> Sitemap</a>
+      <a href="/rss.xml"><i class="fa-solid fa-rss"></i> RSS</a>
+      <a href="mailto:wizzleforgegames@gmail.com"><i class="fa-regular fa-envelope"></i> wizzleforgegames@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<div class="lb"><button class="lb__close" type="button"><i class="fa-solid fa-xmark"></i></button><button class="lb__nav prev" type="button"><i class="fa-solid fa-chevron-left"></i></button><img src="" alt=""><button class="lb__nav next" type="button"><i class="fa-solid fa-chevron-right"></i></button></div>
+<script src="/site.js"></script>
+</body></html>

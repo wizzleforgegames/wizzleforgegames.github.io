@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как работают таблицы рекордов в играх и почему результат не засчитали</title>
+<meta name="description" content="Как устроены рекорды в браузерных и установленных играх: локальная таблица, общий рейтинг, синхронизация офлайн-заездов и за что античит снимает результат.">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wizzle Forge Games">
+<meta property="og:title" content="Как работают таблицы рекордов в играх и почему результат не засчитали">
+<meta property="og:description" content="Как устроены рекорды в браузерных и установленных играх: локальная таблица, общий рейтинг, синхронизация офлайн-заездов и за что античит снимает результат.">
+<meta property="og:image" content="https://wizzleforgegames.github.io/og/blockblastik.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wizzleforgegames.github.io/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wizzleforgegames.github.io/og/blockblastik.png">
+<link rel="canonical" href="https://wizzleforgegames.github.io/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html">
+<link rel="alternate" hreflang="ru" href="https://wizzleforgegames.github.io/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html">
+<link rel="alternate" hreflang="en" href="https://wizzleforgegames.github.io/en/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html">
+<link rel="alternate" hreflang="x-default" href="https://wizzleforgegames.github.io/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
+<link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="application/rss+xml" title="Блог Wizzle Forge Games" href="/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Как работают таблицы рекордов в играх и почему результат не засчитали", "description": "Как устроены рекорды в браузерных и установленных играх: локальная таблица, общий рейтинг, синхронизация офлайн-заездов и за что античит снимает результат.", "image": "https://wizzleforgegames.github.io/og/blockblastik.png", "author": {"@type": "Organization", "name": "Wizzle Forge Games"}, "publisher": {"@type": "Organization", "name": "Wizzle Forge Games", "logo": {"@type": "ImageObject", "url": "https://wizzleforgegames.github.io/logo.png"}}, "mainEntityOfPage": "https://wizzleforgegames.github.io/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html", "inLanguage": "ru"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://wizzleforgegames.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://wizzleforgegames.github.io/blog/"}, {"@type": "ListItem", "position": 3, "name": "Как работают таблицы рекордов в играх и почему результат не засчитали", "item": "https://wizzleforgegames.github.io/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Block Blastik: Блоки в ряд", "url": "https://wizzleforgegames.github.io/blockblastik.html"}, {"@type": "ListItem", "position": 2, "name": "Арбуз 2048: Соедини Фрукты", "url": "https://wizzleforgegames.github.io/watermelon-merge.html"}, {"@type": "ListItem", "position": 3, "name": "Флаппи Космос: аркада в одну кнопку", "url": "https://wizzleforgegames.github.io/flappy-space.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Засчитаются ли рекорды, если я играл без интернета?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Заезды копятся в телефоне и уходят на сервер, как только связь появится."}}, {"@type": "Question", "name": "Можно ли играть под двумя аккаунтами на одном телефоне?", "acceptedAnswer": {"@type": "Answer", "text": "Можно, но это два разных сохранения и две разные записи в рейтинге."}}, {"@type": "Question", "name": "Почему у меня в рейтинге меньше очков, чем на экране окончания игры?", "acceptedAnswer": {"@type": "Answer", "text": "Экран показывает итог заезда, а рейтинг хранит лучший принятый сервером результат."}}]}</script>
+<meta name="yandex-verification" content="7e10c3d8b7dd8776" />
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114655120', 'ym');
+ym(114655120, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114655120" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body><header class="header" id="top">
+  <div class="container header__inner">
+    <a class="logo" href="..//"><img src="/logo.png" alt="Wizzle Forge Games"><span>Wizzle&nbsp;Forge&nbsp;Games</span></a>
+    <nav class="nav"><a href="../#games">Игры</a><a href="../#platforms">Где играть</a><a href="../#about">Студия</a><a href="../#blog">Блог</a></nav>
+    <div class="header__actions">
+      <a class="lang-btn" href="/en/"><i class="fa-solid fa-language"></i><span class="t">EN</span></a>
+      <button class="burger" type="button" aria-label="menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+<section class="ghead">
+  <div class="hero__glow hero__glow--1"></div><div class="hero__glow hero__glow--2"></div>
+  <div class="container hero__inner">
+    <div class="crumbs reveal"><a href="../">Студия</a> / <a href="../blog/">Блог</a> / <span>Как работают таблицы рекордов в играх и почему результат не засчитали</span></div>
+    <span class="tag reveal">Статья</span>
+    <h1 class="reveal d1">Как работают таблицы рекордов в играх и почему результат не засчитали</h1>
+    <p class="lead reveal d2">Экран «Игра окончена» показывает 12 400 очков, а в общем рейтинге вас нет. Разбираем, где на самом деле живёт рекорд, когда он уходит на сервер и за что модерация снимает накрученные результаты.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container prose reveal"><h2>Где живёт рекорд</h2><p>Первый уровень — память телефона: туда игра пишет ваш лучший результат сразу, в ту же секунду, как заезд окончен. Эта таблица работает без интернета.</p><p>Второй уровень — сервер: на него уходит подписанный результат с аккаунтом, временем заезда и длиной сессии. Из таких записей собран общий рейтинг.</p><p>Между ними есть очередь: если связи нет, заезд копится в телефон и отправляется, когда сеть появится. Поэтому рекорд может появиться в рейтинге с задержкой в несколько часов.</p><h2>Почему результата нет в общем рейтинге</h2><p>Вы играли офлайн. Локальный счёт есть, серверной записи нет: откройте игру при связи, и она отправит накопленное.</p><p>Вы играли без аккаунта или «гостем». Такому результату не к кому привязаться, в общий рейтинг он не попадает.</p><p>Вы почистили кэш браузера или удалили приложение до синхронизации: локальная копия стёрта, а серверная не успела уйти.</p><p>Заезд подозрительно короткий. Между «начать» и «финиш» прошло меньше секунд, чем нужно для такого количества очков, — сервер отклоняет запись.</p><h2>За что античит снимает результат</h2><p>Скорость ввода. В играх «в один тап» считается не только счёт, но и число касаний в секунду: 15 тапов в секунду невозможны на живом телефоне.</p><p>Длина сессии. Результат сверяется с временем игры: два часа игры на 300 очков и 40 секунд на 30 000 выглядят по-разному.</p><p>Изменение данных. Если сохранённый счёт подправлен вручную, а контрольная сумма не сходится, заезд не уходит на сервер.</p><p>Сбой часов. Перевод системного времени назад ломает подпись заезда: дождитесь нормальной даты и сыграйте заново.</p><h2>Локальная таблица и общий рейтинг: в чём разница</h2><p>Локальная таблица показывает ваши личные результаты на этом телефоне, она никогда не бывает пустой.</p><p>Общий рейтинг сравнивает игроков друг с другом: там видны аккаунты, а не устройства, и он обновляется только с сервера.</p><p>Если в общей таблице вы выше или ниже, чем в локальной, это не ошибка: локальная хранит историю, общая — только принятые сервером заезды.</p><h2>Как не потерять рекорд</h2><p>Играйте под одним аккаунтом: без него результат остаётся только на устройстве.</p><p>Не чистите кэш браузера и не удаляйте приложение сразу после хорошей сессии — дайте игре пару секунд на синхронизацию.</p><p>Перед тем как пересесть на другой телефон, откройте игру при связи и дождитесь загрузки рейтинга: это и есть проверка, что запись ушла.</p><p>Хороший заезд заканчивайте до конца: игра пишет прогресс на контрольных точках, а не после каждого хода.</p><h2>Что делать, если рекорд пропал</h2><p>Закройте вкладку и откройте страницу игры заново при включённом интернете: игра поднимет очередь и отправит заезды.</p><p>Проверьте, что вы вошли в тот же аккаунт, под которым играли раньше.</p><p>Посмотрите локальную таблицу: если ваш счёт есть там, данные целы и проблема только в отправке.</p><p>Если заездов нет ни локально, ни на сервере, прогресс начинался заново: восстановите облачное сохранение и играйте снова.</p></div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title reveal">Игры из подборки</h2>
+    <div class="other"><a class="reveal d1" href="/blockblastik.html"><img src="/screenshots/blockblastik-s1.webp" alt=""><span><b>Block Blastik: Блоки в ряд</b><span>Блок-пазл</span></span></a><a class="reveal d2" href="/watermelon-merge.html"><img src="/screenshots/watermelon-merge-s1.webp" alt=""><span><b>Арбуз 2048: Соедини Фрукты</b><span>Пазл</span></span></a><a class="reveal d3" href="/flappy-space.html"><img src="/screenshots/flappy-space-s1.webp" alt=""><span><b>Флаппи Космос: аркада в одну кнопку</b><span>Аркада</span></span></a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section__title reveal">Частые вопросы</h2>
+    <div class="faq"><div class="faq__item open"><button class="faq__q" type="button">Засчитаются ли рекорды, если я играл без интернета?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Да. Заезды копятся в телефоне и уходят на сервер, как только связь появится.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">Можно ли играть под двумя аккаунтами на одном телефоне?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Можно, но это два разных сохранения и две разные записи в рейтинге.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">Почему у меня в рейтинге меньше очков, чем на экране окончания игры?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Экран показывает итог заезда, а рейтинг хранит лучший принятый сервером результат.</div></div></div></div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title reveal">Читайте также</h2>
+    <div class="blog"><a class="bcard reveal d1" href="/blog/igra-ne-zagruzhaetsya-v-brauzere-chto-delat.html"><h3>Игра не загружается в браузере: что делать</h3><p>Белый экран, вечная загрузка и зависания: причины и пять шагов, которые чинят почти всё.</p><span>Читать <i class="fa-solid fa-arrow-right"></i></span></a><a class="bcard reveal d2" href="/blog/igry-na-slabyy-telefon-android.html"><h3>Игры на слабый телефон: что запускается</h3><p>Требования к памяти и процессору, как проверить телефон и что делать при тормозах.</p><span>Читать <i class="fa-solid fa-arrow-right"></i></span></a><a class="bcard reveal d3" href="/blog/chem-otlichayutsya-browsernye-igry-ot-ustanovochnyh.html"><h3>Браузерные игры или установка: что выбрать</h3><p>Запуск, память, трафик, цены покупок и разрешения: где разница реальна.</p><span>Читать <i class="fa-solid fa-arrow-right"></i></span></a></div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container footer__inner">
+    <div><span class="footer__tag">Wizzle Forge Games</span> · Делаем игры с 2026 года · © <span id="year">2026</span></div>
+    <div class="footer__links">
+      <a href="../blog/"><i class="fa-regular fa-newspaper"></i> Блог</a>
+      <a href="../press/">ⓘ Пресс-кит</a>
+      <a href="../privacy.html">Конфиденциальность</a>
+      <a href="../offer.html">Оферта</a>
+      <a href="../contacts.html">Контакты</a>
+      <a href="/pay/test.html">Оплата</a>
+      <a href="../prices.html">Цены</a>
+      <a href="/sitemap.xml"><i class="fa-solid fa-sitemap"></i> Карта сайта</a>
+      <a href="/rss.xml"><i class="fa-solid fa-rss"></i> RSS</a>
+      <a href="mailto:wizzleforgegames@gmail.com"><i class="fa-regular fa-envelope"></i> wizzleforgegames@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<div class="lb"><button class="lb__close" type="button"><i class="fa-solid fa-xmark"></i></button><button class="lb__nav prev" type="button"><i class="fa-solid fa-chevron-left"></i></button><img src="" alt=""><button class="lb__nav next" type="button"><i class="fa-solid fa-chevron-right"></i></button></div>
+<script src="/site.js"></script>
+</body></html>
