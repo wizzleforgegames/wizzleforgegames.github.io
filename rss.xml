@@ -5,6 +5,12 @@
 <description>Статьи о жанрах браузерных и мобильных игр от студии Wizzle Forge Games</description>
 <language>ru</language>
   <item>
+    <title>Как обновляется игра в магазине: что меняется с новой версией</title>
+    <link>https://wizzleforgegames.github.io/blog/kak-obnovlyaetsya-igra-v-magazine.html</link>
+    <description>объясняем простым языком, что происходит, когда игра получает обновление в магазине приложений: зачем нужны версии, почему обновление не сразу появляется и что делать, если игра не обновляется.</description>
+    <guid>https://wizzleforgegames.github.io/blog/kak-obnovlyaetsya-igra-v-magazine.html</guid>
+  </item>
+  <item>
     <title>Как проходит модерация игр в магазинах: что проверяют и за что отклоняют</title>
     <link>https://wizzleforgegames.github.io/blog/kak-prohodit-moderaciya-igrovyh-magazinov.html</link>
     <description>Модерация приложений в игровых магазинах состоит из трёх слоёв: автоматическая проверка, ручной просмотр и тесты на реальных устройствах. Рассказываем, что смотреть в отказе и как исправить.</description>
@@ -195,6 +201,12 @@
     <link>https://wizzleforgegames.github.io/blog/match-3-ili-2048-chto-vybrat.html</link>
     <description>Матч-3 и 2048 кажутся похожими: двигаете плитки, набираете очки. Разбираем, чем они различаются по нагрузке на голову, темпу и тому, как долго в них играют.</description>
     <guid>https://wizzleforgegames.github.io/blog/match-3-ili-2048-chto-vybrat.html</guid>
+  </item>
+  <item>
+    <title>Офлайн-игры на телефон: во что играть без интернета</title>
+    <link>https://wizzleforgegames.github.io/blog/oflajn-igry-na-telefon-bez-interneta.html</link>
+    <description>разбираем, какие игры на телефон работают без интернета, чем браузерные офлайн-игры отличаются от приложений и как запустить игру в самолёте или за городом.</description>
+    <guid>https://wizzleforgegames.github.io/blog/oflajn-igry-na-telefon-bez-interneta.html</guid>
   </item>
   <item>
     <title>Как работают таблицы рекордов в играх и почему результат не засчитали</title>
