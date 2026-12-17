@@ -235,6 +235,7 @@
 
   /* ---------- кнопки ---------- */
   function mount() {
+    css();
     var host = null;
     if (C.mount) { try { host = document.querySelector(C.mount); } catch (e) {} }
     if (host) {
