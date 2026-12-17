@@ -179,6 +179,12 @@
     <guid>https://wizzleforgegames.github.io/blog/igry-na-slabyy-telefon-android.html</guid>
   </item>
   <item>
+    <title>«Три в ряд» или 2048: какая механика подходит именно вам</title>
+    <link>https://wizzleforgegames.github.io/blog/match-3-ili-2048-chto-vybrat.html</link>
+    <description>Матч-3 и 2048 кажутся похожими: двигаете плитки, набираете очки. Разбираем, чем они различаются по нагрузке на голову, темпу и тому, как долго в них играют.</description>
+    <guid>https://wizzleforgegames.github.io/blog/match-3-ili-2048-chto-vybrat.html</guid>
+  </item>
+  <item>
     <title>Как работают таблицы рекордов в играх и почему результат не засчитали</title>
     <link>https://wizzleforgegames.github.io/blog/kak-rabotayut-tablicy-rekorodov-v-igrakh.html</link>
     <description>Как устроены рекорды в браузерных и установленных играх: локальная таблица, общий рейтинг, синхронизация офлайн-заездов и за что античит снимает результат.</description>
@@ -201,6 +207,12 @@
     <link>https://wizzleforgegames.github.io/blog/igra-ne-zagruzhaetsya-v-brauzere-chto-delat.html</link>
     <description>Белый экран, бесконечная загрузка или игра стартует и виснет: причины и порядок действий в Chrome, Firefox и Яндекс Браузере на телефоне и компьютере.</description>
     <guid>https://wizzleforgegames.github.io/blog/igra-ne-zagruzhaetsya-v-brauzere-chto-delat.html</guid>
+  </item>
+  <item>
+    <title>Как играть в одну игру на телефоне и на компьютере</title>
+    <link>https://wizzleforgegames.github.io/blog/kak-igrat-v-odnu-igru-na-telefone-i-kompyutere.html</link>
+    <description>Прогресс с телефона можно продолжить на компьютере: что для нужно, где хранятся сохранения, что будет, если играть одновременно на двух устройствах.</description>
+    <guid>https://wizzleforgegames.github.io/blog/kak-igrat-v-odnu-igru-na-telefone-i-kompyutere.html</guid>
   </item>
   <item>
     <title>Как перенести прогресс игры на другой телефон</title>
