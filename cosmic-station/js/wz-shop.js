@@ -163,10 +163,22 @@
         });
         SDK_PRICE = map;
         try { window.WZ_SDK_PRICES = map; } catch (e) {}
+        try { shopGate(); } catch (e) {}
       }, function () {});
     } catch (e) {}
   }
   try { setTimeout(syncPrices, 1200); setTimeout(syncPrices, 6000); } catch (e) {}
+
+  /* ---------- магазин показываем только если площадка отдаёт каталог покупок ---------- */
+  function shopGate() {
+    if (window.WZ_EXT_PAY !== false) { return; }
+    var have = false;
+    try { have = Object.keys(SDK_PRICE).length > 0; } catch (e) {}
+    var b = document.getElementById('wzshopBtn') || document.getElementById('wzshopIn');
+    if (b) { b.style.display = have ? '' : 'none'; }
+    try { window.WZ_SHOP_VISIBLE = have; } catch (e) {}
+  }
+  try { setTimeout(shopGate, 9000); } catch (e) {}
 
   /* ---------- покупки ---------- */
   function rbk(p) {
