@@ -115,7 +115,7 @@
         var has = owned.indexOf(p.id) >= 0;
         return '<div class="wz-row"><div><b>' + p.title + '</b><span>' + (p.desc || '') + '</span></div>' +
           (has ? '<span class="wz-own">' + T.owned + '</span>'
-               : '<button class="wz-buy" data-buy="' + p.id + '">' + T.buy + ' · ' + p.price + ' ₽</button>') + '</div>';
+               : '<button class="wz-buy" data-buy="' + p.id + '">' + T.buy + ' · ' + (SDK_PRICE[p.id] || (p.price + ' ₽')) + '</button>') + '</div>';
       }).join('');
     } else if (kind === 'ach') {
       body = '<h3>' + T.ach + ' · ' + Object.keys(achs).filter(function (k) { return achs[k]; }).length + '/' + ACH.length + '</h3>' +
@@ -137,6 +137,36 @@
       if (b) API.buy(b.getAttribute('data-buy'), b);
     };
   }
+
+  /* ---------- цены из каталога площадки (Яндекс SDK) ---------- */
+  var SDK_PRICE = {};
+  function syncPrices() {
+    var y = null;
+    try { y = (typeof ysdk !== 'undefined' && ysdk) ? ysdk : (window.YSDK && window.YSDK.sdk) ? window.YSDK.sdk : null; } catch (e) {}
+    if (!y && window.YaGames && window.YaGames.__ysdk) y = window.YaGames.__ysdk;
+    var pay = y && y.payments; if (!pay) return;
+    var fn = pay.getPrices || pay.getCatalogItems || pay.getCatalog;
+    if (typeof fn !== 'function') return;
+    try {
+      Promise.resolve(fn.call(pay)).then(function (r) {
+        var list = (r && (r.prices || r.products || r.items)) || r || [];
+        var map = {};
+        (list || []).forEach(function (x) {
+          if (!x) return;
+          var id = x.productID || x.productId || x.id; if (!id) return;
+          var txt = x.displayPrice || x.basePriceDisplay || x.priceText;
+          if (!txt && x.priceValue != null) {
+            var cur = (x.currencyCode || x.currency || '').toUpperCase();
+            txt = x.priceValue + ' ' + (cur === 'RUB' || cur === '' ? '₽' : cur);
+          }
+          if (txt) map[String(id)] = String(txt);
+        });
+        SDK_PRICE = map;
+        try { window.WZ_SDK_PRICES = map; } catch (e) {}
+      }, function () {});
+    } catch (e) {}
+  }
+  try { setTimeout(syncPrices, 1200); setTimeout(syncPrices, 6000); } catch (e) {}
 
   /* ---------- покупки ---------- */
   function rbk(p) {
@@ -188,6 +218,7 @@
           return true;
         });
       }
+      if (window.WZ_EXT_PAY === false) { return Promise.resolve(false); }
       if (window.NativeBilling && window.NativeBilling.purchase) {
         return Promise.resolve(window.NativeBilling.purchase(id)).then(function (r) { return !!(r && r.success); });
       }

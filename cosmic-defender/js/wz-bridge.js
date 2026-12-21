@@ -30,10 +30,18 @@
     for (var i = 0; i < waiters.length; i++) { try { waiters[i](!!y); } catch (e) {} }
     waiters = [];
   }
+  function markReady() {
+    if (window.__wzReady || !y) return; window.__wzReady = true;
+    try {
+      var L = (y.features && y.features.LoadingAPI) || y.LoadingAPI || y.loadingApi || (y.features && y.features.LoadingApi) || y.loading;
+      if (L && typeof L.ready === 'function') L.ready();
+    } catch (e) {}
+    try { window.WZ_READY_SENT = true; } catch (e) {}
+  }
   (function initFacade() {
     try {
       if (typeof YaGames === 'undefined' || !YaGames || !YaGames.init) { finish(); return; }
-      Promise.resolve(YaGames.init()).then(function (f) { y = f || null; try { if (y && !window.ysdk) window.ysdk = y; } catch (e) {} finish(); },
+      Promise.resolve(YaGames.init()).then(function (f) { y = f || null; try { if (y && !window.ysdk) window.ysdk = y; } catch (e) {} try { markReady(); setTimeout(markReady, 1500); } catch (e) {} finish(); },
                                              function () { finish(); });
     } catch (e) { finish(); }
     setTimeout(finish, 6000);
@@ -128,6 +136,7 @@
               res({ success: false, canceled: !!(e && (e.code === 'PURCHASE_CANCELED' || e.code === 'USER_CANCELED')), productID: productId });
             });
           } else {
+            if (window.WZ_EXT_PAY === false) { res({ success: false, canceled: true, productID: productId }); return; }
             rbkBuy(productId).then(res);
           }
         });
