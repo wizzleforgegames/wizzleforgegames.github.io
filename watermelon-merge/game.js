@@ -2150,6 +2150,12 @@ function renderShop() {
 }
 function renderIap() {
   const box = $("#iap-list"); if (!box) return;
+  if (window.WZ_NO_IAP) {
+    box.innerHTML = ""; box.style.display = "none";
+    const hd = box.previousElementSibling;
+    if (hd && hd.classList && hd.classList.contains("sub-head")) hd.style.display = "none";
+    return;
+  }
   const hint = $("#iap-hint");
   if (hint) hint.textContent = payReady ? T("iapHint") : T("iapOff");
   box.innerHTML = "";
@@ -2171,6 +2177,7 @@ function renderThemes() {
   const hint = $("#theme-hint"); if (hint) hint.textContent = T("themeHint")(themeOwned(), THEMES.length);
   box.innerHTML = "";
   THEMES.forEach((t) => {
+    if (window.WZ_NO_IAP && t.iap) return;
     const owned = !!(S.themes.owned && S.themes.owned[t.id]), cur = S.themes.cur === t.id;
     const el = document.createElement("div");
     el.className = "th" + (cur ? " on" : "");

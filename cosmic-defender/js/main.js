@@ -337,6 +337,21 @@
     { id:9, name:"COLOSSUS",   cost:4800, dmg:2, shots:3, cd:0.85, spd:0.90, lp:4, spec:"heavy" },
     { id:10, name:"NOVA PRIME", cost:0, dmg:2, shots:5, cd:0.72, spd:1.40, lp:5, spec:"premium", premium:true, spriteId:9 }
   ];
+var SHIP_DEFS = [
+    { id:1, name:"FALCON",     cost:0,    dmg:1, shots:2, cd:1.00, spd:1.00, lp:3, spec:"balanced" },
+    { id:2, name:"VIPER",      cost:300,  dmg:1, shots:2, cd:0.75, spd:1.12, lp:3, spec:"rapid" },
+    { id:3, name:"TITAN",      cost:600,  dmg:1, shots:2, cd:1.10, spd:0.85, lp:5, spec:"tank" },
+    { id:4, name:"RAVEN",      cost:900,  dmg:2, shots:1, cd:0.85, spd:1.00, lp:3, spec:"sniper" },
+    { id:5, name:"HYDRA",      cost:1400, dmg:1, shots:3, cd:0.90, spd:1.00, lp:3, spec:"spread" },
+    { id:6, name:"COMET",      cost:1900, dmg:1, shots:3, cd:0.72, spd:1.20, lp:3, spec:"triple" },
+    { id:7, name:"DEVASTATOR", cost:2600, dmg:2, shots:2, cd:0.78, spd:0.95, lp:4, spec:"heavy" },
+    { id:8, name:"PHANTOM",    cost:3400, dmg:1, shots:4, cd:0.75, spd:1.35, lp:3, spec:"fast" },
+    { id:9, name:"COLOSSUS",   cost:4800, dmg:2, shots:3, cd:0.85, spd:0.90, lp:4, spec:"heavy" },
+    { id:10, name:"NOVA PRIME", cost:0, dmg:2, shots:5, cd:0.72, spd:1.40, lp:5, spec:"premium", premium:true, spriteId:9 }
+  ];
+  if (window.WZ_NO_IAP) {
+    SHIP_DEFS = SHIP_DEFS.filter(function (s) { return !s.premium; });
+  }
 
   var SHIP_UPGRADE_MAX = {
     1:  { dmg: 5,  cd: 3,  spd: 2,  lp: 1 },
@@ -455,7 +470,7 @@
     for (var i=0;i<SHIP_DEFS.length;i++) if (SHIP_DEFS[i].id===id) return SHIP_DEFS[i];
     return SHIP_DEFS[0];
   }
-  function maxShipId(){ return PREMIUM_SHIP_ID; }
+  function maxShipId(){ return window.WZ_NO_IAP ? 9 : PREMIUM_SHIP_ID; }
   function shipSpriteId(id){
     var s = shipById(id);
     return s && s.spriteId ? s.spriteId : id;

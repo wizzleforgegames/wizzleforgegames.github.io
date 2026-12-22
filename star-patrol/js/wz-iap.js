@@ -59,7 +59,7 @@
   }
 
   var API = {
-    enabled: function () { return true; },
+    enabled: function () { return !window.WZ_NO_IAP; },
     list: function () {
       var L = lang(), out = [];
       for (var i = 0; i < LIST.length; i++) {

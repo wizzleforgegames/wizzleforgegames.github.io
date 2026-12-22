@@ -171,6 +171,12 @@
 
   /* ---------- магазин показываем только если площадка отдаёт каталог покупок ---------- */
   function shopGate() {
+    if (window.WZ_NO_IAP) {
+      var nb = document.getElementById('wzshopBtn') || document.getElementById('wzshopIn');
+      if (nb) { nb.style.display = 'none'; }
+      try { window.WZ_SHOP_VISIBLE = false; } catch (e) {}
+      return;
+    }
     if (window.WZ_EXT_PAY !== false) { return; }
     var have = false;
     try { have = Object.keys(SDK_PRICE).length > 0; } catch (e) {}
@@ -283,19 +289,19 @@
     if (C.mount) { try { host = document.querySelector(C.mount); } catch (e) {} }
     if (host) {
       var wrap = document.createElement('div'); wrap.className = 'wz-in';
-      wrap.innerHTML = '<button type="button" id="wzshopIn">' + T.shop + '</button><button type="button" id="wzachIn">' + T.ach +
+      wrap.innerHTML = (window.WZ_NO_IAP ? '' : '<button type="button" id="wzshopIn">' + T.shop + '</button>') + '<button type="button" id="wzachIn">' + T.ach +
         '</button><button type="button" id="wzlbIn">' + T.lb + '</button>';
       host.appendChild(wrap);
-      wrap.querySelector('#wzshopIn').onclick = function () { overlay('shop'); };
+      var _si = wrap.querySelector('#wzshopIn'); if (_si) { _si.onclick = function () { overlay('shop'); }; }
       wrap.querySelector('#wzachIn').onclick = function () { overlay('ach'); };
       wrap.querySelector('#wzlbIn').onclick = function () { overlay('lb'); };
       return;
     }
     var bar = document.createElement('div'); bar.className = 'wz-btn';
-    bar.innerHTML = '<button type="button" id="wzshopBtn">' + T.shop + '</button><button type="button" id="wzachBtn">' + T.ach +
+    bar.innerHTML = (window.WZ_NO_IAP ? '' : '<button type="button" id="wzshopBtn">' + T.shop + '</button>') + '<button type="button" id="wzachBtn">' + T.ach +
       '</button><button type="button" id="wzlbBtn">' + T.lb + '</button>';
     document.body.appendChild(bar);
-    bar.querySelector('#wzshopBtn').onclick = function () { overlay('shop'); };
+    var _sb = bar.querySelector('#wzshopBtn'); if (_sb) { _sb.onclick = function () { overlay('shop'); }; }
     bar.querySelector('#wzachBtn').onclick = function () { overlay('ach'); };
     bar.querySelector('#wzlbBtn').onclick = function () { overlay('lb'); };
   }
