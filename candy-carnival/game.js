@@ -3386,6 +3386,7 @@ function buyIap(id, btn, done) {
 }
 function onVkPlay() { try { return !!(window.VK_PLAY && window.VK_PLAY.active); } catch (e) { return false; } }
 function renderIAP(grid) {
+  if (window.WZ_NO_IAP) { try { grid.querySelectorAll('.shop-item.iap').forEach(n => n.remove()); } catch (e) {} return; }
   /* Покупка «без рекламы» работает и в VK Play (paymentFrame), и в Яндекс Играх,
      и в APK (Robokassa) — карточку показываем везде. */
   for (const item of IAP_ITEMS) {

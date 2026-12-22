@@ -1017,10 +1017,10 @@ function onGameStart(m){close();P.banner(false);P.gameplay(true);P.track('game_s
 
 /* ---------- hub ---------- */
 function openHub(tab){
-  hubTab=tab||hubTab; P.banner(true);
+  hubTab=tab||hubTab; if(window.WZ_NO_IAP&&hubTab==='shop')hubTab='rewards'; P.banner(true);
   const sh=open('<h2>'+I18N.t('hub.title')+'</h2><div class="sub">'+I18N.t('hub.sub')+'</div>'+
    '<div class="tabs" id="hTabs">'+
-   ['rewards','tasks','shop','top','set'].map(t=>'<button data-t="'+t+'" class="'+(t===hubTab?'on':'')+'">'+
+   ['rewards','tasks','shop','top','set'].filter(x=>!(window.WZ_NO_IAP&&x==='shop')).map(t=>'<button data-t="'+t+'" class="'+(t===hubTab?'on':'')+'">'+
      ((t==='tasks'&&(questsClaimable()||wqClaimable()))?'<i class="tdot"></i>':
       (t==='top'&&WEEK.claimable()>0?'<i class="tdot"></i>':''))+
      ({rewards:I18N.t('tab.rewards'),tasks:I18N.t('tab.tasks'),shop:I18N.t('tab.shop'),top:I18N.t('tab.top'),set:I18N.t('tab.set')})[t]+'</button>').join('')+
@@ -1169,7 +1169,7 @@ function htmlRewards(){
     '<span class="v" style="color:'+((S.freeze||0)>0?'var(--cy)':'var(--ink3)')+'">'+(S.freeze||0)+'/5</span></div>'+
     '<div class="sub" style="margin-top:6px;margin-bottom:0">'+I18N.t('streak.freezeSub')+'</div>'+
     '<div class="row" style="margin-top:10px">'+(P.adsOk?'<button class="btn m" data-frz="ad">{gift} '+I18N.t('streak.ad')+'</button>':'')+
-    '<button class="btn g" data-frz="buy">{bolt} '+PRICES.freeze+' \u20bd</button></div></div>';
+    (window.WZ_NO_IAP?'':'<button class="btn g" data-frz="buy">{bolt} '+PRICES.freeze+' \₽</button>')+'</div></div>';
   h+='<div class="row" style="margin-top:12px"><button class="btn p" id="hPlay">{player-play} '+I18N.t('hub.play')+'</button>'+
     '<button class="btn o" id="hInvite">{users} '+I18N.t('invite.btn')+'</button></div>';
   return h;
@@ -1973,6 +1973,9 @@ const PRICES={noads:99,golden:149,starter:49,skinpack:149,freeze:300,'0':25,'1':
 const SKU={'0':'coins_small','1':'coins_medium','2':'coins_large','3':'coins_xl',starter:'starter_pack',noads:'no_ads',golden:'season_pass',skinpack:'skin_pack',deal:'hot_deal'};
 function psku(k){return SKU[k]||k}
 function ptxt(k){return P.priceText(psku(k),PRICES[k])}
+function hideShopBtns(){ if(!window.WZ_NO_IAP) return; ['menuShop','ovShop','mShop'].forEach(id=>{const e=document.getElementById(id); if(e) e.style.display='none';});
+  document.querySelectorAll('[data-shopov],[data-buy],[data-frz],#dealBuy').forEach(e=>{e.style.display='none';}); }
+setTimeout(hideShopBtns,600); setInterval(hideShopBtns,2500);
 const CUR={RUB:'₽',USD:'$',EUR:'€',TRY:'₺',UAH:'₴',KZT:'₸',BYN:'Br',ILS:'₪',GEL:'₾',AMD:'֏',AED:'AED',SAR:'SAR',CNY:'¥',INR:'₹',BRL:'R$',KRW:'₩',JPY:'¥',VND:'₫',IDR:'Rp',MYR:'RM',PHP:'₱',THB:'฿',NGN:'₦',EGP:'E£',TND:'DT',MAD:'DH',AZN:'₼',TJS:'TJS',TKM:'TMT',UZS:'UZS',MDL:'L',RSD:'din',MKD:'din',ALL:'L',ALL_:'L'};
 function pnum(k){const p=P.product(psku(k));const v=p&&p.priceValue?parseFloat(p.priceValue):NaN;return isNaN(v)||!v?PRICES[k]:v}
 function pcur(k){const p=P.product(psku(k));const c=(p&&p.priceCurrencyCode)||'RUB';return CUR[c]||c}

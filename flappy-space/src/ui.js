@@ -808,6 +808,11 @@ function priceSide(it){
   return '<span class="tech-cost price">' + cur + price + "</span>" + stock;
 }
 function renderStore(){
+  if (window.WZ_NO_IAP){
+    try{ const h=document.querySelector('[data-i18n="iap_title"]'); if(h){const hd=h.closest('.tier-head'); if(hd) hd.style.display='none';}
+         const n=document.getElementById('iapNote'); if(n) n.classList.add('hidden');
+    }catch(e){}
+  }
   const ad = el("adList"); ad.innerHTML = "";
   if (VKPLAY){ const sec=ad.closest('section')||ad.parentElement; if(sec) sec.style.display='none'; return; }
   const rows = [
@@ -832,7 +837,7 @@ function renderStore(){
   const IAP_ICON = { drone:"ic_magnet", noads:"ic_shield", skips:"ic_core", cds:"ic_core",
     bot:"ic_bot", operator:"ic_operator", dispatcher:"ic_dispatcher", pass:"ic_pass", starter:"ic_crate" };
   const AUTO_KIND = ["drone","bot","operator","dispatcher"];
-  for (const it of IAPS){
+  for (const it of (window.WZ_NO_IAP ? [] : IAPS)){
     const owned = it.once && iapOn(it.kind);
     // п.13: автоматика открывается только после Фабрикатора — сначала весь цикл проходит руками
     const gated = AUTO_KIND.indexOf(it.kind) >= 0 && !autoReady();
