@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Block puzzle: how to keep the grid clean and clear lines in batches</title>
+<meta name="description" content="how to play a block puzzle for longer: read the whole tray first, keep one free corner, clear several lines at once and do not chase a high score in the opening moves.">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wizzle Forge Games">
+<meta property="og:title" content="Block puzzle: how to keep the grid clean and clear lines in batches">
+<meta property="og:description" content="how to play a block puzzle for longer: read the whole tray first, keep one free corner, clear several lines at once and do not chase a high score in the opening moves.">
+<meta property="og:image" content="https://wizzleforgegames.github.io/og/blockblastik.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wizzleforgegames.github.io/en/blog/blochnaya-golovolomka-kak-ne-zasorit-setku-i-bit-linii-podryad.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wizzleforgegames.github.io/og/blockblastik.png">
+<link rel="canonical" href="https://wizzleforgegames.github.io/en/blog/blochnaya-golovolomka-kak-ne-zasorit-setku-i-bit-linii-podryad.html">
+<link rel="alternate" hreflang="ru" href="https://wizzleforgegames.github.io/blog/blochnaya-golovolomka-kak-ne-zasorit-setku-i-bit-linii-podryad.html">
+<link rel="alternate" hreflang="en" href="https://wizzleforgegames.github.io/en/blog/blochnaya-golovolomka-kak-ne-zasorit-setku-i-bit-linii-podryad.html">
+<link rel="alternate" hreflang="x-default" href="https://wizzleforgegames.github.io/blog/blochnaya-golovolomka-kak-ne-zasorit-setku-i-bit-linii-podryad.html">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
+<link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="application/rss+xml" title="Блог Wizzle Forge Games" href="/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Block puzzle: how to keep the grid clean and clear lines in batches", "description": "how to play a block puzzle for longer: read the whole tray first, keep one free corner, clear several lines at once and do not chase a high score in the opening moves.", "image": "https://wizzleforgegames.github.io/og/blockblastik.png", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "Wizzle Forge Games"}, "publisher": {"@type": "Organization", "name": "Wizzle Forge Games", "logo": {"@type": "ImageObject", "url": "https://wizzleforgegames.github.io/logo.png"}}, "mainEntityOfPage": "https://wizzleforgegames.github.io/en/blog/blochnaya-golovolomka-kak-ne-zasorit-setku-i-bit-linii-podryad.html", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Studio", "item": "https://wizzleforgegames.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://wizzleforgegames.github.io/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Block puzzle: how to keep the grid clean and clear lines in batches", "item": "https://wizzleforgegames.github.io/en/blog/blochnaya-golovolomka-kak-ne-zasorit-setku-i-bit-linii-podryad.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Block Blitz — 8x8 block puzzle", "url": "https://wizzleforgegames.github.io/en/blockblastik.html"}, {"@type": "ListItem", "position": 2, "name": "Candy Carnival — Match 3 Puzzle", "url": "https://wizzleforgegames.github.io/en/candy-carnival.html"}, {"@type": "ListItem", "position": 3, "name": "Watermelon 2048: Merge Fruits", "url": "https://wizzleforgegames.github.io/en/watermelon-merge.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which piece should I place first?", "acceptedAnswer": {"@type": "Answer", "text": "The least flexible one: the biggest, the crooked one, the one with the fewest legal positions. The rest are fitted around it."}}, {"@type": "Question", "name": "What do I do when nothing fits?", "acceptedAnswer": {"@type": "Answer", "text": "Play the move that clears at least one line: freeing space matters more than tidiness. That kind of move saves runs more often than a careful placement does."}}, {"@type": "Question", "name": "Is it worth leaving empty cells inside the grid?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but keep them together: a few adjacent empty cells act as one reserve, while scattered single cells fit nothing at all."}}]}</script>
+<meta name="yandex-verification" content="7e10c3d8b7dd8776" />
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114655120', 'ym');
+ym(114655120, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114655120" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body><header class="header" id="top">
+  <div class="container header__inner">
+    <a class="logo" href="../..//"><img src="/logo.png" alt="Wizzle Forge Games"><span>Wizzle&nbsp;Forge&nbsp;Games</span></a>
+    <nav class="nav"><a href="../../#games">Games</a><a href="../../#platforms">Platforms</a><a href="../../#about">Studio</a><a href="../../#blog">Blog</a></nav>
+    <div class="header__actions">
+      <a class="lang-btn" href="/"><i class="fa-solid fa-language"></i><span class="t">RU</span></a>
+      <button class="burger" type="button" aria-label="menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+<section class="ghead">
+  <div class="hero__glow hero__glow--1"></div><div class="hero__glow hero__glow--2"></div>
+  <div class="container hero__inner">
+    <div class="crumbs reveal"><a href="../../">Studio</a> / <a href="../">Blog</a> / <span>Block puzzle: how to keep the grid clean and clear lines in batches</span></div>
+    <span class="tag reveal">Article · 5 min read</span>
+    <h1 class="reveal d1">Block puzzle: how to keep the grid clean and clear lines in batches</h1>
+    <p class="lead reveal d2">A block puzzle does not end when the lines run out — it ends when the space runs out. Every point is a side effect of how tidily you place pieces. Here are the habits that keep the board alive.</p>
+    <div class="hero__cta reveal d3"><a class="btn btn--ghost" href="/blog/blochnaya-golovolomka-kak-ne-zasorit-setku-i-bit-linii-podryad.html"><i class="fa-solid fa-language"></i> Читать по-русски</a></div>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container prose reveal"><h2>Read the whole tray before placing the first piece</h2><p>Three pieces are one problem, not three separate moves. Start with the most awkward one — usually the largest or the crooked one — because it is the easiest to build the other two around, not the other way round.</p><p>If no piece fits without damaging the grid, spend the move on a line that is nearly finished anyway. Breaking the geometry costs more than leaving a line unclaimed.</p><h2>Keep one free corner</h2><p>The most survivable layout is a small empty square in a corner that accepts any small piece; it buys you two or three awkward trays. Once that corner is filled you are playing until the first bad piece arrives.</p><p>Do not close the corner just because it looks untidy: the empty space there is your insurance and it should stay empty as long as possible.</p><h2>Clear lines in batches, not one by one</h2><p>Two lines cleared by the same move score more than two separate clears because of the streak bonus. Setting up two or three pieces for a single move frees space and multiplies the score at once.</p><p>The side effect matters more than the points: a batch removes several rows and columns at once and returns the board to an almost starting state. That is how long runs are played.</p><h2>Do not chase the score in the opening moves</h2><p>The first ten moves barely affect the final number, but they decide the middle of the run. If you fill the centre with big pieces early, every awkward tray will cost you points afterwards.</p><p>A calm start with clean rows and a free corner gives you a long run, and long runs are where boosters, streaks and big scores come from.</p></div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title reveal">Games mentioned here</h2>
+    <div class="other"><a class="reveal d1" href="/en/blockblastik.html"><img src="/screenshots/blockblastik-s1.webp" alt=""><span><b>Block Blitz — 8x8 block puzzle</b><span>Блок-пазл</span></span></a><a class="reveal d2" href="/en/candy-carnival.html"><img src="/screenshots/candy-carnival-s1.webp" alt=""><span><b>Candy Carnival — Match 3 Puzzle</b><span>Три в ряд</span></span></a><a class="reveal d3" href="/en/watermelon-merge.html"><img src="/screenshots/watermelon-merge-s1.webp" alt=""><span><b>Watermelon 2048: Merge Fruits</b><span>Пазл</span></span></a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section__title reveal">Frequently asked questions</h2>
+    <div class="faq"><div class="faq__item open"><button class="faq__q" type="button">Which piece should I place first?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>The least flexible one: the biggest, the crooked one, the one with the fewest legal positions. The rest are fitted around it.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">What do I do when nothing fits?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Play the move that clears at least one line: freeing space matters more than tidiness. That kind of move saves runs more often than a careful placement does.</div></div></div>
+<div class="faq__item"><button class="faq__q" type="button">Is it worth leaving empty cells inside the grid?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__a"><div>Yes, but keep them together: a few adjacent empty cells act as one reserve, while scattered single cells fit nothing at all.</div></div></div></div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title reveal">Read also</h2>
+    <div class="arts"><a class="art reveal" href="/en/blog/tri-v-ryad-kak-planirovat-hody-i-sobirat-bustery.html"><b>Match 3: how to plan moves, change the board colour and build boosters</b><span>a practical look at match 3 mechanics: why changing the dominant colour beats finding one </span></a></div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container footer__inner">
+    <div><span class="footer__tag">Wizzle Forge Games</span> · Making games since 2026 · © <span id="year">2026</span></div>
+    <div class="footer__links">
+      <a href="../../blog/"><i class="fa-regular fa-newspaper"></i> Blog</a>
+      <a href="../../press/">ⓘ Press kit</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="../../offer.html">Offer</a>
+      <a href="../../contacts.html">Contacts</a>
+      <a href="/pay/test.html">Payments</a>
+      <a href="../../prices.html">Prices</a>
+      <a href="/sitemap.xml"><i class="fa-solid fa-sitemap"></i> Sitemap</a>
+      <a href="/rss.xml"><i class="fa-solid fa-rss"></i> RSS</a>
+      <a href="mailto:wizzleforgegames@gmail.com"><i class="fa-regular fa-envelope"></i> wizzleforgegames@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<div class="lb"><button class="lb__close" type="button"><i class="fa-solid fa-xmark"></i></button><button class="lb__nav prev" type="button"><i class="fa-solid fa-chevron-left"></i></button><img src="" alt=""><button class="lb__nav next" type="button"><i class="fa-solid fa-chevron-right"></i></button></div>
+<script src="/site.js"></script>
+</body></html>
