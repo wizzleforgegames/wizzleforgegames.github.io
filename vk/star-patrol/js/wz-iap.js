@@ -1,6 +1,6 @@
 /* wz-iap.js — реальные деньги в «Звёздном дозоре»: «Без рекламы» + пакеты кредитов.
    Платёж берёт площадка (Яндекс / VK Play / RuStore-обёртка), на GitHub Pages —
-   Robokassa. Вся механика оплаты в общем wz-shop.js, здесь только конфиг,
+   резервная платёжка. Вся механика оплаты в общем wz-shop.js, здесь только конфиг,
    выдача товара и гейт рекламы. Конфиг window.WZ_SHOP задаётся ДО wz-shop.js. */
 (function () {
   'use strict';
@@ -82,7 +82,7 @@
   window.addEventListener('wz-purchase', function (ev) {
     var id = ev && ev.detail && ev.detail.id; if (id) grant(id);
   });
-  /* страховка после возврата с Robokassa: покупка есть, а товар не выдан */
+  /* страховка после возврата с резервная платёжка: покупка есть, а товар не выдан */
   function restore() {
     try {
       var own = JSON.parse(localStorage.getItem('sp_iap_v1') || '[]');

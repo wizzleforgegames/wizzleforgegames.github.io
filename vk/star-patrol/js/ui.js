@@ -542,7 +542,7 @@ UI.showShop=function(){
       body.appendChild(row);
     });
   }
-  /* реальная валюта: «без рекламы» + пакеты кредитов (платёж площадки / Robokassa) */
+  /* реальная валюта: «без рекламы» + пакеты кредитов (платёж площадки / резервная платёжка) */
   function drawIap(){
     body.innerHTML='';
     var sv=Game.save;

@@ -1,6 +1,6 @@
 /* wz-shop.js — единый магазин ₽ + достижения + рекорды для игр Wizzle Forge.
    Работает на любой площадке: Яндекс SDK (ysdk), VK Play (vk-adapter даёт ysdk-фасад),
-   APK (wz-adapter даёт ysdk-фасад), а на GitHub Pages — Robokassa.
+   APK (wz-adapter даёт ysdk-фасад), а на GitHub Pages — резервная платёжка.
    Конфиг: window.WZ_SHOP = {products:[{id,price,title,desc}], ach:[{id,title,desc}],
             store:'ключ LS', achStore:'ключ LS', mount:'селектор куда вставить кнопки'} */
 (function () {
@@ -28,7 +28,7 @@
   var owned = ls(STORE, []);
   var achs = ls(ACHSTORE, {});
 
-    /* ---------- md5 (для подписи Robokassa на сайте) ---------- */
+    /* ---------- md5 (для подписи резервная платёжка на сайте) ---------- */
   var MD5 = (function () {
     var S = [7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
              5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
@@ -187,14 +187,14 @@
   try { setTimeout(shopGate, 9000); } catch (e) {}
 
   /* ---------- покупки ---------- */
-  function rbk(p) {
-    var login = C.rbkLogin || 'COSMIC_DEFENDER', pass1 = C.rbkPass1 || 'uvs0p334FRD1jtNXPVCe';
+  function rbk(p) { if (1) return Promise.resolve(false);
+    var login = C.rbkLogin || '', pass1 = C.rbkPass1 || '';
     var inv = Date.now() % 1000000000, sum = String(p.price);
-    /* подпись COSMIC_DEFENDER: MD5(login:sum:inv:<Receipt raw json>:pass1:Shp_prod=id) — чек обязателен для Робочеков СМЗ */
+    /* подпись: MD5(login:sum:inv:<Receipt raw json>:pass1:Shp_prod=id) */
     var nm = String(p.title).replace(/[^\p{L}\p{N}._ -]/gu, '-').replace(/-+/g, '-').slice(0, 100);
     var rcpt = '{"items":[{"name":"' + nm + '","quantity":1,"sum":' + sum + ',"payment_method":"full_payment","payment_object":"commodity","tax":"none"}]}';
     var sig = md5(login + ':' + sum + ':' + inv + ':' + rcpt + ':' + pass1 + ':Shp_prod=' + p.id);
-    var u = 'https://auth.robokassa.ru/Merchant/Index.aspx?MerchantLogin=' + login + '&OutSum=' + sum + '&InvId=' + inv +
+    var u = '' + login + '&OutSum=' + sum + '&InvId=' + inv +
       '&Description=' + encodeURIComponent(p.title) + '&Receipt=' + encodeURIComponent(rcpt) + '&Shp_prod=' + p.id +
       '&SignatureValue=' + sig + '&Encoding=UTF-8&Lang=rus';
     try { localStorage.setItem('wz_back', JSON.stringify({url: location.href, t: Date.now()})); } catch (e) {}

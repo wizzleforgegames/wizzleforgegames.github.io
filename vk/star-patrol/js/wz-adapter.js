@@ -85,7 +85,7 @@
   };
   var purchases = [];
   try { purchases = JSON.parse(localStorage.getItem('wz_purchases') || '[]'); } catch (e) {}
-  /* забрать результат платежа, если игрок вернулся из Robokassa (страница перезагрузилась) */
+  /* забрать результат платежа, если игрок вернулся из резервная платёжка (страница перезагрузилась) */
   try {
     if (N && typeof N.payResult === 'function') {
       var raw = N.payResult();

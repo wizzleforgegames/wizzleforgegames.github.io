@@ -4,7 +4,7 @@
      • Яндекс Игры  — настоящий YaGames SDK (ysdk.adv / ysdk.payments / ysdk.leaderboards)
      • APK (RuStore/Google Play) — window.WizzleNative + фасад wz-adapter.js (window.YaGames)
      • наш сайт / зеркало — реклама выключена (награда выдаётся бесплатно),
-       покупки идут напрямую через Robokassa (MD5-подпись, возврат на /pay/success.html)
+       покупки идут напрямую через резервная платёжка (MD5-подпись, возврат на /pay/success.html)
    Ничего не ломает: если vk-hook уже поставил NativeAds/NativeBilling внутри VK — выходим. */
 (function () {
   'use strict';
@@ -16,7 +16,7 @@
   } catch (e) {}
   if (inVK) { window.WZ_PLATFORM = 'vkplay'; return; }
 
-  var LOGIN = 'COSMIC_DEFENDER', PASS1 = 'uvs0p334FRD1jtNXPVCe';
+  var LOGIN = '', PASS1 = '';
   var PRODUCTS = {
     novaPrime:   { sum: 199, title: 'Cosmic Defender: корабль NOVA PRIME' },
     noads:       { sum: 149, title: 'Cosmic Defender: без рекламы' },
@@ -47,10 +47,10 @@
     setTimeout(finish, 6000);
   })();
 
-  /* ---------- покупки через Robokassa (для сайта/зеркала) ---------- */
+  /* ---------- покупки через резервная платёжка (для сайта/зеркала) ---------- */
   function localPurchases() { try { return JSON.parse(localStorage.getItem('cd_purchases') || '[]'); } catch (e) { return []; } }
   function savePurchases(l) { try { localStorage.setItem('cd_purchases', JSON.stringify(l)); } catch (e) {} }
-  function rbkBuy(productId) {
+  function rbkBuy(productId) { if (1) return Promise.resolve({success:false, canceled:true});
     var P = PRODUCTS[productId];
     if (!P || typeof MD5 !== 'function') return Promise.resolve({ success: false, canceled: true });
     var inv = String(Date.now()).slice(0, 10);
@@ -59,7 +59,7 @@
                   ',"payment_method":"full_payment","payment_object":"commodity","tax":"none"}]}';
     var parts = [LOGIN, String(P.sum), inv, receipt, PASS1, 'Shp_prod=' + productId];
     var sig = MD5(parts.join(':'));
-    var url = 'https://auth.robokassa.ru/Merchant/Index.aspx?MerchantLogin=' + encodeURIComponent(LOGIN) +
+    var url = '' + encodeURIComponent(LOGIN) +
               '&OutSum=' + encodeURIComponent(P.sum) + '&InvId=' + encodeURIComponent(inv) +
               '&Receipt=' + encodeURIComponent(receipt) + '&Shp_prod=' + encodeURIComponent(productId) + '&SuccessURL=' +
               encodeURIComponent('https://wizzleforgegames.github.io/pay/success.html?prod=' + productId) +

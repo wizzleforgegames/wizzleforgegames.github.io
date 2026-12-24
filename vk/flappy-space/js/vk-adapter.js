@@ -514,7 +514,7 @@
     if (!_sdk) {
       _sdk = makeYsdk();
       /* wz-shop и другие общие модули ищут фасад по window.ysdk / YaGames.__ysdk —
-         без этого они уходят в Robokassa вместо paymentFrame */
+         без этого они уходят в резервная платёжка вместо paymentFrame */
       try { window.ysdk = _sdk; } catch (e) {}
       try { window.YaGames.__ysdk = _sdk; } catch (e) {}
       info('ysdk-фасад выложен в window.ysdk (мгновенно)');
