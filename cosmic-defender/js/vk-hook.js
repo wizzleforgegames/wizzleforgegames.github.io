@@ -183,6 +183,7 @@
   // =====================================================
   // IAP — через VK Play paymentFrame
   // =====================================================
+  var pendingGrace = null;
   var pendingPurchase = null;
   var pendingTimer = null;
   var TIMEOUT_MS = 180000; // 3 мин — VK Play может обрабатывать долго
@@ -224,12 +225,25 @@
 
       pendingPurchase = { productId: productId, resolve: resolve };
 
-      /* колбэки iframeApi (paymentReceived/paymentWindowClosed) приходят сюда */
+      /* колбэки iframeApi (paymentReceived/paymentWindowClosed) приходят сюда.
+         ОТКАЗ VK Play 24.12 п.5: платформа часто закрывает платёжный оверлей ДО
+         paymentReceivedCallback (и на тестовой оплате тоже) — отмену объявляем
+         только после паузы 7 с, иначе оплаченная покупка считается отменённой. */
       window.__vkPayCb = function (kind, data) {
         console.log('[VK IAP] pay callback:', kind, data);
-        if (kind === 'ok') { rememberPurch(productId); clearPending(true); }
-        else if (kind === 'closed' && pendingPurchase && pendingPurchase.paid) { clearPending(true); }
-        else { clearPending(false); }
+        if (kind === 'ok') {
+          if (pendingGrace) { clearTimeout(pendingGrace); pendingGrace = null; }
+          rememberPurch(productId); clearPending(true); return;
+        }
+        if (kind === 'closed' || kind === 'cancel') {
+          if (pendingGrace) return;
+          pendingGrace = setTimeout(function () {
+            pendingGrace = null;
+            if (pendingPurchase && pendingPurchase.productId === productId) clearPending(!!pendingPurchase.paid);
+          }, 7000);
+          return;
+        }
+        clearPending(false);
       };
 
       try {
@@ -351,17 +365,54 @@
      SHARE — VK Play: VKWebAppShare. main.js зовёт window.ysdk.share(...),
      поэтому в VK-окружении подставляем свой фасад с share.
      ===================================================== */
+  function vkAppId() { try { return new URLSearchParams(location.search).get('app_id') || new URLSearchParams(location.search).get('appid') || ''; } catch (e) { return ''; } }
+  function cdToast(msg) {
+    try {
+      var d = document.createElement('div'); d.textContent = msg;
+      d.setAttribute('style', 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;background:rgba(20,20,26,.94);color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:86%;text-align:center');
+      document.body.appendChild(d);
+      setTimeout(function () { try { d.remove(); } catch (e) {} }, 2600);
+    } catch (e) {}
+  }
+  function cdCopy(t) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return false; }); } catch (e) {}
+    try {
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', 'readonly');
+      ta.setAttribute('style', 'position:fixed;left:-9999px;top:0'); document.body.appendChild(ta);
+      ta.select(); var ok = document.execCommand('copy'); ta.remove(); return Promise.resolve(!!ok);
+    } catch (e) { return Promise.resolve(false); }
+  }
+  /* ОТКАЗ VK Play 24.12 п.3: «Поделиться» обязана давать видимый результат.
+     Цепочка: VKWebAppShare (3 с) -> navigator.share -> окно vk.com/share.php
+     с итогами раунда -> копирование ссылки + тост. */
   function vkShare(payload) {
-    var link = (payload && (payload.link || payload.url || payload.href)) || location.href;
-    var text = (payload && (payload.text || payload.title)) || '';
+    var p = payload || {};
+    var link = p.link || p.url || p.href || ((window.VK_PLAY_APP_ID || vkAppId()) ? 'https://vkplay.ru/app/' + (window.VK_PLAY_APP_ID || vkAppId()) + '/' : location.href);
+    var title = String(p.title || document.title || '').slice(0, 120);
+    var text = String(p.text || p.description || p.descr || '').slice(0, 200);
+    var shareUrl = 'https://vk.com/share.php?url=' + encodeURIComponent(link) +
+      (title ? '&title=' + encodeURIComponent(title) : '') + (text ? '&description=' + encodeURIComponent(text) : '');
     try { detectVK(); } catch (e) {}
-    return Promise.resolve(loadBridge()).then(function () {
-      return sendM('VKWebAppShare', { link: link }, 15000);
-    }).then(function (r) {
-      if (r.ok) return { result: 'OK' };
-      try { if (text && navigator.clipboard) navigator.clipboard.writeText(text + ' ' + link); } catch (e) {}
-      return { result: 'FAILED' };
-    });
+    return Promise.resolve(loadBridge())
+      .then(function () { return sendM('VKWebAppShare', { link: link }, 3000); })
+      .then(function (r) { return (r && r.ok) ? { result: 'OK', via: 'bridge' } : null; })
+      .catch(function () { return null; })
+      .then(function (v) {
+        if (v) return v;
+        try { if (navigator.share) return Promise.resolve(navigator.share({ title: title, text: text, url: link }))
+          .then(function () { return { result: 'OK', via: 'navigator' }; }, function () { return null; }); } catch (e) {}
+        return null;
+      })
+      .then(function (v) {
+        if (v) return v;
+        var win = null;
+        try { win = window.open(shareUrl, '_blank', 'width=640,height=520,menubar=no,toolbar=no'); } catch (e) {}
+        if (win) return { result: 'OK', via: 'vk_share' };
+        return cdCopy(text ? (text + ' ' + link) : link).then(function (okk) {
+          cdToast(okk ? 'Ссылка скопирована' : 'Не удалось открыть окно «Поделиться»');
+          return okk ? { result: 'OK', via: 'copy' } : { result: 'FAILED' };
+        });
+      });
   }
   try {
     if (!window.ysdk || typeof window.ysdk.share !== 'function') {

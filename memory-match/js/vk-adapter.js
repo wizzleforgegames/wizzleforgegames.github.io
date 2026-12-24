@@ -90,16 +90,36 @@
     sup[m] = true; return true;
   }
 
+  /* wz-cloud ждёт uid, чтобы привязать сохранение к аккаунту VK Play */
+  function emitUid(uid) {
+    try { window.dispatchEvent(new CustomEvent('wz:vkuser', { detail: { uid: String(uid) } })); } catch (e) {}
+  }
+
   /* ---------- VK Play iframeApi: платежи ---------- */
   var api = null, apiReady = null;
   /* Платформа сообщает об исходе платежа только колбэками инициализации,
      поэтому держим «ожидающую» покупку здесь и резолвим её из колбэка. */
   var payWait = null;
+  function payResolve(w, v) { try { if (w.grace) clearTimeout(w.grace); } catch (e) {} w.grace = null; try { w.res(v); } catch (e) {} }
+  /* ОТКАЗ VK Play 24.12 п.5: платформа часто закрывает платёжный оверлей ДО
+     paymentReceivedCallback (и при тестовой оплате тоже). Поэтому «closed»/«cancel»
+     отменой не считаем: ждём 7 с — если за это время приходит paymentReceived,
+     покупка успешна. Если не пришёл — отмена. */
   function firePay(kind, data) {
-    var w = payWait; if (!w) return; payWait = null;
-    try { if (kind === 'ok') w.res({ success: true, id: w.id, purchaseToken: 'vk-' + Date.now(), data: data });
-      else w.res({ success: false, canceled: true, id: w.id, reason: kind }); }
-    catch (e) {}
+    var w = payWait; if (!w) return;
+    try { window.WZ_VK_PAY = (window.WZ_VK_PAY || []).concat([{ t: Date.now(), kind: kind, data: data }]); } catch (e) {}
+    if (kind === 'ok') { payWait = null; payResolve(w, { success: true, id: w.id, purchaseToken: 'vk-' + Date.now(), data: data }); return; }
+    if (kind === 'closed' || kind === 'cancel') {
+      if (w.grace) return;
+      w.grace = setTimeout(function () {
+        if (payWait !== w) return;
+        payWait = null;
+        payResolve(w, { success: false, canceled: true, id: w.id, reason: kind });
+      }, 7000);
+      return;
+    }
+    payWait = null;
+    payResolve(w, { success: false, canceled: true, id: w.id, reason: kind });
   }
 
   function initIframeApi() {
@@ -130,11 +150,11 @@
           userInfoCallback: function (u) {
             info('userInfo', u);
             var id = u && (u.uid || u.user_id || u.userId || (u.user && (u.user.uid || u.user.id)));
-            if (id) window.VK_PLAY_USER = { uid: String(id), hash: (u && u.hash) || '' };
+            if (id) { window.VK_PLAY_USER = { uid: String(id), hash: (u && u.hash) || '' }; emitUid(String(id)); }
           },
           registerUserCallback: function (r) {
             info('registerUser ответ', r);
-            if (r && r.uid) window.VK_PLAY_USER = { uid: String(r.uid), hash: r.hash || '' };
+            if (r && r.uid) { window.VK_PLAY_USER = { uid: String(r.uid), hash: r.hash || '' }; emitUid(String(r.uid)); }
           },
           paymentReceivedCallback: function (d) { info('paymentReceived', d); firePay('ok', d); },
           paymentWindowClosedCallback: function () { info('paymentWindowClosed'); firePay('closed'); },
@@ -158,7 +178,7 @@
     try {
       var q = new URLSearchParams(location.search);
       var u = q.get('uid') || q.get('user_id');
-      if (u && !window.VK_PLAY_USER) window.VK_PLAY_USER = { uid: String(u), hash: q.get('sign') || q.get('hash') || '' };
+      if (u && !window.VK_PLAY_USER) { window.VK_PLAY_USER = { uid: String(u), hash: q.get('sign') || q.get('hash') || '' }; emitUid(String(u)); }
       else if (window.VK_PLAY_USER && !window.VK_PLAY_USER.hash) window.VK_PLAY_USER.hash = q.get('sign') || q.get('hash') || '';
       if (q.get('appid') && !window.VK_PLAY_APP_ID) window.VK_PLAY_APP_ID = q.get('appid');
     } catch (e) {}
@@ -217,7 +237,7 @@
       };
       if (window.VK_PLAY_USER && window.VK_PLAY_USER.hash) mp.hash = window.VK_PLAY_USER.hash;
       var done = false, w = null;
-      var finish = function (v) { if (done) return; done = true; if (w) clearTimeout(w.tm); if (payWait === w) payWait = null; res(v); };
+      var finish = function (v) { if (done) return; done = true; if (w) { clearTimeout(w.tm); if (w.grace) clearTimeout(w.grace); w.grace = null; } if (payWait === w) payWait = null; res(v); };
       w = { res: finish, id: item.id, tm: setTimeout(function () {
         finish({ success: false, canceled: true, id: item.id, reason: 'timeout' });
       }, 300000) };
@@ -235,6 +255,63 @@
         }
       } catch (e) { info('paymentFrame error', e); payWait = null; res({ success: false, canceled: true, id: item.id, reason: 'throw' }); }
     });
+  }
+
+  /* ---------- п.3 отказа VK Play: «Поделиться» обязана работать ----------
+     Цепочка: VK Bridge VKWebAppShare (3 с) -> navigator.share -> окно
+     vk.com/share.php с итогами раунда -> копирование ссылки + тост.
+     Ссылка: страница игры на VK Play (vkplay.ru/app/<APP>), иначе текущий URL. */
+  function toast(msg) {
+    try {
+      var d = document.createElement('div');
+      d.textContent = msg;
+      d.setAttribute('style', 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;' +
+        'background:rgba(20,20,26,.94);color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;' +
+        'border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:86%;text-align:center');
+      document.body.appendChild(d);
+      setTimeout(function () { try { d.remove(); } catch (e) {} }, 2600);
+    } catch (e) {}
+  }
+  function copyText(t) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return false; }); } catch (e) {}
+    try {
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', 'readonly');
+      ta.setAttribute('style', 'position:fixed;left:-9999px;top:0'); document.body.appendChild(ta);
+      ta.select(); var ok = document.execCommand('copy'); ta.remove(); return Promise.resolve(!!ok);
+    } catch (e) { return Promise.resolve(false); }
+  }
+  function vkShare(payload) {
+    var p = payload || {};
+    var link = p.link || p.url || (APP ? 'https://vkplay.ru/app/' + APP + '/' : location.href);
+    var title = String(p.title || document.title || '').slice(0, 120);
+    var text = String(p.description || p.descr || p.text || '').slice(0, 200);
+    var shareUrl = 'https://vk.com/share.php?url=' + encodeURIComponent(link) +
+      (title ? '&title=' + encodeURIComponent(title) : '') + (text ? '&description=' + encodeURIComponent(text) : '');
+    return Promise.resolve()
+      .then(function () { return send('VKWebAppShare', { link: link }, 3000); })
+      .then(function (r) { if (r && r.ok) return { result: 'OK', via: 'bridge' }; return null; })
+      .catch(function () { return null; })
+      .then(function (v) {
+        if (v) return v;
+        try {
+          if (navigator.share) {
+            return Promise.resolve(navigator.share({ title: title, text: text, url: link }))
+              .then(function () { return { result: 'OK', via: 'navigator' }; })
+              .catch(function () { return null; });
+          }
+        } catch (e) {}
+        return null;
+      })
+      .then(function (v) {
+        if (v) return v;
+        var win = null;
+        try { win = window.open(shareUrl, '_blank', 'width=640,height=520,menubar=no,toolbar=no'); } catch (e) {}
+        if (win) return { result: 'OK', via: 'vk_share' };
+        return copyText(link).then(function (okk) {
+          toast(okk ? 'Ссылка на игру скопирована' : 'Не удалось открыть окно «Поделиться»');
+          return okk ? { result: 'OK', via: 'copy' } : { result: 'FAILED' };
+        });
+      });
   }
 
   /* ---------- ysdk-совместимый фасад ---------- */
@@ -392,10 +469,7 @@
                            isControlExperiment: function () { return true; } } },
       auth: { openAuthDialog: function () { return Promise.resolve(); } },
       fullscreen: { request: function () { try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); } catch (e) {} } },
-      share: function (payload) {
-        var link = (payload && (payload.link || payload.url)) || location.href;
-        return send('VKWebAppShare', { link: link }, 15000).then(function (r) { return r.ok ? { result: 'OK' } : { result: 'FAILED' }; });
-      },
+      share: function (payload) { return vkShare(payload); },
       shareUrl: function (url) { return ysdk.share({ link: url || location.href }); },
       feedback: function () {},
       getAchievements: function () { return Promise.resolve(ach); },
