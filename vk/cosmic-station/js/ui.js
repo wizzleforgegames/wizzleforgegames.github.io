@@ -273,7 +273,7 @@ function openModal(icon,title,body,actions,onClose){
   mIcon.src=IC(icon); mTitle.textContent=title; mBody.innerHTML=body;
   mActions.innerHTML='';
   (actions||[{l:'Понятно',k:'p'}]).filter(function(a){
-    /* VK Play: кнопки «× N за рекламу» не показываем вовсе */
+    /* VK Play: кнопки «× N» не показываем вовсе */
     try { if (!YSDK.adsOk() && /ЗА РЕКЛАМУ/i.test(a.l||'')) return false; } catch (e) {}
     return true;
   }).forEach(function(a){
@@ -1580,7 +1580,7 @@ function renderMore(){
    '<button class="btn" id="btn-vib">'+(settings.vib?'ВКЛ':'ВЫКЛ')+'</button></div></div>'+
    +(YSDK.adsOk()?(
    '<div class="card"><div class="crow"><div class="cicon"><img src="'+IC('1f320')+'" alt=""></div>'+
-   '<div class="cmain"><div class="ctitle">Бонус за рекламу</div><div class="csub">Мгновенный заряд энергии и буст ×7 на 30 секунд</div></div>'+
+   '<div class="cmain"><div class="ctitle">Бонус</div><div class="csub">Мгновенный заряд энергии и буст ×7 на 30 секунд</div></div>'+
    '<button class="btn y" id="btn-ad">СМОТРЕТЬ</button></div></div>'):'')+
    '<div class="card"><div class="crow"><div class="cicon"><img src="'+IC('1f9c5')+'" alt=""></div>'+
    '<div class="cmain"><div class="ctitle">Таблица рекордов</div><div class="csub">Отправить накопленную энергию в общий зачёт</div></div>'+
@@ -1809,7 +1809,7 @@ function openWheelAd(){
   state.wheel.spins=(state.wheel.spins||0)+1; state.stats.wheelSpins=(state.stats.wheelSpins||0)+1;
   var res={ok:true,idx:idx,cfg:cfg,rw:rw};
   wheelBusy=true; snd('warp');
-  openModal('1f3b5','Колесо фортуны · за рекламу', wheelHtml(), [{l:'ЗАКРЫТЬ',k:'y'}]);
+  openModal('1f3b5','Колесо фортуны ·', wheelHtml(), [{l:'ЗАКРЫТЬ',k:'y'}]);
   wheelSpinAnim(idx);
   setTimeout(function(){
     wheelBusy=false;

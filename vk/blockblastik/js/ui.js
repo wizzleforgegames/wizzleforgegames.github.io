@@ -1551,7 +1551,7 @@ function readyCount(){
   return n;
 }
 
-/* ---------- пауэр-ап за рекламу, если не хватает бластов ---------- */
+/* ---------- пауэр-ап, если не хватает бластов ---------- */
 const HINTAD_MAX=3,PUAD_MAX=2;
 function hintAdState(){const d=today();if(!S.hintAd||S.hintAd.date!==d)S.hintAd={date:d,n:0};return S.hintAd}
 function hintAdLeft(){return HINTAD_MAX-hintAdState().n}
