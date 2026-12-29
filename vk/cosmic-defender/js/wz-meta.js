@@ -12,8 +12,7 @@
     { id: 'w10',    ru: '10 волн',           en: '10 waves',          d_ru: 'Дойди до 10-й волны',             d_en: 'Reach wave 10' },
     { id: 'swarm',  ru: '100 врагов',        en: '100 enemies',       d_ru: 'Сбей 100 врагов за вылет',        d_en: 'Destroy 100 enemies in one run' },
     { id: 'prime',  ru: 'NOVA PRIME',        en: 'NOVA PRIME',        d_ru: 'Купи премиум-корабль',            d_en: 'Own the premium ship' },
-    { id: 'noads',  ru: 'Без рекламы',       en: 'Ad-free',           d_ru: 'Купи отключение рекламы',         d_en: 'Buy the ad-free upgrade' }
-  ];
+    ];
   function lang() {
     try { if (window.CDUI && CDUI.lang) return CDUI.lang(); } catch (e) {}
     var l = (navigator.language || 'ru').slice(0, 2).toLowerCase();

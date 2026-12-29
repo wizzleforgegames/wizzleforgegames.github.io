@@ -3346,7 +3346,7 @@ function showShop() {
    interstitial stays off even before the platform re-confirms the purchase;
    syncIAP() re-checks the platform catalogue on boot and repairs it. */
 const IAP_STORE = 'candy_iap_v1';
-const IAP_ITEMS = [{ id: 'noads', price: 149, cur: 'RUB' }];
+const IAP_ITEMS = [];
 let iapFlags = {};
 try { iapFlags = JSON.parse(localStorage.getItem(IAP_STORE) || '{}') || {}; } catch (e) { iapFlags = {}; }
 function hasIap(id) { return !!iapFlags[id]; }
@@ -3387,8 +3387,8 @@ function buyIap(id, btn, done) {
 function onVkPlay() { try { return !!(window.VK_PLAY && window.VK_PLAY.active); } catch (e) { return false; } }
 function renderIAP(grid) {
   if (window.WZ_NO_IAP) { try { grid.querySelectorAll('.shop-item.iap').forEach(n => n.remove()); } catch (e) {} return; }
-  /* Покупка «без рекламы» работает и в VK Play (paymentFrame), и в Яндекс Играх,
-     и в APK (резервная платёжка) — карточку показываем везде. */
+  /* Покупка «без рекламы» работает и в VK Play (paymentFrame), и в VK Playах,
+     и в APK (Robokassa) — карточку показываем везде. */
   for (const item of IAP_ITEMS) {
     const owned = hasIap(item.id);
     const d = document.createElement('div');
@@ -3521,7 +3521,7 @@ function showLevelSelect() {
   if (cur && cur.scrollIntoView) setTimeout(() => { try { cur.scrollIntoView({ block: 'center' }); } catch (e) {} }, 60);
 }
 
-/* ---------------- SDK adapter (Yandex Games SDK v2) ----------------
+/* ---------------- SDK adapter (платформенный SDK v2) ----------------
    On Yandex the platform itself serves the real SDK at /sdk.js, so the package
    must NOT ship its own sdk.js. Off Yandex (local QA server, file://, a mirror)
    there is no /sdk.js at all: the game then runs against localSDK(), where cloud

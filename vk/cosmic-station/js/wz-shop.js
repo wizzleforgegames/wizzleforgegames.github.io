@@ -1,6 +1,6 @@
 /* wz-shop.js — единый магазин ₽ + достижения + рекорды для игр Wizzle Forge.
    Работает на любой площадке: Яндекс SDK (ysdk), VK Play (vk-adapter даёт ysdk-фасад),
-   APK (wz-adapter даёт ysdk-фасад), а на GitHub Pages — резервная платёжка.
+   APK (wz-adapter даёт ysdk-фасад), а на GitHub Pages — Robokassa.
    Конфиг: window.WZ_SHOP = {products:[{id,price,title,desc}], ach:[{id,title,desc}],
             store:'ключ LS', achStore:'ключ LS', mount:'селектор куда вставить кнопки'} */
 (function () {
@@ -28,7 +28,7 @@
   var owned = ls(STORE, []);
   var achs = ls(ACHSTORE, {});
 
-    /* ---------- md5 (для подписи резервная платёжка на сайте) ---------- */
+    /* ---------- md5 (для подписи Robokassa на сайте) ---------- */
   var MD5 = (function () {
     var S = [7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
              5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
@@ -190,7 +190,7 @@
   function rbk(p) { if (1) return Promise.resolve(false);
     var login = C.rbkLogin || '', pass1 = C.rbkPass1 || '';
     var inv = Date.now() % 1000000000, sum = String(p.price);
-    /* подпись: MD5(login:sum:inv:<Receipt raw json>:pass1:Shp_prod=id) */
+    /* подпись COSMIC_DEFENDER: MD5(login:sum:inv:<Receipt raw json>:pass1:Shp_prod=id) — чек обязателен для Робочеков СМЗ */
     var nm = String(p.title).replace(/[^\p{L}\p{N}._ -]/gu, '-').replace(/-+/g, '-').slice(0, 100);
     var rcpt = '{"items":[{"name":"' + nm + '","quantity":1,"sum":' + sum + ',"payment_method":"full_payment","payment_object":"commodity","tax":"none"}]}';
     var sig = md5(login + ':' + sum + ':' + inv + ':' + rcpt + ':' + pass1 + ':Shp_prod=' + p.id);

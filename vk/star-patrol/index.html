@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><script src="wz-config.js"></script>
+<head>
+<!-- vk-clean-2412 --><script src="wz-config.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Звёздный дозор</title>
@@ -14,6 +15,24 @@
 <link rel="apple-touch-icon" href="assets/app/icon_192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/game.css">
+<!--vk-noad-->
+<style>.wz-noad{display:none!important}</style>
+<script>(function(){
+ var RE=/(реклам|ролик|баннер|интерсти|interstitial|rewarded|yandex|Яндекс|Яндекса|Яндексу|видео|Видео)/;
+ var SEL="#btn-shop-ad,#shop-ad-lbl,#shopad,.adbtn,#adList,#bonusAd,#bonusAdT,#bonusRow,#btn-reward-x2,#btn-timeup-ad,[data-i18n=ad_go],[data-i18n=shopad]";
+ function hide(){try{
+  document.querySelectorAll(SEL).forEach(function(e){e.classList.add("wz-noad")});
+  var all=document.querySelectorAll("body *");
+  for(var i=0;i<all.length;i++){var e=all[i];
+   var t=(e.innerText||e.value||"").replace(/\s+/g," ").trim();
+   if(!t||t.length>200||!RE.test(t))continue;
+   var kid=0;for(var j=0;j<e.children.length;j++){var kt=(e.children[j].innerText||"").trim();if(kt&&RE.test(kt))kid=1}
+   if(!kid)e.classList.add("wz-noad");}
+ }catch(e){}}
+ hide();
+ var n=0;new MutationObserver(function(){if(n++>400)return;hide()}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+ setTimeout(hide,1500);setTimeout(hide,6000);
+})();</script>
 </head>
 <body>
 <div id="app">
@@ -35,7 +54,7 @@
      wz-iap задаёт конфиг ДО wz-shop; wz-cloud делает блокирующий GET, поэтому стоит
      раньше игровых скриптов. -->
 <script>window.VK_PLAY_APP_ID=52630;</script>
-<script>window.VK_PLAY_PRODUCTS={"noads":{"amount":149,"title":"Игра без рекламы"},"cr_small":{"amount":79,"title":"Груз кредитов (2500)"},"cr_mid":{"amount":149,"title":"Транспорт кредитов (6000)"},"cr_big":{"amount":299,"title":"Конвой кредитов (15000)"}};</script>
+<script>window.VK_PLAY_PRODUCTS={"cr_small":{"amount":79,"title":"Груз кредитов (2500)"},"cr_mid":{"amount":149,"title":"Транспорт кредитов (6000)"},"cr_big":{"amount":299,"title":"Конвой кредитов (15000)"}};</script>
 <script src="js/wz-adapter.js"></script>
 <script src="js/vk-adapter.js"></script>
 <script src="js/wz-cloud.js"></script>
@@ -45,7 +64,7 @@
 <script src="js/config.js"></script>
 <script src="js/strings.js"></script>
 <script>/* на своём домене (GitHub Pages) SDK Яндекса не нужен: реклама там не настроена,
-     а покупки идут через резервная платёжка — не грузим чужой скрипт и не мусорим в консоли */
+     а покупки идут через Robokassa — не грузим чужой скрипт и не мусорим в консоли */
 try{ if(/(^|\.)github\.io$/.test(location.hostname) && !/[?&](vk|vkplay)=1/.test(location.search)) window.WZ_NO_YSDK=true; }catch(e){}</script>
 <script src="js/ysdk.js"></script>
 <script src="js/audio.js"></script>

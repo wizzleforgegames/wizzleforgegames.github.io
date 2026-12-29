@@ -1,4 +1,4 @@
-/* FLAPPY COSMOS — обёртка Yandex Games SDK 2.0 (все вызовы в try/catch)
+/* FLAPPY COSMOS — обёртка платформенный SDK 2.0 (все вызовы в try/catch)
    Art: Kenney (CC0) space kits · Sound: Kenney + "ObservingTheStar" (CC0)
    Порядок подключения: i18n → sdk → save → audio → assets → meta → game → ui */
 

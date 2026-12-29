@@ -5,7 +5,7 @@
      2) грузит mailru.core.js (iframeApi) — платежи VK Play;
      3) грузит @vkontakte/vk-bridge — реклама VK (native interstitial / reward / banner);
      4) подсовывает игре совместимый объект window.YaGames (ysdk-совместимый фасад),
-        чтобы код, написанный под Яндекс Игры, работал и в VK Play.
+        чтобы код, написанный под VK Play, работал и в VK Play.
    Вне VK Play не делает ничего. */
 (function () {
   'use strict';
@@ -20,7 +20,7 @@
     return id;
   }
   /* Признаки именно VK Play: referrer домена площадки, UA, явный ?vk=1 или vk_app_id.
-     Просто «мы во фрейме» — НЕ признак (в Яндекс Играх тоже фрейм). */
+     Просто «мы во фрейме» — НЕ признак (в VK Playах тоже фрейм). */
   function inVKPlay() {
     if (window.self === window.top) return false;
     var r = ''; try { r = document.referrer || ''; } catch (e) {}
@@ -446,7 +446,7 @@
       adv: adv, payments: payments, player: player,
       getPlayer: function () { return Promise.resolve(player); },
       getPayments: function () { return Promise.resolve(payments); },
-      environment: { appInfo: { lang: 'ru', tld: 'ru', theme: 'light', servicesDomain: 'yandex.ru' },
+      environment: { appInfo: { lang: 'ru', tld: 'ru', theme: 'light', servicesDomain: 'vkplay.ru' },
                      i18n: { lang: 'ru' }, Tld: 'ru', DisplayLanguage: 'ru', theme: { color: 'light' } },
       features: {
         GameplayAPI: { start: function () {}, stop: function () {} },
@@ -514,7 +514,7 @@
     if (!_sdk) {
       _sdk = makeYsdk();
       /* wz-shop и другие общие модули ищут фасад по window.ysdk / YaGames.__ysdk —
-         без этого они уходят в резервная платёжка вместо paymentFrame */
+         без этого они уходят в Robokassa вместо paymentFrame */
       try { window.ysdk = _sdk; } catch (e) {}
       try { window.YaGames.__ysdk = _sdk; } catch (e) {}
       info('ysdk-фасад выложен в window.ysdk (мгновенно)');

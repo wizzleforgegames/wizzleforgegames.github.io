@@ -1,6 +1,6 @@
 /* main.js — Cosmic Defender (Android/Google Play build).
  *
- *  - No Yandex Games SDK
+ *  - No платформенный SDK
  *  - Ads via window.NativeAds
  *  - IAP via window.NativeBilling (stub)
  *  - Local notifications via window.NativePush

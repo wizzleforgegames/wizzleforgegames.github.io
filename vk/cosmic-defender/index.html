@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="wz-config.js"></script>
+<head>
+<!-- vk-clean-2412 --><script src="wz-config.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#05060f" />
@@ -28,6 +29,24 @@
   <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon.png" />
   <link rel="stylesheet" href="css/style.css" />
+<!--vk-noad-->
+<style>.wz-noad{display:none!important}</style>
+<script>(function(){
+ var RE=/(реклам|ролик|баннер|интерсти|interstitial|rewarded|yandex|Яндекс|Яндекса|Яндексу|видео|Видео)/;
+ var SEL="#btn-shop-ad,#shop-ad-lbl,#shopad,.adbtn,#adList,#bonusAd,#bonusAdT,#bonusRow,#btn-reward-x2,#btn-timeup-ad,[data-i18n=ad_go],[data-i18n=shopad]";
+ function hide(){try{
+  document.querySelectorAll(SEL).forEach(function(e){e.classList.add("wz-noad")});
+  var all=document.querySelectorAll("body *");
+  for(var i=0;i<all.length;i++){var e=all[i];
+   var t=(e.innerText||e.value||"").replace(/\s+/g," ").trim();
+   if(!t||t.length>200||!RE.test(t))continue;
+   var kid=0;for(var j=0;j<e.children.length;j++){var kt=(e.children[j].innerText||"").trim();if(kt&&RE.test(kt))kid=1}
+   if(!kid)e.classList.add("wz-noad");}
+ }catch(e){}}
+ hide();
+ var n=0;new MutationObserver(function(){if(n++>400)return;hide()}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+ setTimeout(hide,1500);setTimeout(hide,6000);
+})();</script>
 </head>
 <body>
   <div id="app">
@@ -85,7 +104,7 @@
   </div>
 
   <!-- 1. VK Play iframe API (mailru.core.js) -->
-  <script>window.VK_PLAY_PRODUCTS={"novaPrime":{"amount":199,"title":"Nova Prime — набор"},"noads":{"amount":149,"title":"Игра без рекламы"},"revive":{"amount":59,"title":"Возрождение"}};</script>
+  <script>window.VK_PLAY_PRODUCTS={"novaPrime":{"amount":199,"title":"Nova Prime — набор"},"revive":{"amount":59,"title":"Возрождение"}};</script>
 <script src="https://vkplay.ru/app/51212/static/mailru.core.js" onerror="console.warn('[VK Play] mailru.core.js failed to load — using mock')"></script>
 
   <!-- 2. Обёртка VK Play API (инициализирует window.vkPlayApi) -->

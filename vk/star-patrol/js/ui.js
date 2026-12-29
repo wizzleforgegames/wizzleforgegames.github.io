@@ -542,7 +542,7 @@ UI.showShop=function(){
       body.appendChild(row);
     });
   }
-  /* реальная валюта: «без рекламы» + пакеты кредитов (платёж площадки / резервная платёжка) */
+  /* реальная валюта: «без рекламы» + пакеты кредитов (платёж площадки / Robokassa) */
   function drawIap(){
     body.innerHTML='';
     var sv=Game.save;
@@ -720,7 +720,7 @@ UI.showSettings=function(){
   toggle(Tr('hudbig_on'),'hudbig');
   toggle(Tr('bigship_on'),'bigship');
   toggle(Tr('noflash_on'),'noflash');
-  /* window.confirm на витрине Яндекс Игр — риск модерации (нативный диалог
+  /* window.confirm на витрине VK Play — риск модерации (нативный диалог
      поверх игры) и сломанный вид на телефоне. Делаем подтверждение самой игрой:
      то же «сбросить?» второй кнопкой в том же ряду. */
   var rrow=el('div',{cls:'row'});

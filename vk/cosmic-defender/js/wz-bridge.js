@@ -1,10 +1,10 @@
 /* wz-bridge.js — мост площадки для Cosmic Defender ВНЕ VK Play.
    VK Play обслуживает js/vk-hook.js (NativeAds + NativeBilling через paymentFrame).
    Здесь закрываем остальные площадки:
-     • Яндекс Игры  — настоящий YaGames SDK (ysdk.adv / ysdk.payments / ysdk.leaderboards)
+     • VK Play  — настоящий YaGames SDK (ysdk.adv / ysdk.payments / ysdk.leaderboards)
      • APK (RuStore/Google Play) — window.WizzleNative + фасад wz-adapter.js (window.YaGames)
      • наш сайт / зеркало — реклама выключена (награда выдаётся бесплатно),
-       покупки идут напрямую через резервная платёжка (MD5-подпись, возврат на /pay/success.html)
+       покупки идут напрямую через Robokassa (MD5-подпись, возврат на /pay/success.html)
    Ничего не ломает: если vk-hook уже поставил NativeAds/NativeBilling внутри VK — выходим. */
 (function () {
   'use strict';
@@ -47,7 +47,7 @@
     setTimeout(finish, 6000);
   })();
 
-  /* ---------- покупки через резервная платёжка (для сайта/зеркала) ---------- */
+  /* ---------- покупки через Robokassa (для сайта/зеркала) ---------- */
   function localPurchases() { try { return JSON.parse(localStorage.getItem('cd_purchases') || '[]'); } catch (e) { return []; } }
   function savePurchases(l) { try { localStorage.setItem('cd_purchases', JSON.stringify(l)); } catch (e) {} }
   function rbkBuy(productId) { if (1) return Promise.resolve({success:false, canceled:true});

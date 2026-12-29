@@ -1,4 +1,4 @@
-/* Обертка над Yandex Games SDK.
+/* Обертка над платформенный SDK.
    Использует подтверждённые методы API (см. https://yandex.com/dev/games/):
    - window.YaGames.init() -> ysdk
    - ysdk.player.getData() / player.setData()  — облако прогресса (+ progressChanged)

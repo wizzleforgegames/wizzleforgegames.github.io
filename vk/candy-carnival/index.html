@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><script src="wz-config.js"></script>
+<head>
+<!-- vk-clean-2412 --><script src="wz-config.js"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -33,8 +34,26 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"/>
 <link rel="manifest" href="assets/site.webmanifest"/>
 
-<script>window.VK_PLAY_APP_ID=51964;window.VK_PLAY_PRODUCTS={"noads":{"amount":149,"title":"Игра без рекламы"}};</script>
+<script>window.VK_PLAY_APP_ID=51964;window.VK_PLAY_PRODUCTS={};</script>
 <script src="js/vk-adapter.js"></script>
+<!--vk-noad-->
+<style>.wz-noad{display:none!important}</style>
+<script>(function(){
+ var RE=/(реклам|ролик|баннер|интерсти|interstitial|rewarded|yandex|Яндекс|Яндекса|Яндексу|видео|Видео)/;
+ var SEL="#btn-shop-ad,#shop-ad-lbl,#shopad,.adbtn,#adList,#bonusAd,#bonusAdT,#bonusRow,#btn-reward-x2,#btn-timeup-ad,[data-i18n=ad_go],[data-i18n=shopad]";
+ function hide(){try{
+  document.querySelectorAll(SEL).forEach(function(e){e.classList.add("wz-noad")});
+  var all=document.querySelectorAll("body *");
+  for(var i=0;i<all.length;i++){var e=all[i];
+   var t=(e.innerText||e.value||"").replace(/\s+/g," ").trim();
+   if(!t||t.length>200||!RE.test(t))continue;
+   var kid=0;for(var j=0;j<e.children.length;j++){var kt=(e.children[j].innerText||"").trim();if(kt&&RE.test(kt))kid=1}
+   if(!kid)e.classList.add("wz-noad");}
+ }catch(e){}}
+ hide();
+ var n=0;new MutationObserver(function(){if(n++>400)return;hide()}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+ setTimeout(hide,1500);setTimeout(hide,6000);
+})();</script>
 </head>
 <body>
 

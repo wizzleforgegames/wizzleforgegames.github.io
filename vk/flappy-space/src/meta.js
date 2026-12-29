@@ -328,7 +328,7 @@ function fmtSeason(ms){
   if (d <= 0) return fmtLeft(Math.max(0, ms/1000));
   return d + (lang === "ru" ? " дн " : "d ") + h + (lang === "ru" ? " ч" : "h");
 }
-/* ---- п.15.3: экипаж (гильдия/друзья). Соц-графа в Яндекс Играх нет, поэтому «друзья» —
+/* ---- п.15.3: экипаж (гильдия/друзья). Соц-графа в VK Playах нет, поэтому «друзья» —
    реальные игроки лидерборда: их имена берутся из getLeaderboardEntries один раз за неделю,
    а без SDK работает устойчивый локальный состав (тот же на всю неделю).
    Это НЕ соревнование, а совместный полёт: общая дистанция за неделю и три награды-ступени.
@@ -552,7 +552,6 @@ function botTick(){
 /* ---- IAP catalogue (цены задаёт витрина Яндекса, своих у нас нет) ---- */
 const IAPS = [
   { id:"cr_cosmoraid_drone", kind:"drone", once:true,  ru:"Дрон-сборщик",     en:"Collector drone",   dru:"сам забирает полную копилку, до 3 раз в сутки", den:"claims a full bank, up to 3 times a day" },
-  { id:"cr_cosmoraid_noads", kind:"noads", once:true,  ru:"Без интерстишей",  en:"No interstitials",  dru:"реварды остаются — они ускоряют цикл",          den:"rewarded ads stay — they speed the loop up" },
   { id:"cr_cosmoraid_skips", kind:"skips", once:false, ru:"3 пропуска стройки",en:"3 build skips",     dru:"мгновенное завершение технологии",             den:"finish a technology instantly" },
   { id:"cr_cosmoraid_cds",   kind:"cds",   once:false, ru:"3 пропуска стыковки",en:"3 dock skips",     dru:"мгновенное окончание кулдауна узла",           den:"end the dock cooldown instantly" },
   // п.13: автоматика — только за реальные деньги и только после Фабрикатора (тир 4)

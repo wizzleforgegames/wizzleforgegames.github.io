@@ -1,4 +1,4 @@
-/* Cosmic Station Idle — обёртка над Yandex Games SDK.
+/* Cosmic Station Idle — обёртка над платформенный SDK.
    Работает и на платформе, и локально (file://): всё обёрнуто в try/catch.
    Поддерживает современный Player API (ysdk.getPlayer / setData / getData)
    и наследие FeaturesAPI.PlayersAPI (saveGame / getGameProgress). */
@@ -35,7 +35,7 @@
       try { YSDK.players = sdk.features && sdk.features.PlayersAPI || null; } catch (e) { YSDK.players = null; }
       return YSDK;
     }).catch(function (err) {
-      console.warn('Yandex SDK init failed:', err);
+      console.warn('платформенный SDK init failed:', err);
       YSDK.sdk = null;
       YSDK.player = null;
       YSDK.players = null;
@@ -128,7 +128,7 @@
   YSDK.isPlayable = function () { try { return !!(YSDK.sdk && YSDK.sdk.environment && YSDK.sdk.environment.playable); } catch (e) { return false; } };
 
   /* Показать rewarded-рекламу и выдать награду. callback(ok).
-     Актуальный API Яндекс Игр: ysdk.adv.showRewardedVideo({callbacks:{onOpen,onRewarded,onClose,onError}}).
+     Актуальный API VK Play: ysdk.adv.showRewardedVideo({callbacks:{onOpen,onRewarded,onClose,onError}}).
      Фолбеки: showFullScreenRewards (наследие), showFullscreenAdv (межстраничная как награда). */
   YSDK.showAds = function (cb) {
     var sdk = YSDK.sdk;
@@ -221,7 +221,7 @@
     if (cb) cb(null);
   };
 
-  /* ---------- лидерборды Яндекс Игр ---------- */
+  /* ---------- лидерборды VK Play ---------- */
   var _lbs=null, _lbPromise=null;
   YSDK.getLeaderboards = function () {
     var sdk = YSDK.sdk;

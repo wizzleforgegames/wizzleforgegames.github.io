@@ -612,7 +612,7 @@ const ADS_OK = (function(){
     // заходим в меню — всегда перерисовываем прогресс, иначе полоса остаётся
     // протухшей (было 99% после финального уровня, пока не перезагрузишься)
     if (screen === '#screen-menu') { try { renderDecks(); } catch (e) {} }
-    // разметка геймплея для Яндекс Игр (п. 1.19.3): уровень — игра, меню — не игра
+    // разметка геймплея для VK Play (п. 1.19.3): уровень — игра, меню — не игра
     try {
       if (screen === '#screen-game') YandexGames.gameplayStart();
       else YandexGames.gameplayStop();

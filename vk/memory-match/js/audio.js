@@ -70,7 +70,7 @@ const AudioMgr = (() => {
     try { return !!document.querySelector('#screen-game.active'); } catch (e) { return false; }
   }
 
-  // пауза звука при потере фокуса / показе рекламы (п. 1.3 и 4.7 требований Яндекс Игр)
+  // пауза звука при потере фокуса / показе рекламы (п. 1.3 и 4.7 требований VK Play)
   let paused = false, wasBgm = false;
   function pauseAll() {
     if (paused) return;

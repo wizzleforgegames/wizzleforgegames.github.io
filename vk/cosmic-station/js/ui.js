@@ -910,7 +910,7 @@ function submitSeasonScore(){
   try{ if(YSDK&&YSDK.submitScoreNamed)YSDK.submitScoreNamed('Сезон',Math.round(G.seasonInfo(state,Date.now()).score),function(){}); window.WzShop&&WzShop.unlock('week'); }catch(e){}
 }
 function showSeasonBoard(){
-  if(!(YSDK&&YSDK.sdk)){ toast('Таблицы рекордов работают только на Яндекс Играх','err'); return; }
+  if(!(YSDK&&YSDK.sdk)){ toast('Таблицы рекордов работают только на VK Playах','err'); return; }
   YSDK.showLeaderboardNamed('Сезон',function(sh){ if(!sh)toast('Сезонная таблица ещё не настроена в консоли разработчика','err'); });
 }
 function seasonHtml(si){
@@ -2053,7 +2053,7 @@ function doReset(){
    }}]);
 }
 function showLeaderboard(){
-  if(!YSDK||!YSDK.sdk){ toast('Таблицы рекордов доступны на Яндекс Играх','err'); return; }
+  if(!YSDK||!YSDK.sdk){ toast('Таблицы рекордов доступны на VK Playах','err'); return; }
   try{window.WzShop&&(WzShop.score(Math.floor(state.stats.totalEnergy)),state.stats.totalEnergy>=1000000&&WzShop.unlock('e1m'))}catch(e){}
   YSDK.submitScore(Math.floor(state.stats.totalEnergy), function(ok){
     if(!ok){ toast('Не удалось отправить счёт','err'); return; }

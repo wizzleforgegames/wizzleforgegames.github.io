@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><script src="wz-config.js"></script>
+<head>
+<!-- vk-clean-2412 --><script src="wz-config.js"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#0d1226" />
-<title>Флаппи Космос: тапалка-сёрфер в одну кнопку — играть онлайн без скачивания на Яндекс Игры</title>
+<title>Флаппи Космос: тапалка-сёрфер в одну кнопку — играть онлайн без скачивания на VK Play</title>
 <link rel="canonical" href="https://wizzleforgegames.github.io/flappy-space.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wizzle Forge Games">
@@ -30,8 +31,26 @@
 <link rel="apple-touch-icon" href="assets/img/promo/apple-touch-icon.png" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="stylesheet" href="style.css" />
-<script>window.VK_PLAY_APP_ID=51963;window.VK_PLAY_PRODUCTS={"cr_cosmoraid_noads":{"amount":149,"title":"Без интерстишей"},"cr_cosmoraid_skips":{"amount":79,"title":"3 пропуска стройки"},"cr_cosmoraid_cds":{"amount":69,"title":"3 пропуска стыковки"},"cr_cosmoraid_drone":{"amount":129,"title":"Дрон-сборщик"},"cr_cosmoraid_bot":{"amount":199,"title":"Пусковой бот"},"cr_cosmoraid_starter":{"amount":149,"title":"Стартовый пакет"}};</script>
+<script>window.VK_PLAY_APP_ID=51963;window.VK_PLAY_PRODUCTS={"cr_cosmoraid_skips":{"amount":79,"title":"3 пропуска стройки"},"cr_cosmoraid_cds":{"amount":69,"title":"3 пропуска стыковки"},"cr_cosmoraid_drone":{"amount":129,"title":"Дрон-сборщик"},"cr_cosmoraid_bot":{"amount":199,"title":"Пусковой бот"},"cr_cosmoraid_starter":{"amount":149,"title":"Стартовый пакет"}};</script>
 <script src="js/vk-adapter.js"></script>
+<!--vk-noad-->
+<style>.wz-noad{display:none!important}</style>
+<script>(function(){
+ var RE=/(реклам|ролик|баннер|интерсти|interstitial|rewarded|yandex|Яндекс|Яндекса|Яндексу|видео|Видео)/;
+ var SEL="#btn-shop-ad,#shop-ad-lbl,#shopad,.adbtn,#adList,#bonusAd,#bonusAdT,#bonusRow,#btn-reward-x2,#btn-timeup-ad,[data-i18n=ad_go],[data-i18n=shopad]";
+ function hide(){try{
+  document.querySelectorAll(SEL).forEach(function(e){e.classList.add("wz-noad")});
+  var all=document.querySelectorAll("body *");
+  for(var i=0;i<all.length;i++){var e=all[i];
+   var t=(e.innerText||e.value||"").replace(/\s+/g," ").trim();
+   if(!t||t.length>200||!RE.test(t))continue;
+   var kid=0;for(var j=0;j<e.children.length;j++){var kt=(e.children[j].innerText||"").trim();if(kt&&RE.test(kt))kid=1}
+   if(!kid)e.classList.add("wz-noad");}
+ }catch(e){}}
+ hide();
+ var n=0;new MutationObserver(function(){if(n++>400)return;hide()}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+ setTimeout(hide,1500);setTimeout(hide,6000);
+})();</script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">

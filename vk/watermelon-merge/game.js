@@ -1,7 +1,7 @@
 "use strict";
 /* =========================================================
    АРБУЗ: СОЕДИНЯЙ ФРУКТЫ (Watermelon Merge) — Merge & Grow
-   Yandex Games SDK · Canvas 2D · vanilla JS
+   платформенный SDK · Canvas 2D · vanilla JS
    ========================================================= */
 
 /* ---------------- utils ---------------- */
@@ -65,8 +65,8 @@ const I18N = {
     payCancel: "Покупка отменена", payErr: "Покупка не удалась", payOff: "Покупки сейчас недоступны",
     x2: "Удвоить награду", adLimit: "Видео за монеты на сегодня закончились",
     adLeft: (n) => "осталось " + n, reviveCoins: (c) => "или оживить за " + c + " монет",
-    noadsOn: "Реклама отключена", dblOn: "Монеты ×2 включены",
-    authBtn: "Войти с Яндекс ID", authOn: "Вы вошли — прогресс в облаке",
+    dblOn: "Монеты ×2 включены",
+    authBtn: "Войти с VK ID", authOn: "Вы вошли — прогресс в облаке",
     authHint: "Вход сохраняет прогресс на всех устройствах и показывает ваше место в рекордах.",
     authErr: "Не удалось войти, попробуйте позже", authLead: "Войдите, чтобы попасть в таблицу рекордов",
   },
@@ -118,7 +118,7 @@ const I18N = {
     x2: "Double the reward", adLimit: "No more coin videos today",
     adLeft: (n) => n + " left", reviveCoins: (c) => "or revive for " + c + " coins",
     noadsOn: "Ads are off", dblOn: "Coins ×2 active",
-    authBtn: "Sign in with Yandex ID", authOn: "Signed in — progress is in the cloud",
+    authBtn: "Sign in with VK ID", authOn: "Signed in — progress is in the cloud",
     authHint: "Sign in to keep progress on every device and to appear in the leaderboard.",
     authErr: "Sign-in failed, please try later", authLead: "Sign in to join the leaderboard",
   }
@@ -253,7 +253,7 @@ function muteAll() { musicStop(); for (const k in AU) { const a = AU[k]; if (!a)
 function musicDuck(v) { if (AU.__bgm) AU.__bgm.volume = v; }
 function buzz(ms) { if (S.vib && navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) { } } }
 
-/* ---------------- Yandex SDK ---------------- */
+/* ---------------- платформенный SDK ---------------- */
 let ysdk = null, player = null, lead = null, leadName = null, leadNew = false, adsShown = 0, lastInter = -1e9;
 const LB_NAME = "best";            /* technical name of the leaderboard in the developer console */
 let sdkReadyDone = false;
@@ -379,15 +379,11 @@ function showRewarded(onOk, onFail) {
 function showSticky() { if (S.iap && S.iap.noads) return; try { ysdk && ysdk.adv && ysdk.adv.showStickyBannerAdv && ysdk.adv.showStickyBannerAdv(); } catch (e) { } }
 function hideSticky() { try { ysdk && ysdk.adv && ysdk.adv.hideStickyBannerAdv && ysdk.adv.hideStickyBannerAdv(); } catch (e) { } }
 
-/* ---------------- in-app purchases (Yandex Games payments) ----------------
+/* ---------------- in-app purchases (платёжная система площадки) ----------------
    Item keys must match the goods created in the developer console.
    Entitlements are mirrored into the save (S.iap) and re-granted from
    player.getPurchases() so a reinstall does not lose a paid "no ads".      */
 const IAP = [
-  { id: "noads", ic: "ic-ad", def: 169, once: 1,
-    t: { ru: "Отключить рекламу", en: "Remove ads" },
-    d: { ru: "Ни роликов между партиями, ни баннера. Наградные видео остаются по желанию.",
-         en: "No intermissions, no banners. Rewarded videos stay optional." } },
   { id: "dbl", ic: "ic-level", def: 199, once: 1,
     t: { ru: "Монеты ×2 навсегда", en: "Coins ×2 forever" },
     d: { ru: "Награда за каждую партию удваивается.", en: "Every run payout is doubled." } },
