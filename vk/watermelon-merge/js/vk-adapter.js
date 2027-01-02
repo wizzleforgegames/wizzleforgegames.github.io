@@ -5,7 +5,7 @@
      2) грузит mailru.core.js (iframeApi) — платежи VK Play;
      3) грузит @vkontakte/vk-bridge — реклама VK (native interstitial / reward / banner);
      4) подсовывает игре совместимый объект window.YaGames (ysdk-совместимый фасад),
-        чтобы код, написанный под VK Play, работал и в VK Play.
+        чтобы код, написанный под Яндекс Игры, работал и в VK Play.
    Вне VK Play не делает ничего. */
 (function () {
   'use strict';
@@ -20,7 +20,7 @@
     return id;
   }
   /* Признаки именно VK Play: referrer домена площадки, UA, явный ?vk=1 или vk_app_id.
-     Просто «мы во фрейме» — НЕ признак (в VK Playах тоже фрейм). */
+     Просто «мы во фрейме» — НЕ признак (в Яндекс Играх тоже фрейм). */
   function inVKPlay() {
     if (window.self === window.top) return false;
     var r = ''; try { r = document.referrer || ''; } catch (e) {}
@@ -100,6 +100,52 @@
   /* Платформа сообщает об исходе платежа только колбэками инициализации,
      поэтому держим «ожидающую» покупку здесь и резолвим её из колбэка. */
   var payWait = null;
+
+  /* ---------- entitlements площадки (замечание модератора VK Play 30.12) ----------
+     Купленное держим в ключе wz_vk_purch (+ общий облачный файл purch_<игра>_<uid>.json
+     из wz-cloud) — так покупки переживают сброс прогресса и очистку кэша. */
+  var PURCH_KEY = 'wz_vk_purch';
+  function pNorm(arr) {
+    var out = [], seen = {}, i, x, id;
+    for (i = 0; i < (arr || []).length; i++) {
+      x = arr[i]; if (!x) continue;
+      id = (typeof x === 'string') ? x : (x.id || x.itemKey || x.item || x.productId || x.itemdefid);
+      if (!id) continue; id = String(id);
+      if (seen[id]) continue; seen[id] = 1;
+      out.push({ id: id, itemKey: id, productId: id, itemdefid: (x && x.itemdefid) || null,
+                 purchaseToken: (x && x.purchaseToken) || ('vk-' + id), ts: (x && x.ts) || null });
+    }
+    return out;
+  }
+  function purchAll() {
+    var a = [];
+    try { a = a.concat(JSON.parse(localStorage.getItem(PURCH_KEY) || '[]')); } catch (e) {}
+    try { a = a.concat(JSON.parse(localStorage.getItem('vkplay_purchases') || '[]')); } catch (e) {}
+    return pNorm(a);
+  }
+  function purchAdd(id, extra) {
+    id = String(id || ''); if (!id) return;
+    var a = purchAll(), i, have = false;
+    for (i = 0; i < a.length; i++) if (a[i].id === id) { have = true; break; }
+    if (!have) {
+      try { var loc = JSON.parse(localStorage.getItem(PURCH_KEY) || '[]');
+        loc.push({ id: id, itemdefid: (extra && extra.itemdefid) || null, ts: Date.now() });
+        localStorage.setItem(PURCH_KEY, JSON.stringify(loc)); } catch (e) {}
+      try { var lg = JSON.parse(localStorage.getItem('vkplay_purchases') || '[]');
+        lg.push({ id: id, purchaseToken: (extra && extra.purchaseToken) || ('vk-' + id), ts: Date.now() });
+        localStorage.setItem('vkplay_purchases', JSON.stringify(lg)); } catch (e) {}
+    }
+    try { if (window.WZ_CLOUD && window.WZ_CLOUD.purch && window.WZ_CLOUD.purch.add) window.WZ_CLOUD.purch.add(id, (extra && extra.itemdefid) || null); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('wz:entitlements', { detail: { ids: purchAll().map(function (x) { return x.id; }), src: 'vk-adapter' } })); } catch (e) {}
+    try { window.WZ_VK_OWNED = {}; purchAll().forEach(function (x) { window.WZ_VK_OWNED[x.id] = 1; }); } catch (e) {}
+  }
+  function purchHas(id) { var a = purchAll(), i; for (i = 0; i < a.length; i++) if (a[i].id === String(id)) return true; return false; }
+  try {
+    window.addEventListener('wz:entitlements', function () {
+      try { window.WZ_VK_OWNED = {}; purchAll().forEach(function (x) { window.WZ_VK_OWNED[x.id] = 1; }); } catch (e) {}
+    });
+  } catch (e) {}
+
   function payResolve(w, v) { try { if (w.grace) clearTimeout(w.grace); } catch (e) {} w.grace = null; try { w.res(v); } catch (e) {} }
   /* ОТКАЗ VK Play 24.12 п.5: платформа часто закрывает платёжный оверлей ДО
      paymentReceivedCallback (и при тестовой оплате тоже). Поэтому «closed»/«cancel»
@@ -108,7 +154,9 @@
   function firePay(kind, data) {
     var w = payWait; if (!w) return;
     try { window.WZ_VK_PAY = (window.WZ_VK_PAY || []).concat([{ t: Date.now(), kind: kind, data: data }]); } catch (e) {}
-    if (kind === 'ok') { payWait = null; payResolve(w, { success: true, id: w.id, purchaseToken: 'vk-' + Date.now(), data: data }); return; }
+    if (kind === 'ok') { payWait = null; var tok = 'vk-' + Date.now();
+      purchAdd(w.id, { itemdefid: (data && (data.itemdefid || data.id)) || null, purchaseToken: tok });
+      payResolve(w, { success: true, id: w.id, purchaseToken: tok, data: data }); return; }
     if (kind === 'closed' || kind === 'cancel') {
       if (w.grace) return;
       w.grace = setTimeout(function () {
@@ -323,7 +371,9 @@
       setData: function (d) { storage = Object.assign(storage || {}, d || {}); try { localStorage.setItem('vkplay_player', JSON.stringify(storage)); } catch (e) {} return Promise.resolve(); },
       isAuthorized: function () { return !!window.VK_PLAY_USER; },
       showBannerAlert: function () {}, showLeaderboardAuthDialog: function () {},
-      getStats: function () { return Promise.resolve({ gamesCount: 0, playsCount: 0 }); }
+      getStats: function () { return Promise.resolve({ gamesCount: 0, playsCount: 0 }); },
+      getPurchases: function () { return Promise.resolve(purchAll()); },
+      isAuthorizedSync: function () { return !!window.VK_PLAY_USER; }
     };
     var adv = {
       showFullscreenAdv: function (o) { o = o || {}; showInterstitial().then(function (v) { try { v ? o.onClose && o.onClose(true) : o.onError && o.onError({}) ; } catch (e) {} }); },
@@ -349,15 +399,12 @@
       getPrices: function () { return Promise.resolve(Object.keys(CATALOG()).map(function (k) { return { id: k, price: String(CATALOG()[k].amount), productId: k }; })); },
       getCatalogItems: function () { return payments.getPrices(); },
       getItemById: function (id) { var c = CATALOG(); return Promise.resolve(c[id] ? Object.assign({ id: id }, c[id]) : null); },
-      getPurchases: function () { try { return Promise.resolve(JSON.parse(localStorage.getItem('vkplay_purchases') || '[]')); } catch (e) { return Promise.resolve([]); } },
+      getPurchases: function () { return Promise.resolve(purchAll()); },
+      isOwned: function (id) { return Promise.resolve(purchHas(id)); },
       purchase: function (id) {
         var it = CATALOG()[id]; if (!it) return Promise.resolve({ success: false, canceled: true });
         return buy(Object.assign({ id: id }, it)).then(function (r) {
-          if (r.success) {
-            var ps; try { ps = JSON.parse(localStorage.getItem('vkplay_purchases') || '[]'); } catch (e) { ps = []; }
-            ps.push({ id: id, purchaseToken: r.purchaseToken });
-            try { localStorage.setItem('vkplay_purchases', JSON.stringify(ps)); } catch (e) {}
-          }
+          if (r.success) purchAdd(id, { purchaseToken: r.purchaseToken, itemdefid: (r.data && (r.data.itemdefid || r.data.id)) || null });
           return r;
         });
       },
@@ -446,7 +493,7 @@
       adv: adv, payments: payments, player: player,
       getPlayer: function () { return Promise.resolve(player); },
       getPayments: function () { return Promise.resolve(payments); },
-      environment: { appInfo: { lang: 'ru', tld: 'ru', theme: 'light', servicesDomain: 'vkplay.ru' },
+      environment: { appInfo: { lang: 'ru', tld: 'ru', theme: 'light', servicesDomain: 'yandex.ru' },
                      i18n: { lang: 'ru' }, Tld: 'ru', DisplayLanguage: 'ru', theme: { color: 'light' } },
       features: {
         GameplayAPI: { start: function () {}, stop: function () {} },

@@ -1842,7 +1842,7 @@ function gameOver() {
   $("#ov-fruit").style.backgroundImage = `url("${FRUITS[runMaxLv].img}")`;
   $("#newrec").classList.toggle("hidden", !isRec);
   const rvb = $("#btn-revive");
-  rvb.classList.toggle("hidden", reviveUsed >= 2 || mode === "zen");
+  rvb.classList.toggle("hidden", reviveUsed >= 2 || mode === "zen" || !reviveFree());
   setReviveLabel();
   const x2b = $("#btn-x2");
   if (x2b) {
@@ -1913,8 +1913,8 @@ function fillOverGoal(dReward) {
 function setReviveLabel() {
   const rvl = $("#revive-lbl"), rvi = $("#revive-ic");
   const free = reviveFree();
-  if (rvl) rvl.textContent = free ? T("freeRevive") : T("adRevive");
-  if (rvi) { rvi.classList.remove("ic-ad"); rvi.classList.add(free ? "ic-heart" : "ic-ad"); }
+  if (rvl) rvl.textContent = free ? T("freeRevive") : "";
+  if (rvi) { rvi.classList.remove("ic-ad"); rvi.classList.add("ic-heart"); }
 }
 function reviveAct() {
   const top = bodies.slice().sort((a, b) => a.y - b.y).slice(0, 5);

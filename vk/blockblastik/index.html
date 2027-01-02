@@ -27,22 +27,34 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/style.css">
 <!--vk-noad-->
-<style>.wz-noad{display:none!important}</style>
+<style>.wz-noad{display:none!important}.ic-ad,.ic-video,.ad-ic,.adicon{display:none!important}</style>
 <script>(function(){
+ var W=window;W.WZ_VK_NOAD=1;
  var RE=/(реклам|ролик|баннер|интерсти|interstitial|rewarded|yandex|Яндекс|Яндекса|Яндексу|видео|Видео)/;
- var SEL="#btn-shop-ad,#shop-ad-lbl,#shopad,.adbtn,#adList,#bonusAd,#bonusAdT,#bonusRow,#btn-reward-x2,#btn-timeup-ad,[data-i18n=ad_go],[data-i18n=shopad]";
+ var SEL="#btn-shop-ad,#shop-ad-lbl,#shopad,.adbtn,#adList,#bonusAd,#bonusAdT,#bonusRow,#btn-reward-x2,#btn-timeup-ad,[data-i18n=ad_go],[data-i18n=shopad],[class*=ic-ad],[class*=adbtn]";
+ function upBtn(e){var b=e;while(b&&b.tagName&&b.tagName!=="BUTTON")b=b.parentNode;return b}
+ function txt(e){return (e.innerText||e.value||"").replace(/\s+/g," ").trim()}
+ function cleanBtn(){
+  var bs=document.querySelectorAll("button,[role=button]");
+  for(var i=0;i<bs.length;i++){var b=bs[i];
+   var ic=b.querySelector(".ic-ad,.ic-video,.ad-ic,.adicon,[class*=ic-ad]");
+   if(ic&&!txt(b)){b.classList.add("wz-noad");continue}
+   if(ic&&b.children.length<=2){var rest="";for(var j=0;j<b.children.length;j++){if(b.children[j]===ic)continue;rest+=txt(b.children[j])}
+    if(!rest||RE.test(rest)){b.classList.add("wz-noad")}}}
+ }
  function hide(){try{
-  document.querySelectorAll(SEL).forEach(function(e){e.classList.add("wz-noad")});
+  document.querySelectorAll(SEL).forEach(function(e){var b=upBtn(e)||e;b.classList.add("wz-noad")});
   var all=document.querySelectorAll("body *");
   for(var i=0;i<all.length;i++){var e=all[i];
-   var t=(e.innerText||e.value||"").replace(/\s+/g," ").trim();
+   var t=txt(e);
    if(!t||t.length>200||!RE.test(t))continue;
-   var kid=0;for(var j=0;j<e.children.length;j++){var kt=(e.children[j].innerText||"").trim();if(kt&&RE.test(kt))kid=1}
-   if(!kid)e.classList.add("wz-noad");}
+   var kid=0;for(var j=0;j<e.children.length;j++){var kt=txt(e.children[j]);if(kt&&RE.test(kt))kid=1}
+   if(!kid){e.classList.add("wz-noad");var b=upBtn(e);if(b&&b!==e&&!txt(b))b.classList.add("wz-noad")}}
+  cleanBtn();
  }catch(e){}}
  hide();
  var n=0;new MutationObserver(function(){if(n++>400)return;hide()}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
- setTimeout(hide,1500);setTimeout(hide,6000);
+ setTimeout(hide,1200);setTimeout(hide,3000);setTimeout(hide,6000);
 })();</script>
 </head>
 <body>

@@ -286,14 +286,39 @@
   }
 
   var PURCH_KEY = 'cd_purchases';
-  function loadPurch() { try { return JSON.parse(localStorage.getItem(PURCH_KEY) || '[]'); } catch (e) { return []; } }
+  /* покупки площадки дублируем в общий ключ wz_vk_purch и в облачный файл
+     purch_<игра>_<uid>.json (wz-cloud) — иначе сброс прогресса их стирает
+     (замечание модератора VK Play от 30.12) */
+  function sharedPurch() {
+    var a = [];
+    try { a = JSON.parse(localStorage.getItem('wz_vk_purch') || '[]'); } catch (e) { a = []; }
+    return a.map(function (x) {
+      if (typeof x === 'string') return { productID: x, id: x, purchaseToken: 'vk-' + x };
+      var id = x.id || x.productID || x.itemKey;
+      return id ? { productID: id, id: id, purchaseToken: x.purchaseToken || ('vk-' + id), at: x.ts } : null;
+    }).filter(Boolean);
+  }
+  function loadLocal() { try { return JSON.parse(localStorage.getItem(PURCH_KEY) || '[]'); } catch (e) { return []; } }
+  function loadPurch() {
+    var out = [], seen = {}, i, p, id;
+    var all = loadLocal().concat(sharedPurch());
+    for (i = 0; i < all.length; i++) {
+      p = all[i]; if (!p) continue;
+      id = p.productID || p.id; if (!id || seen[id]) continue; seen[id] = 1; out.push(p);
+    }
+    return out;
+  }
   function savePurch(l) { try { localStorage.setItem(PURCH_KEY, JSON.stringify(l)); } catch (e) {} }
   function rememberPurch(productId) {
-    var l = loadPurch();
+    var l = loadLocal();
     if (!l.some(function (p) { return (p.productID || p.id) === productId; })) {
       l.push({ productID: productId, id: productId, purchaseToken: 'vk-' + Date.now(), at: Date.now() });
       savePurch(l);
     }
+    try { var w = JSON.parse(localStorage.getItem('wz_vk_purch') || '[]');
+      if (!w.some(function (p) { return (p.id || p) === productId; })) { w.push({ id: productId, ts: Date.now() }); localStorage.setItem('wz_vk_purch', JSON.stringify(w)); } } catch (e) {}
+    try { if (window.WZ_CLOUD && window.WZ_CLOUD.purch && window.WZ_CLOUD.purch.add) window.WZ_CLOUD.purch.add(String(productId)); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('wz:entitlements', { detail: { ids: loadPurch().map(function (p) { return p.productID || p.id; }), src: 'cd' } })); } catch (e) {}
   }
   window.NativeBilling = {
     purchase: function (productId) { return startPurchase(productId); },

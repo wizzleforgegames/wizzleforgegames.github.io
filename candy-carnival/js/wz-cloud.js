@@ -28,6 +28,78 @@
   window.WZ_CLOUD = { on: true, path: PATH, uid: uid, flush: flush, stat: function () { return { sha: sha, t: remoteT, pend: Object.keys(pend).length }; } };
   var sha = null, remoteT = 0, pend = {}, timer = null, busy = false;
 
+  /* Покупки площадки — ОТДЕЛЬНЫМ облачным файлом (purch_<игра>_<uid>.json).
+     Замечание модератора VK Play от 30.12: «после сброса прогресса купленные
+     ранее предметы приходится покупать заново». Игровой сейв при сбросе
+     перезаписывается, поэтому entitlements держим отдельно и сливаем только
+     объединением (ничего не удаляем). */
+  var PURCH_KEY = 'wz_vk_purch';
+  var PPATH = 'purch_' + SLUG + '_' + uid + '.json';
+  var PAPI = 'https://api.github.com/repos/' + REPO + '/contents/' + encodeURIComponent(PPATH);
+  var psha = null, ptimer = null, ppush = Promise.resolve(false);
+  function pNorm(a) {
+    var out = [], seen = {}, i, x, id;
+    for (i = 0; i < (a || []).length; i++) {
+      x = a[i]; if (!x) continue;
+      id = (typeof x === 'string') ? x : (x.id || x.itemKey || x.item || x.productId || x.itemdefid);
+      if (!id) continue; id = String(id);
+      if (seen[id]) continue; seen[id] = 1;
+      out.push({ id: id, itemdefid: (x && x.itemdefid) || null, ts: (x && x.ts) || null });
+    }
+    return out;
+  }
+  function pLocal() { try { return pNorm(JSON.parse(localStorage.getItem(PURCH_KEY) || '[]')); } catch (e) { return []; } }
+  function pWrite(a) { try { localStorage.setItem(PURCH_KEY, JSON.stringify(a)); } catch (e) {} }
+  function pEvent(a) {
+    try { window.dispatchEvent(new CustomEvent('wz:entitlements', { detail: { ids: a.map(function (x) { return x.id; }), src: 'wz-cloud' } })); } catch (e) {}
+  }
+  function pMerge(arr) { var a = pNorm(pLocal().concat(pNorm(arr))); pWrite(a); pEvent(a); return a; }
+  function pFlush() {
+    var body = pLocal();
+    var payload = { content: btoa(unescape(encodeURIComponent(JSON.stringify(body)))), message: 'purch ' + SLUG + ' ' + uid, branch: 'main' };
+    if (psha) payload.sha = psha;
+    ppush = fetch(PAPI, { method: 'PUT', headers: HDR, body: JSON.stringify(payload), keepalive: true })
+      .then(function (r) { return r.json().then(function (j) { if (j && j.content) psha = j.content.sha; return true; }); })
+      .catch(function () { return false; })
+      .then(function (v) { return v; }, function () { return false; });
+    return ppush;
+  }
+  function pAdd(id, itemdefid) {
+    id = String(id || ''); if (!id) return pLocal();
+    var a = pLocal(), i;
+    for (i = 0; i < a.length; i++) if (a[i].id === id) { pEvent(a); return a; }
+    a.push({ id: id, itemdefid: itemdefid || null, ts: Date.now() }); pWrite(a); pEvent(a);
+    if (ptimer) clearTimeout(ptimer);
+    ptimer = setTimeout(function () { ptimer = null; pFlush(); }, 800);
+    return a;
+  }
+  function pGet() {
+    try {
+      var xp = new XMLHttpRequest();
+      xp.open('GET', PAPI, false);
+      for (var hp in HDR) xp.setRequestHeader(hp, HDR[hp]);
+      xp.send(null);
+      if (xp.status === 200) {
+        var dp = JSON.parse(xp.responseText);
+        psha = dp.sha || null;
+        var rawp = dp.content ? atob(dp.content.replace(/\n/g, '')) : '';
+        var op = rawp ? JSON.parse(rawp) : null;
+        if (op) { var before = pLocal().length; var after = pMerge(op); if (after.length > before) pFlush(); }
+      }
+    } catch (e) { window.WZ_CLOUD.purchErr = String(e).slice(0, 120); }
+  }
+  window.WZ_CLOUD.purch = {
+    all: pLocal, add: pAdd, file: function () { return PPATH; },
+    flush: function () { return pFlush(); }, stat: function () { return { sha: psha, n: pLocal().length }; }
+  };
+  window.WZ_PURCH = window.WZ_CLOUD.purch;
+  pGet();
+  function upgradePurchUid(nu) {
+    PPATH = 'purch_' + SLUG + '_' + nu + '.json';
+    PAPI = 'https://api.github.com/repos/' + REPO + '/contents/' + encodeURIComponent(PPATH);
+    psha = null; pGet(); pFlush();
+  }
+
   /* п.2 отказа VK Play: если uid пришёл не из URL, а позже (userInfo/registerUser),
      перепривязываем сохранение к аккаунту — тогда прогресс общий для всех устройств. */
   function upgradeUid(nu) {
@@ -52,6 +124,7 @@
       }
       try { localStorage.setItem('wz_did', uid); } catch (e) {}
     } catch (e) {}
+    try { upgradePurchUid(uid); } catch (e) {}
     flush();
   }
   try {
@@ -63,14 +136,14 @@
   function snapshot() {
     var k = {};
     try { for (var i = 0; i < localStorage.length; i++) { var key = localStorage.key(i);
-      if (!key || SKIP.test(key)) continue; var v = localStorage.getItem(key);
+      if (!key || SKIP.test(key) || key === PURCH_KEY) continue; var v = localStorage.getItem(key);
       if (v && v.length < 200000) k[key] = v; } } catch (e) {}
     return k;
   }
   function applyRemote(o) {
     if (!o || !o.k) return 0;
     var n = 0;
-    try { for (var key in o.k) { if (SKIP.test(key)) continue;
+    try { for (var key in o.k) { if (SKIP.test(key) || key === PURCH_KEY) continue;
       if (localStorage.getItem(key) !== o.k[key]) { localStorage.setItem(key, o.k[key]); n++; } } } catch (e) {}
     try { localStorage.setItem('wz_cloud_t', String(o._t || 0)); } catch (e) {}
     return n;
